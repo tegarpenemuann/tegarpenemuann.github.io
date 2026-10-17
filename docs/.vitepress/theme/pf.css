@@ -1,0 +1,869 @@
+/* ==========================================================================
+   Portfolio home.
+
+   Struktur (sticky column, 48/52, daftar proyek) diport dari
+   tegarpenemuann.github.io. Warna dan tipografinya memakai bahasa desain
+   VitePress supaya halaman ini terasa satu paket dengan halaman blog.
+
+   Halaman ini dirender VitePress DI DALAM Layout default-nya (lihat
+   `layout: portfolio` di docs/index.md), jadi:
+     - navbar VitePress ikut tampil,
+     - tinggi navbar (--vp-nav-height) harus diperhitungkan di sini.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Peta token.
+
+   Nama `--pf-*` sengaja dipertahankan supaya sisa file ini tetap terbaca
+   sebagai "port dari referensi", tapi nilainya sekarang menunjuk ke token
+   VitePress. Jadi mengubah tema VitePress otomatis mengubah halaman ini.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --pf-bg: var(--vp-c-bg);            /* latar halaman       */
+  --pf-bg-light: var(--vp-c-bg-soft); /* panel saat hover    */
+  --pf-slate: var(--vp-c-text-1);     /* judul & teks kuat   */
+  --pf-slate-dim: var(--vp-c-text-2); /* teks isi            */
+  --pf-accent: var(--vp-c-brand-1);   /* aksen               */
+
+  --pf-sans: var(--vp-font-family-base);
+  --pf-mono: var(--vp-font-family-mono);
+
+  /* Aksen sengaja TIDAK dioverride di sini. `--pf-accent` menunjuk ke
+     --vp-c-brand-1 milik VitePress, jadi warnanya mengikuti bawaan tema
+     (indigo) dan otomatis ikut mode terang/gelap — sama persis dengan
+     halaman blog. Kalau suatu saat butuh warna sendiri, timpa tokennya
+     di blok ini (mode terang) dan di blok `.dark` (mode gelap). */
+}
+
+/* Aturan global hanya aktif kalau halaman portfolio sedang tampil. */
+
+html:has(.pf-page) {
+  scroll-behavior: smooth;
+}
+
+body:has(.pf-page) {
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Shell
+
+   max-width sengaja disamakan dengan container navbar VitePress
+   (`--vp-layout-max-width - 64px`) supaya kotak halaman sejajar dengan
+   navbar. Judul di navbar tetap duduk di tepi container sementara konten
+   masuk satu langkah ke dalam, persis seperti halaman bawaan VitePress.
+   -------------------------------------------------------------------------- */
+
+.pf-page {
+  margin-inline: auto;
+  max-width: calc(var(--vp-layout-max-width) - 64px);
+  padding: 3rem 1.5rem;
+  color: var(--pf-slate-dim);
+  font-family: var(--pf-sans);
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 48rem) {
+  .pf-page { padding: 4rem 2rem; }
+}
+
+@media (min-width: 64rem) {
+  .pf-page { padding-block: 0; }
+}
+
+@media (min-width: 64rem) {
+  .pf-cols {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Kolom kiri
+   -------------------------------------------------------------------------- */
+
+.pf-side {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 64rem) {
+  .pf-side {
+    position: sticky;
+    /* Sticky baru aktif di >=64rem, dan di rentang itu navbar VitePress
+       sudah `fixed`, jadi --vp-nav-height selalu berlaku. Di bawah
+       --vp-nav-height kolom tidak akan tertutup navbar. */
+    top: var(--vp-nav-height);
+    /* WAJIB. Tanpa ini, sebagai flex item kolom ini ikut meregang setinggi
+       kolom kanan (perilaku bawaan `align-items: stretch`), sehingga tidak
+       ada ruang sisa untuk `sticky` dan kolomnya cuma tergulung begitu saja
+       — persis yang terjadi ketika `max-height` di sini dihapus. */
+    align-self: flex-start;
+    /* Sengaja tanpa `max-height` dan tanpa `space-between`.
+       Keduanya dulu mendorong ikon sosial ke dasar layar: di layar tinggi
+       muncul rongga ratusan piksel, dan di layar pendek isi kolom justru
+       berisiko terpotong. Jarak sekarang tetap, tidak ikut tinggi layar. */
+    width: 48%;
+    padding-block: 4rem 6rem;
+  }
+}
+
+/* Berkasnya (logo-mark.png) sudah dipotong rapat ke tanda <r>, jadi tanda itu
+   mengisi 94% lebar berkas. Dengan `contain` + latar hitam yang menyatu
+   dengan latar berkasnya, tanda tampil utuh dan goresannya ~3.8px di kotak
+   48px — sebelumnya (berkas 460px penuh + `cover`) hanya ~1.6px, praktis
+   berupa bulatan hitam dengan coretan samar. */
+.pf-page .pf-logo {
+  display: block;
+  margin-bottom: 1.25rem;
+  height: 3rem;
+  width: 3rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--vp-c-divider);
+  background-color: #000;
+  object-fit: contain;
+}
+
+.pf-page .pf-name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 2.25rem;
+  line-height: 1.111;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--pf-slate);
+}
+
+@media (min-width: 40rem) {
+  .pf-page .pf-name { font-size: 3rem; line-height: 1; }
+}
+
+.pf-page .pf-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pf-page .pf-role {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.125rem;
+  line-height: 1.555;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--pf-slate);
+}
+
+@media (min-width: 40rem) {
+  .pf-page .pf-role { font-size: 1.25rem; line-height: 1.4; }
+}
+
+/* Satu baris yang menjawab "ini orang ngapain" — ditaruh tepat di bawah
+   jabatan, karena gelar jabatan saja tidak memberi tahu pembaca apa pun
+   tentang nilai yang dia dapat. */
+.pf-page .pf-tagline {
+  margin: 0.5rem 0 0;
+  max-width: 24rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--pf-slate);
+}
+
+.pf-page .pf-motto {
+  margin: 1rem 0 0;
+  max-width: 20rem;
+  line-height: 1.5;
+  color: var(--pf-slate-dim);
+}
+
+/* --- Navigasi anchor --- */
+
+.pf-nav { display: none; }
+
+@media (min-width: 64rem) {
+  .pf-nav { display: block; }
+}
+
+.pf-page .pf-nav ul {
+  margin: 3rem 0 0;
+  padding: 0;
+  width: max-content;
+  list-style: none;
+}
+
+.pf-page .pf-nav li { margin: 0; padding: 0; }
+
+.pf-page .pf-nav a {
+  display: flex;
+  align-items: center;
+  padding-block: 0.75rem;
+  text-decoration: none;
+}
+
+.pf-page .pf-nav-line {
+  display: block;
+  margin-right: 1rem;
+  height: 1px;
+  width: 2rem;
+  background-color: var(--vp-c-text-3);
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.pf-page .pf-nav-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--pf-slate-dim);
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  .pf-page .pf-nav a:hover .pf-nav-line {
+    width: 4rem;
+    background-color: var(--pf-accent);
+  }
+
+  .pf-page .pf-nav a:hover .pf-nav-label { color: var(--pf-slate); }
+}
+
+.pf-page .pf-nav a.is-active .pf-nav-line {
+  width: 4rem;
+  background-color: var(--pf-accent);
+}
+
+.pf-page .pf-nav a.is-active .pf-nav-label { color: var(--pf-slate); }
+
+/* --- Sosial media --- */
+
+.pf-side-bottom { display: none; }
+
+@media (min-width: 64rem) {
+  /* Jarak tetap dari nav, bukan didorong ke dasar layar. */
+  .pf-side-bottom { display: block; margin-top: 4rem; }
+}
+
+.pf-page .pf-socials {
+  margin: 2rem 0 0 0.25rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.pf-page .pf-socials li {
+  margin: 0 1.25rem 0 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.pf-page .pf-socials a {
+  display: inline-flex;
+  color: var(--pf-slate-dim);
+  transition: color 0.15s;
+}
+
+.pf-page .pf-socials a:hover { color: var(--pf-accent); }
+
+.pf-page .pf-socials svg {
+  display: block;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Kolom kanan
+   -------------------------------------------------------------------------- */
+
+.pf-main {
+  padding-top: 4rem;
+  width: 100%;
+}
+
+@media (min-width: 64rem) {
+  .pf-main {
+    width: 52%;
+    padding-block: 4rem 6rem;
+  }
+}
+
+/* Offset anchor.
+
+   Ada dua jalur yang berbeda dan keduanya harus mendarat di titik yang sama:
+     1. klik link anchor  -> ditangani VitePress lewat `themeConfig.scrollOffset`
+        (default 134, lihat vitepress/dist/client/app/utils.js)
+     2. buka URL ber-hash -> ditangani browser lewat `scroll-margin-top` di sini
+   Jadi nilainya disamakan dengan default VitePress. Angka ini juga otomatis
+   lebih besar dari tinggi navbar (64px), sehingga judul section tidak pernah
+   mendarat di balik navbar yang `fixed`. */
+.pf-section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 134px;
+}
+
+/* 6rem juga berlaku di desktop. Sebelumnya ada bump ke 9rem di >=64rem, tapi
+   sejak judul seksi terlihat di layar besar, pemisah antar-bagian sudah
+   dikerjakan judul itu sendiri — 9rem hanya membuat halaman terasa
+   berlubang. */
+@media (min-width: 48rem) {
+  .pf-section { margin-bottom: 6rem; }
+}
+
+/* --- Label section: bilah lengket di layar kecil, judul seksi di layar besar --- */
+
+.pf-page .pf-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  /* Di sini dulu ada `width: 100vw`. Itu salah: `100vw` termasuk lebar
+     scrollbar, sedangkan lebar isi halaman tidak — jadi bilah ini menonjol
+     15px ke kanan dan halaman bisa digeser mendatar (dulu tertutup oleh
+     `overflow-x: hidden`, tapi tetap ada). Dengan margin negatif saja,
+     lebarnya otomatis pas selebar area isi. */
+  margin: 0 -1.5rem 1rem;
+  padding: 1.25rem 1.5rem;
+  background-color: color-mix(in srgb, var(--pf-bg) 75%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (min-width: 48rem) {
+  .pf-page .pf-head {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+}
+
+/* Mulai 960px navbar VitePress berubah jadi `fixed`, jadi label yang lengket
+   harus turun setinggi navbar. Di bawah itu navbar ikut mengalir, jadi
+   `top: 0` yang benar. */
+@media (min-width: 60rem) {
+  .pf-page .pf-head { top: var(--vp-nav-height); }
+}
+
+/* Di layar besar label lengket tidak diperlukan lagi — nav kolom kiri sudah
+   menunjukkan posisi pembaca. Jadi di sini labelnya dikembalikan jadi judul
+   seksi yang benar-benar terlihat, supaya halaman punya kerangka yang bisa
+   dipindai mata, bukan tiga blok berurutan tanpa penanda apa pun.
+   Gayanya menyusul `vp-doc h2` milik VitePress (lihat aturan h2 di bawah). */
+@media (min-width: 64rem) {
+  .pf-page .pf-head {
+    position: static;
+    margin: 0 0 2rem;
+    width: auto;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--vp-c-divider);
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.pf-page .pf-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--pf-slate);
+}
+
+.pf-page .pf-head h2 .pf-num {
+  margin-right: 0.5rem;
+  color: var(--pf-accent);
+}
+
+/* Judul seksi yang terlihat di desktop: ukuran dan bobotnya disamakan dengan
+   `vp-doc h2` tema VitePress, supaya halaman portofolio dan halaman blog
+   memakai bahasa visual yang sama. */
+@media (min-width: 64rem) {
+  .pf-page .pf-head h2 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: -0.02em;
+  }
+
+  .pf-page .pf-head h2 .pf-num { margin-right: 0.75rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Konten (hasil <Content />)
+   -------------------------------------------------------------------------- */
+
+.pf-page .pf-prose { max-width: 32rem; }
+
+.pf-page .pf-prose p {
+  margin: 0 0 1rem;
+  color: var(--pf-slate-dim);
+  line-height: 1.625;
+}
+
+.pf-page .pf-prose p:last-child { margin-bottom: 0; }
+
+.pf-page .pf-prose a {
+  color: var(--pf-accent);
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.pf-page .pf-prose a:hover { text-decoration: underline; }
+
+.pf-page .pf-prose ul,
+.pf-page .pf-prose ol {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  color: var(--pf-slate-dim);
+}
+
+.pf-page .pf-prose strong { color: var(--pf-slate); }
+
+/* --------------------------------------------------------------------------
+   Daftar item (pengalaman & proyek)
+   -------------------------------------------------------------------------- */
+
+.pf-page .pf-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-page .pf-list > .pf-item {
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+  transition: opacity 0.15s;
+}
+
+.pf-page .pf-list > .pf-item:last-child { margin-bottom: 0; }
+
+.pf-row {
+  position: relative;
+  display: grid;
+}
+
+.pf-row--job,
+.pf-row--article { padding-bottom: 0.25rem; }
+
+/* Baris proyek selalu 8 kolom (referensi: `grid-cols-8` tanpa prefix),
+   jadi thumbnail tetap proporsional sampai layar terkecil. */
+.pf-row--project {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Baris pengalaman & blog baru jadi 8 kolom mulai breakpoint sm (referensi: `sm:grid-cols-8`). */
+@media (min-width: 40rem) {
+  .pf-row--job,
+  .pf-row--article {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .pf-row--project {
+    gap: 2rem;
+    align-items: center;
+  }
+}
+
+@media (min-width: 48rem) {
+  .pf-row--job,
+  .pf-row--article { gap: 1rem; }
+}
+
+/* Overlay hover ala referensi, warnanya dari token VitePress supaya
+   otomatis ikut mode terang/gelap. */
+@media (min-width: 64rem) {
+  .pf-page .pf-hover {
+    display: block;
+    position: absolute;
+    inset: -1rem -1.5rem;
+    z-index: 0;
+    border-radius: 0.375rem;
+    pointer-events: none;
+    transition: background-color 0.15s, box-shadow 0.15s, filter 0.15s;
+  }
+
+  @media (hover: hover) {
+    .pf-row:hover .pf-hover {
+      background-color: var(--pf-bg-light);
+      box-shadow: inset 0 1px 0 0 var(--vp-c-divider);
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+    }
+  }
+}
+
+/* Saat satu item di-hover, item lain meredup jadi 50% */
+@media (hover: hover) {
+  .pf-page .pf-list:hover > .pf-item { opacity: 0.5; }
+  .pf-page .pf-list > .pf-item:hover { opacity: 1; }
+}
+
+/* --- Pengalaman --- */
+
+.pf-page .pf-period {
+  z-index: 10;
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--pf-slate-dim);
+}
+
+@media (min-width: 40rem) {
+  .pf-page .pf-period { grid-column: span 2 / span 2; }
+}
+
+.pf-job-body { z-index: 10; }
+
+@media (min-width: 40rem) {
+  .pf-job-body { grid-column: span 6 / span 6; }
+}
+
+.pf-page .pf-h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--pf-slate-dim);
+}
+
+.pf-page .pf-h3 > span {
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--pf-slate);
+}
+
+.pf-page .pf-company { color: var(--pf-slate-dim); }
+
+.pf-page .pf-desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--pf-slate-dim);
+}
+
+/* --- Pill teknologi --- */
+
+.pf-page .pf-pills {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.pf-page .pf-pill-item {
+  margin: 0.5rem 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Netral, bukan warna aksen. Dulu ~24 pill di halaman ini semuanya indigo,
+   sehingga aksen kehilangan artinya — tidak ada yang menonjol karena
+   semuanya menonjol. Sekarang aksen disimpan untuk hal yang benar-benar
+   menuntun mata: nav aktif, judul proyek saat hover, dan tombol utama. */
+.pf-page .pf-pill {
+  display: flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-default-soft);
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: var(--vp-c-text-2);
+}
+
+/* --- Proyek --- */
+
+/* Kotak thumbnail: bukan lagi angka urut di kotak abu-abu — yang tidak
+   menjelaskan apa pun tentang proyeknya — tapi monogram teknologi utamanya,
+   dengan nomor urutnya mengecil di sudut. */
+.pf-thumb {
+  position: relative;
+  z-index: 10;
+  grid-column: span 2 / span 2;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-alt);
+}
+
+@media (min-width: 40rem) {
+  .pf-thumb { transform: translateY(0.25rem); }
+}
+
+.pf-thumb-inner {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-thumb-mono {
+  font-family: var(--pf-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--pf-accent);
+}
+
+.pf-thumb-num {
+  position: absolute;
+  top: 0.375rem;
+  left: 0.375rem;
+  font-family: var(--pf-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--vp-c-text-3);
+}
+
+/* Di layar sempit kotaknya cuma ~70px, jadi monogramnya dikecilkan dan
+   nomor urutnya dibuang supaya tidak jadi bercak. */
+@media (max-width: 39.99rem) {
+  .pf-thumb-mono { font-size: 0.875rem; }
+  .pf-thumb-num { display: none; }
+}
+
+.pf-project-body {
+  z-index: 10;
+  grid-column: span 6 / span 6;
+}
+
+.pf-page .pf-h3 a {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--pf-slate);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.pf-page .pf-h3 a:hover { color: var(--pf-accent); }
+
+.pf-arrow {
+  margin-left: 0.25rem;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  transform: translateY(1px);
+  transition: transform 0.15s;
+}
+
+@media (hover: hover) {
+  .pf-page .pf-list .pf-item:hover .pf-arrow {
+    transform: translate(0.25rem, -0.25rem);
+  }
+}
+
+.pf-page .pf-links {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 1.25rem;
+  font-family: var(--pf-mono);
+  font-size: 0.8125rem;
+  color: var(--pf-slate-dim);
+}
+
+.pf-page .pf-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  color: var(--pf-slate-dim);
+  text-decoration: none;
+  font-weight: inherit;
+  transition: color 0.15s;
+}
+
+.pf-page .pf-links a:hover { color: var(--pf-accent); }
+
+.pf-page .pf-links svg {
+  height: 0.875rem;
+  width: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   CTA + footer
+   -------------------------------------------------------------------------- */
+
+/* Aksi penutup: sekarang tombol sungguhan yang memakai token tombol tema
+   VitePress, jadi warnanya otomatis benar di terang maupun gelap — dulu
+   hanya teks yang kebetulan mirip tautan. */
+.pf-page .pf-connect {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pf-page .pf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.pf-page .pf-cta svg {
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+.pf-page .pf-cta--brand {
+  border-color: var(--vp-button-brand-border);
+  background-color: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text);
+}
+
+.pf-page .pf-cta--alt {
+  border-color: var(--vp-button-alt-border);
+  background-color: var(--vp-button-alt-bg);
+  color: var(--vp-button-alt-text);
+}
+
+@media (hover: hover) {
+  .pf-page .pf-cta--brand:hover {
+    border-color: var(--vp-button-brand-hover-border);
+    background-color: var(--vp-button-brand-hover-bg);
+    color: var(--vp-button-brand-hover-text);
+  }
+
+  .pf-page .pf-cta--alt:hover {
+    border-color: var(--vp-button-alt-hover-border);
+    background-color: var(--vp-button-alt-hover-bg);
+    color: var(--vp-button-alt-hover-text);
+  }
+}
+
+/* Token tombol VitePress memakai `brand-3` (#5672cd). Di mode terang itu
+   memberi kontras 4.48:1 dengan teks putih — sedikit di bawah ambang AA
+   (4.5:1). Jadi khusus mode terang tombolnya digelapkan satu tingkat:
+   brand-2 = 5.6:1, dan saat hover brand-1 = 7.1:1.
+   Mode gelap dibiarkan memakai token apa adanya, karena di sana brand-3
+   sudah 5.21:1 — kalau ikut digelapkan, di gelap malah jadi salah arah. */
+html:not(.dark) .pf-page .pf-cta--brand {
+  border-color: var(--vp-c-brand-2);
+  background-color: var(--vp-c-brand-2);
+}
+
+html:not(.dark) .pf-page .pf-cta--brand:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-1);
+}
+
+.pf-page .pf-footer {
+  max-width: 28rem;
+  padding-bottom: 4rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--pf-slate-dim);
+}
+
+@media (min-width: 40rem) {
+  .pf-page .pf-footer { padding-bottom: 0; }
+}
+
+.pf-page .pf-footer p { margin: 0; }
+
+.pf-page .pf-footer strong {
+  font-weight: 500;
+  color: var(--pf-slate);
+}
+
+/* --------------------------------------------------------------------------
+   Fokus keyboard
+
+   VitePress hanya menata `button:focus-visible`; seluruh tautan di halaman ini
+   mengandalkan cincin bawaan browser. Dan tiga efek di halaman ini sebelumnya
+   hanya ada di `:hover`, jadi pengguna keyboard tidak pernah melihat item lain
+   meredup, garis nav memanjang, atau panah bergeser. Blok ini memberi padanan
+   keyboard untuk ketiganya — bukan sekadar menambah cincin fokus.
+   -------------------------------------------------------------------------- */
+
+.pf-page a:focus-visible,
+.pf-page button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.pf-page .pf-h3 a:focus-visible,
+.pf-page .pf-links a:focus-visible,
+.pf-page .pf-socials a:focus-visible,
+.pf-page .pf-footer a:focus-visible { color: var(--pf-accent); }
+
+.pf-page .pf-name a:focus-visible { color: var(--pf-slate); }
+
+/* Nav: garis dan label menyala seperti saat di-hover. */
+.pf-page .pf-nav a:focus-visible .pf-nav-line {
+  width: 4rem;
+  background-color: var(--pf-accent);
+}
+
+.pf-page .pf-nav a:focus-visible .pf-nav-label { color: var(--pf-slate); }
+
+/* Daftar: yang difokuskan tetap penuh, sisanya meredup. */
+.pf-page .pf-list:focus-within > .pf-item { opacity: 0.5; }
+.pf-page .pf-list > .pf-item:focus-within { opacity: 1; }
+
+.pf-page .pf-item:focus-within .pf-hover {
+  background-color: var(--pf-bg-light);
+  box-shadow: inset 0 1px 0 0 var(--vp-c-divider);
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+}
+
+.pf-page .pf-list .pf-item:focus-within .pf-arrow {
+  transform: translate(0.25rem, -0.25rem);
+}
+
+/* --------------------------------------------------------------------------
+   Hormati preferensi sistem "kurangi gerak"
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.pf-page) { scroll-behavior: auto; }
+
+  .pf-page *,
+  .pf-page *::before,
+  .pf-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Seleksi teks (VitePress tidak mengatur ini, jadi ikut aksen portfolio)
+   -------------------------------------------------------------------------- */
+
+.pf-page ::selection {
+  background-color: var(--pf-accent);
+  color: var(--pf-bg);
+}
