@@ -6,12 +6,11 @@ titleTemplate: false
 hero:
   name: Tegar Penemuan
   role: Fullstack Developer
-  tagline: Membangun aplikasi web dan API, dari antarmuka sampai basis data.
+  badge: ""
+  tagline: ""
   motto: Lambat Tertinggal, Malas Tertindas, Berhenti Mati.
   logo: /images/logo-mark.png
 
-# Tulisan kerangka halaman — bukan isi. WAJIB ada.
-# `sections` menggerakkan nav kolom kiri sekaligus judul section.
 labels:
   sections:
     - id: about
@@ -23,39 +22,83 @@ labels:
     - id: projects
       nav: Proyek
       heading: Proyek Pilihan
+    - id: writing
+      nav: Tulisan
+      heading: Seri Tulisan Teknis
   source: Kode Sumber
   demo: Demo
+  allArticles: Lihat semua seri di Blog
+  allArticlesLink: /blog/
   navAria: Navigasi utama
   socialsAria: Media sosial
-  logoAlt: Logo
+  logoAlt: Logo Tegar Penemuan
 
 socials:
   - icon: github
+    label: GitHub
     link: https://github.com/tegarpenemuann
   - icon: linkedin
+    label: LinkedIn
     link: https://www.linkedin.com/in/tegar-penemuan-802727186/
   - icon: medium
+    label: Medium
     link: https://medium.com/@tegarpenemuan
   - icon: youtube
+    label: YouTube
     link: https://www.youtube.com/@TegarPenemuan
 
+skills:
+  - group: Frontend
+    items:
+      - TypeScript
+      - JavaScript
+      - React
+  - group: Backend & Database
+    items:
+      - Node.js
+      - Go
+      - Express
+      - MongoDB
+      - MySQL
+      - Redis
+  - group: Infrastruktur & Integrasi
+    items:
+      - Docker
+      - AWS
+      - RabbitMQ
+      - ELK Stack
+  - group: Mobile & Praktik
+    items:
+      - Kotlin (Android)
+      - MVVM
+      - RoomDB
+      - CI/CD
+
 experience:
-  - period: 2024 — Sekarang
+  - period: 2024 - Sekarang
     role: Full Stack Developer
     company: PT Ethos Kreatif Indonesia
-    desc: "Mengembangkan dan memelihara aplikasi web full-stack untuk klien, mencakup frontend, API, dan integrasi database."
+    desc: Mengembangkan dan memelihara aplikasi web full-stack untuk kebutuhan klien secara end-to-end.
+    highlights:
+      - Membangun antarmuka web modern dan responsif menggunakan React dan TypeScript.
+      - Merancang serta mengembangkan layanan API dan integrasi basis data dengan Node.js.
+      - Menjaga kualitas kode, performa aplikasi, dan pemeliharaan fitur di lingkungan produksi.
     tags:
-      - JavaScript
       - TypeScript
-      - Node.js
+      - JavaScript
       - React
+      - Node.js
   - period: "2023"
     role: Back End Developer
     company: Aksaramaya
-    desc: "Mengembangkan API, merancang database, dan mengintegrasikan sistem untuk menghadirkan layanan backend yang andal."
+    desc: Berfokus pada pengembangan layanan backend yang stabil, skalabel, dan terintegrasi antar sistem.
+    highlights:
+      - Mengembangkan REST API dan merancang skema basis data dengan Node.js, Go, dan TypeScript.
+      - Mengimplementasikan caching dan komunikasi asinkron menggunakan Redis dan RabbitMQ.
+      - Mendukung operasional layanan menggunakan Docker, AWS, dan pemantauan ELK Stack.
     tags:
-      - Node.js
       - Go
+      - Node.js
       - TypeScript
       - Redis
       - RabbitMQ
@@ -65,91 +108,67 @@ experience:
   - period: "2022"
     role: Android Developer (Studi Independen)
     company: Binar Academy
-    desc: "Membangun aplikasi Android dengan arsitektur MVVM, integrasi API, dan penerapan CI/CD. Menjabat sebagai ketua tim."
+    desc: Menyelesaikan program pengembangan Android berbasis proyek tim dan menjabat sebagai ketua tim.
+    highlights:
+      - Membangun aplikasi Android menggunakan Kotlin dengan arsitektur MVVM dan penyimpanan lokal RoomDB.
+      - Mengintegrasikan REST API serta menerapkan alur CI/CD untuk otomasi build dan pengujian.
     tags:
       - Kotlin
       - RoomDB
       - MVVM
       - CI/CD
 
-projects:
-  - title: Aplikasi Manajemen Tugas
-    url: https://example.com/project-a
-    desc: "Aplikasi web untuk mengelola tugas dan produktivitas dengan dukungan drag-and-drop, filter, dan penyimpanan data lokal."
-    tags:
-      - React
-      - TypeScript
-      - Tailwind CSS
-    repo: https://github.com/username/project-a
-    demo: https://example.com/project-a
-  - title: Dashboard Analitik Penjualan
-    url: https://example.com/project-b
-    desc: "Dashboard interaktif untuk memvisualisasikan data penjualan dengan grafik real-time dan laporan yang dapat diekspor."
-    tags:
-      - Chart.js
-      - Node.js
-    repo: https://github.com/username/project-b
-    demo: https://example.com/project-b
-  - title: Situs E-Commerce Sederhana
-    url: https://example.com/project-c
-    desc: "Toko online dengan keranjang belanja, checkout, dan integrasi pembayaran. Dibangun dengan fokus pada performa dan SEO."
-    tags:
-      - Astro
-      - Tailwind CSS
-      - Stripe
-    repo: https://github.com/username/project-c
-    demo: https://example.com/project-c
-  - title: Generator Resume Online
-    url: https://example.com/project-d
-    desc: "Alat untuk membuat CV profesional dengan template yang dapat disesuaikan, hasil akhirnya bisa diunduh sebagai PDF."
-    tags:
-      - Vue
-      - JavaScript
-      - CSS
-    repo: https://github.com/username/project-d
-    demo: https://example.com/project-d
-  - title: Aplikasi Cuaca & Cuaca Lokal
-    url: https://example.com/project-e
-    desc: "Aplikasi cuaca yang menampilkan informasi terkini dan prakiraan 7 hari berdasarkan lokasi pengguna."
-    tags:
-      - React
-      - OpenWeather API
-      - Vite
-    repo: https://github.com/username/project-e
-    demo: https://example.com/project-e
-  - title: Clone Website Portofolio
-    url: https://example.com/project-f
-    desc: "Proyek belajar: membangun ulang tampilan website portofolio modern dengan fokus pada aksesibilitas dan performa."
-    tags:
-      - HTML
-      - CSS
-      - JavaScript
-    repo: https://github.com/username/project-f
-    demo: https://example.com/project-f
+# Tambahkan daftar `projects:` di sini saat proyek nyata siap dipublikasikan.
+# Seksi "Proyek Pilihan" akan otomatis tampil di halaman dan navigasi.
+# Contoh format:
+# projects:
+#   - title: Nama Proyek
+#     url: https://contoh.com
+#     desc: Penjelasan singkat dampak dan fitur proyek.
+#     tags: [React, TypeScript, Go]
+#     repo: https://github.com/tegarpenemuann/nama-repo
+#     demo: https://contoh.com
+
+articles:
+  - meta: 8 Bagian · Frontend
+    title: Belajar React + TypeScript (ReactTS) dari Dasar
+    link: /blog/reactts-dasar-01-pengenalan
+    desc: Panduan terstruktur dari setup Vite, props, state, hooks, generics, hingga testing dan build produksi.
+  - meta: 8 Bagian · Backend
+    title: Belajar Golang dari Dasar
+    link: /blog/golang-dasar-01-pengenalan
+    desc: Dasar bahasa Go sampai goroutine, channel, WaitGroup, Mutex, dan Ticker lengkap dengan latihan.
+  - meta: 8 Bagian · DevOps
+    title: Belajar Docker dari Dasar
+    link: /blog/docker-dasar-01-pengenalan
+    desc: Alur kerja container modern mulai dari image, Dockerfile, volume, networking, Compose, hingga multi-stage build.
+  - meta: 8 Bagian · Cloud
+    title: Belajar Kubernetes dari Dasar
+    link: /blog/kubernetes-dasar-01-pengenalan
+    desc: Konsep orkestrasi container meliputi Pod, Deployment, Service, Ingress, storage, scaling, dan debugging.
+  - meta: 8 Bagian · Systems
+    title: Belajar Rust dari Dasar
+    link: /blog/rust-dasar-01-pengenalan
+    desc: Mengenal ownership, borrowing, enum, error handling, trait, dan dasar concurrency di Rust.
 
 connect:
+  heading: Mari Terhubung
+  desc: Terbuka untuk diskusi teknis, kolaborasi pengembangan produk, maupun peluang kerja sama baru.
   links:
-    - text: Mari Terhubung di LinkedIn
+    - text: Hubungi lewat LinkedIn
       link: https://www.linkedin.com/in/tegar-penemuan-802727186/
       icon: linkedin
       variant: brand
-    - text: Lihat Kode di GitHub
+    - text: Lihat Profil GitHub
       link: https://github.com/tegarpenemuann
       icon: github
       variant: alt
 
-footer: '<strong>Tegar Penemuan</strong> — ©2026.'
+footer: '<strong>Tegar Penemuan</strong> · Fullstack Developer · © 2026'
 ---
 
-<!--
-  Teks di bawah ini adalah isi section "01. Tentang Saya".
-  Bebas diedit seperti markdown biasa — setiap paragraf dipisahkan baris kosong.
--->
+Saya adalah lulusan **S1 Informatika Universitas Amikom Purwokerto (IPK 3.88)** yang saat ini bekerja sebagai **Fullstack Developer di PT Ethos Kreatif Indonesia**. Fokus utama saya adalah merancang dan membangun produk web secara menyeluruh, mulai dari antarmuka pengguna yang intuitif hingga API dan arsitektur backend yang andal.
 
-Lulusan Informatika Universitas Amikom Purwokerto (IPK 3.88) yang kini bekerja sebagai Fullstack Developer di PT Ethos Kreatif Indonesia. Saya suka membangun produk end-to-end dari antarmuka yang rapi hingga API dan sistem backend yang andal.
+Sebelumnya, saya berkontribusi sebagai **Back End Developer di Aksaramaya**, menangani pengembangan API, perancangan basis data, dan integrasi sistem menggunakan Node.js, Go, TypeScript, Redis, RabbitMQ, Docker, serta AWS. Saya juga pernah memimpin tim dalam program Studi Independen **Android Developer di Binar Academy**.
 
-Sebelumnya saya menjadi Back End Developer di Aksaramaya, menangani pengembangan API, desain database, dan integrasi sistem menggunakan Node.js, Go, dan TypeScript. Saya juga mengikuti program studi independen Android Developer di Binar Academy sebagai ketua tim.
-
-Di luar coding, saya menulis artikel teknis di Medium tentang REST API, Express, dan Go, serta membagikan tutorial pengembangan di kanal YouTube Tegar Penemuan setup tools (VS Code, Ubuntu/Linux), database (MongoDB, MySQL, SQLite), hingga Java dan Android — dengan tujuan berbagi ilmu dan memberikan manfaat bagi yang membutuhkan. Saya percaya: lambat tertinggal, malas tertindas, berhenti mati.
-
-Beberapa teknologi yang biasa saya gunakan: JavaScript / TypeScript, Node.js, Go, Express, MongoDB, React, Redis, RabbitMQ, Docker, AWS, Android (Kotlin).
+Di luar pekerjaan utama, saya aktif berbagi pengetahuan teknis melalui tulisan di [Medium](https://medium.com/@tegarpenemuan) (seputar REST API, Express, dan Go), seri catatan belajar di [Blog](/blog/), serta tutorial pengembangan perangkat lunak di kanal YouTube [Tegar Penemuan](https://www.youtube.com/@TegarPenemuan) mulai dari setup lingkungan kerja, database (MongoDB, MySQL, SQLite), hingga Java dan Android.

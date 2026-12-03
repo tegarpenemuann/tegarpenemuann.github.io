@@ -3,35 +3,46 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import PfJob from './components/PfJob.vue'
 import PfProject from './components/PfProject.vue'
+import PfArticle from './components/PfArticle.vue'
+import PfPill from './components/PfPill.vue'
 
 const { frontmatter } = useData()
 
 const hero = computed(() => frontmatter.value.hero || {})
+const skills = computed(() => frontmatter.value.skills || [])
 const experience = computed(() => frontmatter.value.experience || [])
 const projects = computed(() => frontmatter.value.projects || [])
+const articles = computed(() => frontmatter.value.articles || [])
 const socials = computed(() => frontmatter.value.socials || [])
 const extraNav = computed(() => frontmatter.value.nav || [])
-const connectLinks = computed(() => frontmatter.value.connect?.links || [])
+const connect = computed(() => frontmatter.value.connect || {})
+const connectLinks = computed(() => connect.value.links || [])
 const footer = computed(() => frontmatter.value.footer || '')
 
-/* Tulisan kerangka halaman (nav kolom kiri, judul section, label tautan)
-   dibaca dari frontmatter `labels`, bukan di-hardcode di sini. Jadi versi
-   Indonesia dan Inggris masing-masing punya kata-katanya sendiri di file
-   markdown-nya — lihat docs/index.md dan docs/en/index.md.
-
-   `sections` sengaja satu array: satu tempat yang menentukan urutan nav,
-   id anchor, dan judul section sekaligus. */
 const labels = computed(() => frontmatter.value.labels || {})
-const sections = computed(() => labels.value.sections || [])
+const allSections = computed(() => labels.value.sections || [])
+
+const sectionAvailability = computed(() => ({
+  about: true,
+  experience: experience.value.length > 0,
+  projects: projects.value.length > 0,
+  writing: articles.value.length > 0
+}))
+
+const visibleSections = computed(() =>
+  allSections.value.filter((item) => sectionAvailability.value[item.id] !== false)
+)
 
 function heading(id) {
-  const found = sections.value.find((item) => item.id === id)
+  const found = visibleSections.value.find((item) => item.id === id)
   return found ? found.heading : ''
 }
 
-/* Ikon disalin persis dari situs referensi.
-   VitePress hanya punya ikon github/linkedin/youtube, tidak ada medium,
-   jadi keempatnya kita gambar sendiri supaya identik. */
+function sectionNumber(id) {
+  const index = visibleSections.value.findIndex((item) => item.id === id)
+  return index >= 0 ? `${pad(index + 1)}.` : ''
+}
+
 const ICONS = {
   github:
     'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
@@ -43,18 +54,29 @@ const ICONS = {
     'M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z'
 }
 
-/* Menu anchor di kolom kiri — urutannya dari frontmatter `labels.sections`. */
+const SOCIAL_LABELS = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  medium: 'Medium',
+  youtube: 'YouTube'
+}
 
-const active = ref('')
+const active = ref('about')
 
 let observer = null
 
 function handleScroll() {
-  if (window.scrollY < 200) active.value = ''
+  if (window.scrollY < 160 && visibleSections.value.length) {
+    active.value = visibleSections.value[0].id
+  }
 }
 
 onMounted(() => {
-  const targets = sections.value
+  if (visibleSections.value.length) {
+    active.value = visibleSections.value[0].id
+  }
+
+  const targets = visibleSections.value
     .map((item) => document.getElementById(item.id))
     .filter(Boolean)
 
@@ -64,7 +86,7 @@ onMounted(() => {
         if (entry.isIntersecting) active.value = entry.target.id
       })
     },
-    { rootMargin: '-45% 0px -55% 0px' }
+    { rootMargin: '-35% 0px -55% 0px' }
   )
 
   targets.forEach((target) => observer.observe(target))
@@ -79,6 +101,10 @@ onUnmounted(() => {
 function pad(n) {
   return String(n).padStart(2, '0')
 }
+
+function isExternal(url) {
+  return /^https?:\/\//.test(url || '')
+}
 </script>
 
 <template>
@@ -87,12 +113,18 @@ function pad(n) {
       <!-- ============ Kolom kiri ============ -->
       <div class="pf-side">
         <div>
-          <img
-            v-if="hero.logo"
-            class="pf-logo"
-            :src="hero.logo"
-            :alt="hero.name || labels.logoAlt"
-          />
+          <div class="pf-brand">
+            <img
+              v-if="hero.logo"
+              class="pf-logo"
+              :src="hero.logo"
+              :alt="hero.name || labels.logoAlt"
+            />
+            <span v-if="hero.badge" class="pf-badge">
+              <span class="pf-badge-dot" aria-hidden="true" />
+              {{ hero.badge }}
+            </span>
+          </div>
 
           <h1 class="pf-name">
             <a id="top" href="#top">{{ hero.name }}</a>
@@ -106,7 +138,7 @@ function pad(n) {
 
           <nav class="pf-nav" :aria-label="labels.navAria">
             <ul>
-              <li v-for="item in sections" :key="item.id">
+              <li v-for="item in visibleSections" :key="item.id">
                 <a
                   :href="`#${item.id}`"
                   :class="{ 'is-active': active === item.id }"
@@ -125,14 +157,15 @@ function pad(n) {
           </nav>
         </div>
 
-        <div class="pf-side-bottom">
+        <div v-if="socials.length" class="pf-side-bottom">
           <ul class="pf-socials" :aria-label="labels.socialsAria">
             <li v-for="social in socials" :key="social.link">
               <a
                 :href="social.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                :aria-label="social.icon"
+                :aria-label="social.label || SOCIAL_LABELS[social.icon] || social.icon"
+                :title="social.label || SOCIAL_LABELS[social.icon] || social.icon"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path :d="ICONS[social.icon] || ICONS.github" />
@@ -145,20 +178,29 @@ function pad(n) {
 
       <!-- ============ Kolom kanan ============ -->
       <main class="pf-main">
-        <!-- 01. about — teksnya dari markdown -->
+        <!-- Tentang -->
         <section id="about" class="pf-section">
           <div class="pf-head">
-            <h2><span class="pf-num">01.</span>{{ heading('about') }}</h2>
+            <h2><span class="pf-num">{{ sectionNumber('about') }}</span>{{ heading('about') }}</h2>
           </div>
           <div class="pf-prose">
             <Content />
           </div>
+
+          <div v-if="skills.length" class="pf-skills">
+            <div v-for="group in skills" :key="group.group" class="pf-skill-group">
+              <h3 class="pf-skill-title">{{ group.group }}</h3>
+              <ul class="pf-pills">
+                <PfPill v-for="item in group.items" :key="item" :label="item" />
+              </ul>
+            </div>
+          </div>
         </section>
 
-        <!-- 02. experience -->
+        <!-- Pengalaman -->
         <section v-if="experience.length" id="experience" class="pf-section">
           <div class="pf-head">
-            <h2><span class="pf-num">02.</span>{{ heading('experience') }}</h2>
+            <h2><span class="pf-num">{{ sectionNumber('experience') }}</span>{{ heading('experience') }}</h2>
           </div>
           <ol class="pf-list">
             <PfJob
@@ -168,15 +210,16 @@ function pad(n) {
               :role="job.role"
               :company="job.company"
               :desc="job.desc"
+              :highlights="job.highlights || []"
               :tags="job.tags || []"
             />
           </ol>
         </section>
 
-        <!-- 03. projects -->
+        <!-- Proyek (tampil otomatis bila data projects diisi) -->
         <section v-if="projects.length" id="projects" class="pf-section">
           <div class="pf-head">
-            <h2><span class="pf-num">03.</span>{{ heading('projects') }}</h2>
+            <h2><span class="pf-num">{{ sectionNumber('projects') }}</span>{{ heading('projects') }}</h2>
           </div>
           <ul class="pf-list">
             <PfProject
@@ -193,16 +236,48 @@ function pad(n) {
               :demo-label="labels.demo"
             />
           </ul>
+        </section>
 
-          <div v-if="connectLinks.length" class="pf-connect">
+        <!-- Tulisan Teknis / Blog -->
+        <section v-if="articles.length" id="writing" class="pf-section">
+          <div class="pf-head">
+            <h2><span class="pf-num">{{ sectionNumber('writing') }}</span>{{ heading('writing') }}</h2>
+          </div>
+          <ul class="pf-list">
+            <PfArticle
+              v-for="article in articles"
+              :key="article.link"
+              :date="article.meta"
+              :title="article.title"
+              :link="article.link"
+              :desc="article.desc"
+            />
+          </ul>
+          <p v-if="labels.allArticles && labels.allArticlesLink" class="pf-more">
+            <a :href="labels.allArticlesLink">
+              {{ labels.allArticles }}
+              <svg class="pf-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </p>
+        </section>
+
+        <!-- Blok ajakan terhubung (selalu tampil meski projects kosong) -->
+        <section v-if="connectLinks.length" class="pf-connect-card">
+          <h2 v-if="connect.heading" class="pf-connect-title">{{ connect.heading }}</h2>
+          <p v-if="connect.desc" class="pf-connect-desc">{{ connect.desc }}</p>
+          <div class="pf-connect">
             <a
               v-for="item in connectLinks"
               :key="item.link"
               class="pf-cta"
               :class="`pf-cta--${item.variant || 'alt'}`"
               :href="item.link"
-              target="_blank"
-              rel="noopener noreferrer"
+              :target="isExternal(item.link) ? '_blank' : undefined"
+              :rel="isExternal(item.link) ? 'noopener noreferrer' : undefined"
             >
               <svg
                 v-if="ICONS[item.icon]"

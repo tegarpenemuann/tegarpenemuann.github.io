@@ -117,15 +117,45 @@ body:has(.pf-page) {
    dengan latar berkasnya, tanda tampil utuh dan goresannya ~3.8px di kotak
    48px — sebelumnya (berkas 460px penuh + `cover`) hanya ~1.6px, praktis
    berupa bulatan hitam dengan coretan samar. */
+.pf-page .pf-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
 .pf-page .pf-logo {
   display: block;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0;
   height: 3rem;
   width: 3rem;
   border-radius: 0.625rem;
   border: 1px solid var(--vp-c-divider);
   background-color: #000;
   object-fit: contain;
+}
+
+.pf-page .pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--pf-slate-dim);
+}
+
+.pf-page .pf-badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--vp-c-green-1, #10b981);
+  flex-shrink: 0;
 }
 
 .pf-page .pf-name {
@@ -175,9 +205,13 @@ body:has(.pf-page) {
 }
 
 .pf-page .pf-motto {
-  margin: 1rem 0 0;
-  max-width: 20rem;
-  line-height: 1.5;
+  margin: 1.125rem 0 0;
+  padding-left: 0.875rem;
+  max-width: 22rem;
+  border-left: 2px solid var(--vp-c-divider);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.55;
   color: var(--pf-slate-dim);
 }
 
@@ -241,15 +275,19 @@ body:has(.pf-page) {
 
 /* --- Sosial media --- */
 
-.pf-side-bottom { display: none; }
+.pf-side-bottom {
+  display: block;
+  margin-top: 1.75rem;
+}
 
 @media (min-width: 64rem) {
-  /* Jarak tetap dari nav, bukan didorong ke dasar layar. */
-  .pf-side-bottom { display: block; margin-top: 4rem; }
+  .pf-side-bottom {
+    margin-top: 3.5rem;
+  }
 }
 
 .pf-page .pf-socials {
-  margin: 2rem 0 0 0.25rem;
+  margin: 0;
   padding: 0;
   display: flex;
   align-items: center;
@@ -427,6 +465,39 @@ body:has(.pf-page) {
 
 .pf-page .pf-prose strong { color: var(--pf-slate); }
 
+/* --- Matriks keahlian (di bawah Tentang) --- */
+
+.pf-page .pf-skills {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vp-c-divider);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .pf-page .pf-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-page .pf-skill-title {
+  margin: 0 0 0.375rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--pf-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pf-slate);
+}
+
+.pf-page .pf-skill-group .pf-pills {
+  margin-top: 0;
+}
+
 /* --------------------------------------------------------------------------
    Daftar item (pengalaman & proyek)
    -------------------------------------------------------------------------- */
@@ -552,8 +623,52 @@ body:has(.pf-page) {
 .pf-page .pf-desc {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--pf-slate-dim);
+}
+
+.pf-page .pf-highlights {
+  margin: 0.625rem 0 0;
+  padding-left: 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--pf-slate-dim);
+}
+
+.pf-page .pf-highlights li {
+  margin: 0.25rem 0;
+}
+
+.pf-page .pf-more {
+  margin: 2rem 0 0;
+}
+
+.pf-page .pf-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pf-slate);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.pf-page .pf-more a:hover,
+.pf-page .pf-more a:focus-visible {
+  color: var(--pf-accent);
+}
+
+.pf-page .pf-more a .pf-arrow {
+  margin-left: 0;
+  transform: translateX(0);
+}
+
+@media (hover: hover) {
+  .pf-page .pf-more a:hover .pf-arrow,
+  .pf-page .pf-more a:focus-visible .pf-arrow {
+    transform: translateX(0.25rem);
+  }
 }
 
 /* --- Pill teknologi --- */
@@ -710,8 +825,35 @@ body:has(.pf-page) {
 /* Aksi penutup: sekarang tombol sungguhan yang memakai token tombol tema
    VitePress, jadi warnanya otomatis benar di terang maupun gelap — dulu
    hanya teks yang kebetulan mirip tautan. */
+.pf-page .pf-connect-card {
+  margin-bottom: 3.5rem;
+  padding: 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.pf-page .pf-connect-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--pf-slate);
+}
+
+.pf-page .pf-connect-desc {
+  margin: 0.5rem 0 0;
+  max-width: 30rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--pf-slate-dim);
+}
+
 .pf-page .pf-connect {
-  margin-top: 3rem;
+  margin-top: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -781,9 +923,10 @@ html:not(.dark) .pf-page .pf-cta--brand:hover {
 }
 
 .pf-page .pf-footer {
-  max-width: 28rem;
+  padding-top: 1.5rem;
   padding-bottom: 4rem;
-  font-size: 0.875rem;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--pf-slate-dim);
 }

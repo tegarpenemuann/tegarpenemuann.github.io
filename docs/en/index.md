@@ -6,12 +6,11 @@ titleTemplate: false
 hero:
   name: Tegar Penemuan
   role: Fullstack Developer
-  tagline: Building web apps and APIs, from the interface down to the database.
+  badge: ""
+  tagline: ""
   motto: Fall behind if you're slow, get crushed if you're lazy, stop and you're finished.
   logo: /images/logo-mark.png
 
-# Page chrome — not content. REQUIRED.
-# `sections` drives the left-column nav and the section headings.
 labels:
   sections:
     - id: about
@@ -23,39 +22,83 @@ labels:
     - id: projects
       nav: Projects
       heading: Selected Projects
+    - id: writing
+      nav: Writing
+      heading: Technical Writing Series
   source: Source Code
   demo: Demo
+  allArticles: Browse all series on the Blog
+  allArticlesLink: /en/blog/
   navAria: Main navigation
   socialsAria: Social media
-  logoAlt: Logo
+  logoAlt: Tegar Penemuan Logo
 
 socials:
   - icon: github
+    label: GitHub
     link: https://github.com/tegarpenemuann
   - icon: linkedin
+    label: LinkedIn
     link: https://www.linkedin.com/in/tegar-penemuan-802727186/
   - icon: medium
+    label: Medium
     link: https://medium.com/@tegarpenemuan
   - icon: youtube
+    label: YouTube
     link: https://www.youtube.com/@TegarPenemuan
 
+skills:
+  - group: Frontend
+    items:
+      - TypeScript
+      - JavaScript
+      - React
+  - group: Backend & Databases
+    items:
+      - Node.js
+      - Go
+      - Express
+      - MongoDB
+      - MySQL
+      - Redis
+  - group: Infrastructure & Messaging
+    items:
+      - Docker
+      - AWS
+      - RabbitMQ
+      - ELK Stack
+  - group: Mobile & Practices
+    items:
+      - Kotlin (Android)
+      - MVVM
+      - RoomDB
+      - CI/CD
+
 experience:
-  - period: 2024 — Present
+  - period: 2024 - Present
     role: Full Stack Developer
     company: PT Ethos Kreatif Indonesia
-    desc: "Building and maintaining full-stack web applications for clients, covering the frontend, APIs, and database integration."
+    desc: Developing and maintaining end-to-end full-stack web applications for clients.
+    highlights:
+      - Building responsive, maintainable user interfaces with React and TypeScript.
+      - Designing and implementing Node.js APIs and database integrations.
+      - Supporting production stability, performance, and ongoing feature delivery.
     tags:
-      - JavaScript
       - TypeScript
-      - Node.js
+      - JavaScript
       - React
+      - Node.js
   - period: "2023"
     role: Back End Developer
     company: Aksaramaya
-    desc: "Developing APIs, designing databases, and integrating systems to deliver reliable backend services."
+    desc: Focused on building reliable, scalable backend services and cross-system integrations.
+    highlights:
+      - Developed REST APIs and designed database schemas using Node.js, Go, and TypeScript.
+      - Implemented caching and asynchronous messaging with Redis and RabbitMQ.
+      - Supported containerized deployments and observability with Docker, AWS, and ELK Stack.
     tags:
-      - Node.js
       - Go
+      - Node.js
       - TypeScript
       - Redis
       - RabbitMQ
@@ -65,92 +108,67 @@ experience:
   - period: "2022"
     role: Android Developer (Independent Study)
     company: Binar Academy
-    desc: "Building Android applications with the MVVM architecture, API integration, and CI/CD pipelines. Serving as team lead."
+    desc: Completed a project-based Android engineering program and served as team lead.
+    highlights:
+      - Built Android applications in Kotlin using MVVM architecture and RoomDB local persistence.
+      - Integrated REST APIs and set up CI/CD workflows for automated builds and checks.
     tags:
       - Kotlin
       - RoomDB
       - MVVM
       - CI/CD
 
-projects:
-  - title: Task Management App
-    url: https://example.com/project-a
-    desc: "A web app for managing tasks and productivity, with drag-and-drop, filters, and local data storage."
-    tags:
-      - React
-      - TypeScript
-      - Tailwind CSS
-    repo: https://github.com/username/project-a
-    demo: https://example.com/project-a
-  - title: Sales Analytics Dashboard
-    url: https://example.com/project-b
-    desc: "An interactive dashboard for visualising sales data with real-time charts and exportable reports."
-    tags:
-      - Chart.js
-      - Node.js
-    repo: https://github.com/username/project-b
-    demo: https://example.com/project-b
-  - title: Simple E-Commerce Site
-    url: https://example.com/project-c
-    desc: "An online store with a shopping cart, checkout, and payment integration. Built with a focus on performance and SEO."
-    tags:
-      - Astro
-      - Tailwind CSS
-      - Stripe
-    repo: https://github.com/username/project-c
-    demo: https://example.com/project-c
-  - title: Online Resume Builder
-    url: https://example.com/project-d
-    desc: "A tool for building professional resumes from customisable templates, downloadable as a PDF."
-    tags:
-      - Vue
-      - JavaScript
-      - CSS
-    repo: https://github.com/username/project-d
-    demo: https://example.com/project-d
-  - title: Weather App with Local Forecast
-    url: https://example.com/project-e
-    desc: "A weather app showing current conditions and a seven-day forecast based on the user's location."
-    tags:
-      - React
-      - OpenWeather API
-      - Vite
-    repo: https://github.com/username/project-e
-    demo: https://example.com/project-e
-  - title: Portfolio Website Clone
-    url: https://example.com/project-f
-    desc: "A learning project: rebuilding the look of a modern portfolio website, with a focus on accessibility and performance."
-    tags:
-      - HTML
-      - CSS
-      - JavaScript
-    repo: https://github.com/username/project-f
-    demo: https://example.com/project-f
+# Add a `projects:` list here once real projects are ready to showcase.
+# The "Selected Projects" section will automatically appear on the page and nav.
+# Example format:
+# projects:
+#   - title: Project Name
+#     url: https://example.com
+#     desc: Concise summary of what the project solves and key features.
+#     tags: [React, TypeScript, Go]
+#     repo: https://github.com/tegarpenemuann/repo-name
+#     demo: https://example.com
+
+articles:
+  - meta: 8 Parts · Frontend
+    title: Learning React + TypeScript (ReactTS) from Scratch
+    link: /en/blog/reactts-dasar-01-pengenalan
+    desc: Step-by-step guide from Vite setup, props, state, hooks, and generics to testing and production builds.
+  - meta: 8 Parts · Backend
+    title: Learning Go from Scratch
+    link: /en/blog/golang-dasar-01-pengenalan
+    desc: Go fundamentals through goroutines, channels, WaitGroup, Mutex, and Tickers with hands-on challenges.
+  - meta: 8 Parts · DevOps
+    title: Learning Docker from Scratch
+    link: /en/blog/docker-dasar-01-pengenalan
+    desc: Practical container workflows covering images, Dockerfiles, volumes, networking, Compose, and multi-stage builds.
+  - meta: 8 Parts · Cloud
+    title: Learning Kubernetes from Scratch
+    link: /en/blog/kubernetes-dasar-01-pengenalan
+    desc: Container orchestration fundamentals including Pods, Deployments, Services, Ingress, storage, scaling, and debugging.
+  - meta: 8 Parts · Systems
+    title: Learning Rust from Scratch
+    link: /en/blog/rust-dasar-01-pengenalan
+    desc: Core Rust concepts covering ownership, borrowing, enums, error handling, traits, and basic concurrency.
 
 connect:
+  heading: Let's Connect
+  desc: Open to technical discussions, product collaborations, and new engineering opportunities.
   links:
-    - text: Let's Connect on LinkedIn
+    - text: Connect on LinkedIn
       link: https://www.linkedin.com/in/tegar-penemuan-802727186/
       icon: linkedin
       variant: brand
-    - text: See My Code on GitHub
+    - text: View GitHub Profile
       link: https://github.com/tegarpenemuann
       icon: github
       variant: alt
 
-footer: '<strong>Tegar Penemuan</strong> — ©2026.'
+footer: '<strong>Tegar Penemuan</strong> · Fullstack Developer · © 2026'
 ---
 
-<!--
-  English version of the home page. The Indonesian one lives at docs/index.md.
-  The text below is the "01. About Me" section — edit it like normal markdown,
-  one paragraph per blank-line-separated block.
--->
+I am an **Informatics graduate from Universitas Amikom Purwokerto (GPA 3.88)** currently working as a **Fullstack Developer at PT Ethos Kreatif Indonesia**. I focus on building end-to-end web products, from clean, responsive user interfaces down to reliable APIs and database systems.
 
-An Informatics graduate from Universitas Amikom Purwokerto (GPA 3.88), now working as a Fullstack Developer at PT Ethos Kreatif Indonesia. I enjoy building end-to-end products, from a tidy interface all the way down to reliable APIs and backend systems.
+Previously, I worked as a **Back End Developer at Aksaramaya**, developing APIs, designing databases, and integrating services with Node.js, Go, TypeScript, Redis, RabbitMQ, Docker, and AWS. I also served as team lead during the **Android Developer** independent study program at **Binar Academy**.
 
-Previously I was a Back End Developer at Aksaramaya, working on API development, database design, and system integration with Node.js, Go, and TypeScript. I also completed an independent Android Developer study programme at Binar Academy as team lead.
-
-Outside of coding, I write technical articles on Medium about REST APIs, Express, and Go, and share development tutorials on the Tegar Penemuan YouTube channel — setting up tools (VS Code, Ubuntu/Linux), databases (MongoDB, MySQL, SQLite), through to Java and Android — with the aim of sharing what I know and being useful to those who need it. My belief: fall behind if you're slow, get crushed if you're lazy, stop and you're finished.
-
-Technologies I use regularly: JavaScript / TypeScript, Node.js, Go, Express, MongoDB, React, Redis, RabbitMQ, Docker, AWS, Android (Kotlin).
+Outside day-to-day engineering work, I share technical knowledge through articles on [Medium](https://medium.com/@tegarpenemuan) (REST APIs, Express, and Go), structured learning series on this [Blog](/en/blog/), and software development tutorials on the [Tegar Penemuan](https://www.youtube.com/@TegarPenemuan) YouTube channel covering developer tooling, databases (MongoDB, MySQL, SQLite), Java, and Android.

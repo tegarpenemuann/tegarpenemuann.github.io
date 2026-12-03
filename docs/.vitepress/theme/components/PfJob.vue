@@ -6,6 +6,7 @@ defineProps({
   role: { type: String, default: '' },
   company: { type: String, default: '' },
   desc: { type: String, default: '' },
+  highlights: { type: Array, default: () => [] },
   tags: { type: Array, default: () => [] }
 })
 </script>
@@ -18,7 +19,10 @@ defineProps({
       <div class="pf-job-body">
         <h3 class="pf-h3"><span>{{ role }}</span></h3>
         <div class="pf-company">{{ company }}</div>
-        <p class="pf-desc">{{ desc }}</p>
+        <p v-if="desc" class="pf-desc">{{ desc }}</p>
+        <ul v-if="highlights.length" class="pf-highlights">
+          <li v-for="point in highlights" :key="point">{{ point }}</li>
+        </ul>
         <ul v-if="tags.length" class="pf-pills">
           <PfPill v-for="tag in tags" :key="tag" :label="tag" />
         </ul>
