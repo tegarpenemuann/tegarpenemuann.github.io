@@ -213,4 +213,5 @@ it('mengembalikan hitungan ke 0 saat tombol Reset diklik', async () => {
 - Terapkan `memo`, `useMemo`, dan `useCallback` secara terukur berdasarkan kebutuhan nyata.
 - Uji perilaku UI dari sudut pandang pengguna menggunakan Vitest dan React Testing Library.
 - Selalu jalankan `tsc -b` / `tsc --noEmit` sebelum `vite build` di CI/CD maupun lokal.
-- Langkah lanjut: React Router / TanStack Router, TanStack Query, validasi form (React Hook Form + Zod), serta React 19 / Next.js.
+
+Lanjut ke praktik integrasi fullstack bersama backend Go di [Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token JWT](/blog/reactts-dasar-09-api-client-jwt-refresh).

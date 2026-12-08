@@ -8,7 +8,7 @@ Catatan dan tulisan seputar pengembangan web, backend, dan Android.
 
 ## Seri: Belajar Golang dari Dasar
 
-Seri delapan bagian untuk belajar Go langkah demi langkah, dari instalasi sampai goroutine, channel, WaitGroup, Mutex, dan Ticker. Setiap artikel dilengkapi challenge dengan solusi tersembunyi.
+Seri enam belas bagian untuk belajar Go langkah demi langkah, mulai dari instalasi, goroutine, channel, Mutex, dan Ticker hingga membangun REST API Clean Architecture lengkap (Gin, GORM, Viper, Swaggo Swagger, `golang-migrate`, PostgreSQL Docker, JWT + Refresh Token, CRUD Avatar Profile, dan CRUD Todo). Setiap artikel dilengkapi challenge dengan solusi tersembunyi.
 
 - [01. Pengenalan Go: Instalasi, Module, dan Program Pertama](/blog/golang-dasar-01-pengenalan)
 - [02. Variabel, Tipe Data, dan Konstanta](/blog/golang-dasar-02-variabel-tipe-data)
@@ -18,6 +18,14 @@ Seri delapan bagian untuk belajar Go langkah demi langkah, dari instalasi sampai
 - [06. Pointer, Method, dan Interface](/blog/golang-dasar-06-method-interface-pointer)
 - [07. Goroutine, Channel, dan WaitGroup](/blog/golang-dasar-07-goroutine-channel-waitgroup)
 - [08. Mutex, Race Condition, dan Ticker](/blog/golang-dasar-08-mutex-ticker)
+- [09. Setup Proyek Go Clean Architecture, Viper, dan PostgreSQL Docker](/blog/golang-clean-api-01-setup-clean-arch)
+- [10. Database Migration dengan golang-migrate dan Entity GORM](/blog/golang-clean-api-02-migration-entity)
+- [11. Security: Password Hashing, JWT Access Token, dan Refresh Token](/blog/golang-clean-api-03-jwt-refresh-token)
+- [12. Implementasi Auth: Register, Login, Refresh Token, dan Logout](/blog/golang-clean-api-04-auth-register-login)
+- [13. Update Profile dan CRUD Image Avatar dengan Gin Multipart](/blog/golang-clean-api-05-profile-upload-image)
+- [14. Implementasi CRUD Todo Terproteksi per User dengan Gin dan GORM](/blog/golang-clean-api-06-crud-todo)
+- [15. Dokumentasi API dengan Swaggo Swagger dan Dependency Injection di main.go](/blog/golang-clean-api-07-swagger-wiring)
+- [16. Dockerize Aplikasi Go, Unit Testing Usecase, dan Checklist Produksi](/blog/golang-clean-api-08-docker-testing-deploy)
 
 ## Seri: Belajar Docker dari Dasar
 
@@ -60,7 +68,7 @@ Seri delapan bagian untuk belajar Rust dari fondasi sampai concurrency dasar, de
 
 ## Seri: Belajar React + TypeScript (ReactTS) dari Dasar
 
-Seri delapan bagian untuk belajar membangun antarmuka web modern dengan React dan TypeScript, mulai dari setup Vite, props, state, event handling, conditional & list rendering, `useEffect` dan data fetching, `useRef`/`useReducer`/Context, custom hooks & generics, hingga struktur proyek, testing, dan build produksi.
+Seri dua belas bagian untuk belajar membangun antarmuka web modern dengan React dan TypeScript, dari setup Vite, props, state, hooks, generics, dan testing hingga integrasi penuh ke REST API Go (Axios auto-refresh JWT, AuthContext, upload/hapus avatar FormData, dan CRUD Todo).
 
 - [01. Pengenalan ReactTS: Setup Vite, Struktur Proyek, dan Komponen Pertama](/blog/reactts-dasar-01-pengenalan)
 - [02. Props, Type vs Interface, dan Komposisi Komponen](/blog/reactts-dasar-02-props-komponen)
@@ -70,6 +78,44 @@ Seri delapan bagian untuk belajar membangun antarmuka web modern dengan React da
 - [06. useRef, useReducer, dan Context API dengan TypeScript](/blog/reactts-dasar-06-hooks-ref-reducer-context)
 - [07. Custom Hooks, Generic Component, dan Utility Types](/blog/reactts-dasar-07-custom-hooks-generics)
 - [08. Struktur Proyek, Optimasi, Testing, dan Build Produksi](/blog/reactts-dasar-08-struktur-testing-build)
+- [09. Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token JWT](/blog/reactts-dasar-09-api-client-jwt-refresh)
+- [10. Auth Flow di ReactTS: AuthContext, Register, Login, Logout, dan Protected Route](/blog/reactts-dasar-10-auth-login-register-route)
+- [11. Update Profile dan CRUD Gambar Avatar dengan FormData di ReactTS](/blog/reactts-dasar-11-profile-avatar-upload)
+- [12. Integrasi CRUD Todo Fullstack: Search, Filter, Pagination, dan Error Handling](/blog/reactts-dasar-12-crud-todo-fullstack)
+
+## Seri: Belajar Flutter dari Nol sampai Aplikasi CRUD Image & Integrasi API Go
+
+Seri dua belas bagian (zero to hero) untuk belajar Flutter dan Dart beserta tautan dokumentasi resminya, dari instalasi, widget dasar, layout, SQLite + `image_picker` (CRUD Image lokal), hingga integrasi penuh ke REST API Go memakai `Dio`, `flutter_secure_storage`, auto-refresh JWT, upload avatar, dan CRUD Todo.
+
+- [01. Pengenalan Flutter: Install, Setup, dan Aplikasi Pertama](/blog/flutter-dasar-01-pengenalan)
+- [02. Dasar Dart, Widget Tree, dan Stateless vs Stateful](/blog/flutter-dasar-02-dart-widget-dasar)
+- [03. Layout, Styling, dan ListView di Flutter](/blog/flutter-dasar-03-layout-styling-list)
+- [04. Navigasi Antar Halaman, Form, dan Validasi Input](/blog/flutter-dasar-04-navigasi-form-validasi)
+- [05. Async Programming, State Management Dasar, dan Penyimpanan Lokal](/blog/flutter-dasar-05-state-async-storage)
+- [06. Mengambil dan Menyimpan Gambar dengan image_picker dan path_provider](/blog/flutter-dasar-06-image-picker-file)
+- [07. Proyek Zero to Hero: Aplikasi CRUD Image Sederhana](/blog/flutter-dasar-07-crud-image-app)
+- [08. Upload Gambar ke REST API, Debugging, Testing, dan Build Release](/blog/flutter-dasar-08-rest-api-testing-build)
+- [09. Integrasi API Go: Dio Client, Secure Storage, dan Auto Refresh Token JWT](/blog/flutter-dasar-09-dio-jwt-refresh-storage)
+- [10. Auth Flow di Flutter: AuthService, Login, Register, Logout, dan Auto-Login](/blog/flutter-dasar-10-auth-login-register)
+- [11. Update Profile dan CRUD Avatar Image ke Backend Go dengan Dio Multipart](/blog/flutter-dasar-11-profile-avatar-crud)
+- [12. Integrasi CRUD Todo API di Flutter: Search, Filter, Pagination, dan Pull-to-Refresh](/blog/flutter-dasar-12-crud-todo-api)
+
+## Seri: Belajar Kotlin & Jetpack Compose Zero to Hero hingga Integrasi API Go
+
+Seri dua belas bagian untuk belajar pengembangan Android native modern dengan Kotlin dan Jetpack Compose beserta tautan dokumentasi resminya: dari setup Android Studio, dasar Kotlin, layout Material 3, state, LazyColumn, Navigation, MVVM + Coroutines/StateFlow, RoomDB, testing & release, hingga integrasi penuh ke API Go (Retrofit, OkHttp Auto Refresh JWT, Photo Picker + Coil Avatar CRUD, dan Todo CRUD).
+
+- [01. Pengenalan Kotlin & Jetpack Compose: Setup Android Studio dan Aplikasi Pertama](/blog/compose-dasar-01-pengenalan)
+- [02. Dasar Kotlin untuk Compose: Null Safety, Data Class, Lambda, dan @Composable](/blog/compose-dasar-02-kotlin-dasar-composable)
+- [03. Layout, Modifier, Styling Material 3, dan Preview di Jetpack Compose](/blog/compose-dasar-03-layout-modifier-material3)
+- [04. State, Recomposition, State Hoisting, dan Form Input di Compose](/blog/compose-dasar-04-state-recomposition-form)
+- [05. LazyColumn, LazyVerticalGrid, dan Navigation Compose](/blog/compose-dasar-05-lazylist-navigation)
+- [06. Arsitektur MVVM: ViewModel, Kotlin Coroutines, dan StateFlow](/blog/compose-dasar-06-viewmodel-coroutines-flow)
+- [07. Penyimpanan Lokal Android: Room Database dan Preferences DataStore](/blog/compose-dasar-07-room-datastore-lokal)
+- [08. Debugging, Compose UI Testing, dan Build Release Android (APK & AAB)](/blog/compose-dasar-08-testing-debugging-release)
+- [09. Integrasi API Go: Retrofit, OkHttp, Token Storage, dan Auto Refresh Token JWT](/blog/compose-dasar-09-retrofit-okhttp-jwt-refresh)
+- [10. Auth Flow di Compose: AuthViewModel, Login, Register, Logout, dan Auto-Login](/blog/compose-dasar-10-auth-login-register)
+- [11. Update Profile dan CRUD Avatar Image ke API Go dengan Photo Picker, Coil, dan Retrofit Multipart](/blog/compose-dasar-11-profile-avatar-multipart)
+- [12. Integrasi CRUD Todo API di Compose: Search, FilterChip, Pagination, dan Pull-to-Refresh](/blog/compose-dasar-12-crud-todo-api)
 
 <!--
   Menambah artikel baru:

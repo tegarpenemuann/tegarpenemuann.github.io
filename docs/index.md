@@ -130,14 +130,22 @@ experience:
 #     demo: https://contoh.com
 
 articles:
-  - meta: 8 Bagian · Frontend
-    title: Belajar React + TypeScript (ReactTS) dari Dasar
+  - meta: 12 Bagian · Android
+    title: Belajar Kotlin & Jetpack Compose hingga Integrasi API Go
+    link: /blog/compose-dasar-01-pengenalan
+    desc: Zero to hero Android native (Material 3, MVVM, Coroutines, Room) hingga integrasi penuh API Go (Retrofit, OkHttp JWT Refresh, Avatar, & Todo).
+  - meta: 12 Bagian · Mobile
+    title: Belajar Flutter dari Nol sampai CRUD Image & Integrasi API Go
+    link: /blog/flutter-dasar-01-pengenalan
+    desc: Panduan zero to hero Flutter dan Dart hingga aplikasi CRUD Image lokal dan integrasi penuh ke API Go (Dio, JWT Refresh Token, Avatar, & Todo).
+  - meta: 12 Bagian · Frontend
+    title: Belajar React + TypeScript (ReactTS) hingga Integrasi Fullstack Go
     link: /blog/reactts-dasar-01-pengenalan
-    desc: Panduan terstruktur dari setup Vite, props, state, hooks, generics, hingga testing dan build produksi.
-  - meta: 8 Bagian · Backend
-    title: Belajar Golang dari Dasar
+    desc: Dari dasar ReactTS, hooks, dan generics sampai integrasi penuh ke API Go (Axios auto-refresh JWT, upload avatar FormData, dan CRUD Todo).
+  - meta: 16 Bagian · Backend
+    title: Belajar Golang dari Dasar hingga Clean Architecture REST API
     link: /blog/golang-dasar-01-pengenalan
-    desc: Dasar bahasa Go sampai goroutine, channel, WaitGroup, Mutex, dan Ticker lengkap dengan latihan.
+    desc: Dari dasar bahasa Go dan concurrency sampai membangun REST API (Gin, GORM, Viper, Swagger, golang-migrate, PostgreSQL Docker, JWT Refresh Token, & CRUD Avatar/Todo).
   - meta: 8 Bagian · DevOps
     title: Belajar Docker dari Dasar
     link: /blog/docker-dasar-01-pengenalan

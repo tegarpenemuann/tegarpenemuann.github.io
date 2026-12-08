@@ -130,14 +130,22 @@ experience:
 #     demo: https://example.com
 
 articles:
-  - meta: 8 Parts · Frontend
-    title: Learning React + TypeScript (ReactTS) from Scratch
+  - meta: 12 Parts · Android
+    title: Learning Kotlin & Jetpack Compose to Go API Integration
+    link: /en/blog/compose-dasar-01-pengenalan
+    desc: Zero-to-hero native Android (Material 3, MVVM, Coroutines, Room) through full Go API integration (Retrofit, OkHttp JWT Refresh, Avatar, & Todos).
+  - meta: 12 Parts · Mobile
+    title: Learning Flutter from Zero to CRUD Image & Go API Integration
+    link: /en/blog/flutter-dasar-01-pengenalan
+    desc: Zero-to-hero Flutter and Dart guide through local CRUD Image and full Go REST API integration (Dio, JWT Refresh Tokens, Avatar, & Todos).
+  - meta: 12 Parts · Frontend
+    title: Learning React + TypeScript (ReactTS) to Fullstack Go Integration
     link: /en/blog/reactts-dasar-01-pengenalan
-    desc: Step-by-step guide from Vite setup, props, state, hooks, and generics to testing and production builds.
-  - meta: 8 Parts · Backend
-    title: Learning Go from Scratch
+    desc: From ReactTS basics, hooks, and generics to full Go API integration (Axios auto-refresh JWT, FormData avatar upload, and Todo CRUD).
+  - meta: 16 Parts · Backend
+    title: Learning Go from Scratch to Clean Architecture REST API
     link: /en/blog/golang-dasar-01-pengenalan
-    desc: Go fundamentals through goroutines, channels, WaitGroup, Mutex, and Tickers with hands-on challenges.
+    desc: Go fundamentals and concurrency through a complete REST API (Gin, GORM, Viper, Swagger, golang-migrate, PostgreSQL Docker, JWT Refresh Tokens, & Avatar/Todo CRUD).
   - meta: 8 Parts · DevOps
     title: Learning Docker from Scratch
     link: /en/blog/docker-dasar-01-pengenalan

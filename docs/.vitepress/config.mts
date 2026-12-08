@@ -50,7 +50,15 @@ export default defineConfig({
                 { text: '05. Struct, Slice, dan Map', link: '/blog/golang-dasar-05-struct-slice-map' },
                 { text: '06. Pointer, Method, dan Interface', link: '/blog/golang-dasar-06-method-interface-pointer' },
                 { text: '07. Goroutine, Channel, dan WaitGroup', link: '/blog/golang-dasar-07-goroutine-channel-waitgroup' },
-                { text: '08. Mutex, Race Condition, dan Ticker', link: '/blog/golang-dasar-08-mutex-ticker' }
+                { text: '08. Mutex, Race Condition, dan Ticker', link: '/blog/golang-dasar-08-mutex-ticker' },
+                { text: '09. Setup Clean Architecture, Viper, dan Postgres Docker', link: '/blog/golang-clean-api-01-setup-clean-arch' },
+                { text: '10. golang-migrate dan Entity GORM', link: '/blog/golang-clean-api-02-migration-entity' },
+                { text: '11. JWT Access & Refresh Token', link: '/blog/golang-clean-api-03-jwt-refresh-token' },
+                { text: '12. Auth: Register, Login, Refresh, Logout', link: '/blog/golang-clean-api-04-auth-register-login' },
+                { text: '13. Update Profile & CRUD Avatar Image', link: '/blog/golang-clean-api-05-profile-upload-image' },
+                { text: '14. CRUD Todo per User', link: '/blog/golang-clean-api-06-crud-todo' },
+                { text: '15. Swaggo Swagger & Wiring main.go', link: '/blog/golang-clean-api-07-swagger-wiring' },
+                { text: '16. Dockerize, Unit Test, & Produksi', link: '/blog/golang-clean-api-08-docker-testing-deploy' }
               ]
             },
             {
@@ -106,7 +114,45 @@ export default defineConfig({
                 { text: '05. useEffect dan Data Fetching', link: '/blog/reactts-dasar-05-effect-data-fetching' },
                 { text: '06. useRef, useReducer, dan Context', link: '/blog/reactts-dasar-06-hooks-ref-reducer-context' },
                 { text: '07. Custom Hooks, Generics, dan Utility Types', link: '/blog/reactts-dasar-07-custom-hooks-generics' },
-                { text: '08. Struktur, Optimasi, Testing, dan Build', link: '/blog/reactts-dasar-08-struktur-testing-build' }
+                { text: '08. Struktur, Optimasi, Testing, dan Build', link: '/blog/reactts-dasar-08-struktur-testing-build' },
+                { text: '09. Integrasi API Go: Axios & Auto Refresh JWT', link: '/blog/reactts-dasar-09-api-client-jwt-refresh' },
+                { text: '10. Auth Flow: Login, Register, Protected Route', link: '/blog/reactts-dasar-10-auth-login-register-route' },
+                { text: '11. Update Profile & CRUD Avatar Image', link: '/blog/reactts-dasar-11-profile-avatar-upload' },
+                { text: '12. Integrasi CRUD Todo Fullstack', link: '/blog/reactts-dasar-12-crud-todo-fullstack' }
+              ]
+            },
+            {
+              text: 'Belajar Flutter dari Nol',
+              items: [
+                { text: '01. Pengenalan Flutter & Setup', link: '/blog/flutter-dasar-01-pengenalan' },
+                { text: '02. Dasar Dart & Widget Tree', link: '/blog/flutter-dasar-02-dart-widget-dasar' },
+                { text: '03. Layout, Styling, dan ListView', link: '/blog/flutter-dasar-03-layout-styling-list' },
+                { text: '04. Navigasi, Form, dan Validasi', link: '/blog/flutter-dasar-04-navigasi-form-validasi' },
+                { text: '05. Async, State, dan SQLite', link: '/blog/flutter-dasar-05-state-async-storage' },
+                { text: '06. image_picker dan path_provider', link: '/blog/flutter-dasar-06-image-picker-file' },
+                { text: '07. Proyek Aplikasi CRUD Image', link: '/blog/flutter-dasar-07-crud-image-app' },
+                { text: '08. REST API, Testing, dan Release', link: '/blog/flutter-dasar-08-rest-api-testing-build' },
+                { text: '09. Integrasi API Go: Dio & Auto Refresh JWT', link: '/blog/flutter-dasar-09-dio-jwt-refresh-storage' },
+                { text: '10. Auth Flow: Login, Register, Auto-Login', link: '/blog/flutter-dasar-10-auth-login-register' },
+                { text: '11. Update Profile & CRUD Avatar Image', link: '/blog/flutter-dasar-11-profile-avatar-crud' },
+                { text: '12. Integrasi CRUD Todo API', link: '/blog/flutter-dasar-12-crud-todo-api' }
+              ]
+            },
+            {
+              text: 'Kotlin & Jetpack Compose',
+              items: [
+                { text: '01. Pengenalan & Setup Android Studio', link: '/blog/compose-dasar-01-pengenalan' },
+                { text: '02. Dasar Kotlin & @Composable', link: '/blog/compose-dasar-02-kotlin-dasar-composable' },
+                { text: '03. Layout, Modifier, & Material 3', link: '/blog/compose-dasar-03-layout-modifier-material3' },
+                { text: '04. State, Recomposition, & Form', link: '/blog/compose-dasar-04-state-recomposition-form' },
+                { text: '05. LazyColumn & Navigation Compose', link: '/blog/compose-dasar-05-lazylist-navigation' },
+                { text: '06. MVVM: ViewModel, Coroutines, StateFlow', link: '/blog/compose-dasar-06-viewmodel-coroutines-flow' },
+                { text: '07. Room Database & DataStore', link: '/blog/compose-dasar-07-room-datastore-lokal' },
+                { text: '08. Debugging, UI Test, & Build Release', link: '/blog/compose-dasar-08-testing-debugging-release' },
+                { text: '09. Integrasi API Go: Retrofit & Auto Refresh JWT', link: '/blog/compose-dasar-09-retrofit-okhttp-jwt-refresh' },
+                { text: '10. Auth Flow: Login, Register, Auto-Login', link: '/blog/compose-dasar-10-auth-login-register' },
+                { text: '11. Update Profile & CRUD Avatar Image', link: '/blog/compose-dasar-11-profile-avatar-multipart' },
+                { text: '12. Integrasi CRUD Todo API', link: '/blog/compose-dasar-12-crud-todo-api' }
               ]
             },
             // Tambahkan grup artikel lain di sini bila diperlukan.
@@ -148,7 +194,15 @@ export default defineConfig({
                 { text: '05. Structs, Slices, and Maps', link: '/en/blog/golang-dasar-05-struct-slice-map' },
                 { text: '06. Pointers, Methods, and Interfaces', link: '/en/blog/golang-dasar-06-method-interface-pointer' },
                 { text: '07. Goroutines, Channels, and WaitGroup', link: '/en/blog/golang-dasar-07-goroutine-channel-waitgroup' },
-                { text: '08. Mutex, Race Conditions, and Tickers', link: '/en/blog/golang-dasar-08-mutex-ticker' }
+                { text: '08. Mutex, Race Conditions, and Tickers', link: '/en/blog/golang-dasar-08-mutex-ticker' },
+                { text: '09. Clean Architecture Setup, Viper, & Postgres Docker', link: '/en/blog/golang-clean-api-01-setup-clean-arch' },
+                { text: '10. golang-migrate and GORM Entities', link: '/en/blog/golang-clean-api-02-migration-entity' },
+                { text: '11. JWT Access & Refresh Tokens', link: '/en/blog/golang-clean-api-03-jwt-refresh-token' },
+                { text: '12. Auth: Register, Login, Refresh, Logout', link: '/en/blog/golang-clean-api-04-auth-register-login' },
+                { text: '13. Profile Update & Avatar Image CRUD', link: '/en/blog/golang-clean-api-05-profile-upload-image' },
+                { text: '14. Per-User Todo CRUD', link: '/en/blog/golang-clean-api-06-crud-todo' },
+                { text: '15. Swaggo Swagger & main.go Wiring', link: '/en/blog/golang-clean-api-07-swagger-wiring' },
+                { text: '16. Dockerize, Unit Tests, & Production', link: '/en/blog/golang-clean-api-08-docker-testing-deploy' }
               ]
             },
             {
@@ -204,7 +258,45 @@ export default defineConfig({
                 { text: '05. useEffect and Data Fetching', link: '/en/blog/reactts-dasar-05-effect-data-fetching' },
                 { text: '06. useRef, useReducer, and Context', link: '/en/blog/reactts-dasar-06-hooks-ref-reducer-context' },
                 { text: '07. Custom Hooks, Generics, and Utility Types', link: '/en/blog/reactts-dasar-07-custom-hooks-generics' },
-                { text: '08. Structure, Optimization, Testing, and Build', link: '/en/blog/reactts-dasar-08-struktur-testing-build' }
+                { text: '08. Structure, Optimization, Testing, and Build', link: '/en/blog/reactts-dasar-08-struktur-testing-build' },
+                { text: '09. Go API Integration: Axios & Auto JWT Refresh', link: '/en/blog/reactts-dasar-09-api-client-jwt-refresh' },
+                { text: '10. Auth Flow: Login, Register, Protected Routes', link: '/en/blog/reactts-dasar-10-auth-login-register-route' },
+                { text: '11. Profile Update & Avatar Image CRUD', link: '/en/blog/reactts-dasar-11-profile-avatar-upload' },
+                { text: '12. Fullstack Todo CRUD Integration', link: '/en/blog/reactts-dasar-12-crud-todo-fullstack' }
+              ]
+            },
+            {
+              text: 'Learning Flutter from Scratch',
+              items: [
+                { text: '01. Getting Started with Flutter', link: '/en/blog/flutter-dasar-01-pengenalan' },
+                { text: '02. Dart Basics & Widget Tree', link: '/en/blog/flutter-dasar-02-dart-widget-dasar' },
+                { text: '03. Layouts, Styling, and ListView', link: '/en/blog/flutter-dasar-03-layout-styling-list' },
+                { text: '04. Navigation, Forms, and Validation', link: '/en/blog/flutter-dasar-04-navigasi-form-validasi' },
+                { text: '05. Async, State, and SQLite', link: '/en/blog/flutter-dasar-05-state-async-storage' },
+                { text: '06. image_picker and path_provider', link: '/en/blog/flutter-dasar-06-image-picker-file' },
+                { text: '07. CRUD Image App Project', link: '/en/blog/flutter-dasar-07-crud-image-app' },
+                { text: '08. REST API, Testing, and Release', link: '/en/blog/flutter-dasar-08-rest-api-testing-build' },
+                { text: '09. Go API Integration: Dio & Auto JWT Refresh', link: '/en/blog/flutter-dasar-09-dio-jwt-refresh-storage' },
+                { text: '10. Auth Flow: Login, Register, Auto-Login', link: '/en/blog/flutter-dasar-10-auth-login-register' },
+                { text: '11. Profile Update & Avatar Image CRUD', link: '/en/blog/flutter-dasar-11-profile-avatar-crud' },
+                { text: '12. Todo CRUD API Integration', link: '/en/blog/flutter-dasar-12-crud-todo-api' }
+              ]
+            },
+            {
+              text: 'Kotlin & Jetpack Compose',
+              items: [
+                { text: '01. Getting Started & Android Studio', link: '/en/blog/compose-dasar-01-pengenalan' },
+                { text: '02. Kotlin Essentials & @Composable', link: '/en/blog/compose-dasar-02-kotlin-dasar-composable' },
+                { text: '03. Layouts, Modifiers, & Material 3', link: '/en/blog/compose-dasar-03-layout-modifier-material3' },
+                { text: '04. State, Recomposition, & Forms', link: '/en/blog/compose-dasar-04-state-recomposition-form' },
+                { text: '05. LazyColumn & Navigation Compose', link: '/en/blog/compose-dasar-05-lazylist-navigation' },
+                { text: '06. MVVM: ViewModel, Coroutines, StateFlow', link: '/en/blog/compose-dasar-06-viewmodel-coroutines-flow' },
+                { text: '07. Room Database & DataStore', link: '/en/blog/compose-dasar-07-room-datastore-lokal' },
+                { text: '08. Debugging, UI Tests, & Release Build', link: '/en/blog/compose-dasar-08-testing-debugging-release' },
+                { text: '09. Go API Integration: Retrofit & Auto JWT Refresh', link: '/en/blog/compose-dasar-09-retrofit-okhttp-jwt-refresh' },
+                { text: '10. Auth Flow: Login, Register, Auto-Login', link: '/en/blog/compose-dasar-10-auth-login-register' },
+                { text: '11. Profile Update & Avatar Image CRUD', link: '/en/blog/compose-dasar-11-profile-avatar-multipart' },
+                { text: '12. Todo CRUD API Integration', link: '/en/blog/compose-dasar-12-crud-todo-api' }
               ]
             },
             // Add other article groups here if needed.

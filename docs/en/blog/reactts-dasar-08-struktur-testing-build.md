@@ -213,4 +213,5 @@ it('resets the count back to 0 when Reset is clicked', async () => {
 - Apply `memo`, `useMemo`, and `useCallback` selectively when profiling justifies them.
 - Test UI behavior from the user's perspective with Vitest and React Testing Library.
 - Always run `tsc -b` / `tsc --noEmit` alongside `vite build` locally and in CI/CD.
-- Next steps: React Router / TanStack Router, TanStack Query, form validation (React Hook Form + Zod), and React 19 / Next.js.
+
+Next: connect this frontend to our Go backend in [Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh Token](/en/blog/reactts-dasar-09-api-client-jwt-refresh).

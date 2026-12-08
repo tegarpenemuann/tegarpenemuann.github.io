@@ -271,4 +271,4 @@ An alternative with `select` and a `done` channel is also good, especially when 
 - `sync.Mutex` protects critical sections; keep `Lock/Unlock` balanced.
 - `time.Ticker` produces periodic events; always `Stop()` it and use `select` when you need clean shutdown.
 
-This is the final part of the **Learning Go from Scratch** series. From here, you can continue with topics like context, HTTP servers, testing, or databases.
+Now that you have the Go language and concurrency fundamentals down, continue building a real-world API in [Go Clean Architecture Project Setup, Viper, and PostgreSQL with Docker](/en/blog/golang-clean-api-01-setup-clean-arch).

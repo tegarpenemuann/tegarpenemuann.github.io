@@ -271,4 +271,4 @@ Alternatif dengan `select` dan channel `done` juga bagus, terutama saat ada lebi
 - `sync.Mutex` melindungi critical section; gunakan `Lock/Unlock` secara seimbang.
 - `time.Ticker` menghasilkan event berkala; selalu `Stop()` dan gunakan `select` bila perlu berhenti rapi.
 
-Ini bagian terakhir seri **Belajar Golang dari Dasar**. Dari sini, kamu bisa lanjut ke topik seperti context, HTTP server, testing, atau database.
+Sekarang pondasi bahasa dan concurrency Go sudah lengkap. Lanjut praktik membangun proyek nyata di [Setup Proyek Go Clean Architecture, Viper, dan PostgreSQL Docker](/blog/golang-clean-api-01-setup-clean-arch).
