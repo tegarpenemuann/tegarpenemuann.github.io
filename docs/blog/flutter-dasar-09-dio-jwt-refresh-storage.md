@@ -4,7 +4,7 @@ title: "Integrasi API Go: Dio Client, Secure Storage, dan Auto Refresh Token JWT
 
 # Integrasi API Go: Dio Client, Secure Storage, dan Auto Refresh Token JWT
 
-Di lanjutan seri **Belajar Flutter dari Nol** (bagian 09 sampai 12) ini, kita menghubungkan aplikasi Flutter langsung ke backend [Go Clean Architecture REST API](/blog/golang-clean-api-01-setup-clean-arch) (Auth JWT + Refresh Token Rotation, Update Profile Avatar Image, dan Todo CRUD). Langkah pertama adalah menyiapkan `flutter_secure_storage` untuk menyimpan token secara terenkripsi dan `Dio` dengan **`QueuedInterceptorsWrapper`** agar refresh token saat `401` berjalan berurutan dan aman.
+Di lanjutan seri **Belajar Flutter dari Dasar** (bagian 09 sampai 12) ini, kita menghubungkan aplikasi Flutter langsung ke backend [Go Clean Architecture REST API](/blog/golang-clean-api-01-setup-clean-arch) (Auth JWT + Refresh Token Rotation, Update Profile Avatar Image, dan Todo CRUD). Langkah pertama adalah menyiapkan `flutter_secure_storage` untuk menyimpan token secara terenkripsi dan `Dio` dengan **`QueuedInterceptorsWrapper`** agar refresh token saat `401` berjalan berurutan dan aman.
 
 ## Install Package dan Menentukan Base URL
 

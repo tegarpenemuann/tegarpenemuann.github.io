@@ -130,6 +130,30 @@ experience:
 #     demo: https://example.com
 
 articles:
+  - meta: 8 Parts · Database
+    title: Learning MongoDB Zero to Hero with Docker Compose & E-Commerce Catalog Case Study
+    link: /en/blog/mongodb-dasar-01-pengenalan-docker-compose
+    desc: From BSON & CRUD, Data Modeling & $jsonSchema, ESR Indexing, and $facet Aggregations to Go mongo-driver, ACID Transactions, Change Streams, & Replica Sets in Docker.
+  - meta: 8 Parts · Database
+    title: PostgreSQL Deep Dive with Docker Compose & E-Wallet Ledger Case Study
+    link: /en/blog/postgres-dasar-01-pengenalan-docker-compose
+    desc: From Docker & Adminer setup, CTEs & Window Functions, EXPLAIN ANALYZE indexing, and MVCC/FOR UPDATE to a Double-Entry Ledger, Partitioning, Full-Text Search, & PgBouncer.
+  - meta: 8 Parts · Backend
+    title: Learning Apache Kafka Zero to Hero (KRaft) & Payment Streaming Case Study
+    link: /en/blog/kafka-dasar-01-pengenalan-kraft-docker-compose
+    desc: From KRaft architecture, Partitions/Consumer Groups, acks=all, Manual Commits & DLT, and Event Replay to a real-world Payment API + Ledger & Fraud Consumers in Docker Compose.
+  - meta: 8 Parts · Backend
+    title: Learning Redis Zero to Hero with Docker Compose & Flash Sale Case Study
+    link: /en/blog/redis-dasar-01-pengenalan-docker-compose
+    desc: From core data structures, TTL/Eviction, RDB/AOF, and Cache-Aside + singleflight to Sliding Window Rate Limiting & Anti-Overselling Flash Sales with Lua in Docker Compose.
+  - meta: 8 Parts · Backend
+    title: Learning RabbitMQ Zero to Hero with Docker Compose & E-Commerce Case Study
+    link: /en/blog/rabbitmq-dasar-01-pengenalan-docker-compose
+    desc: From AMQP concepts, Work Queues, Exchanges, ACK/QoS, and TTL Retry + DLQ to a real-world Order API + Inventory & Notification Workers in Docker Compose.
+  - meta: 8 Parts · Mobile
+    title: React Native (Expo + TypeScript) for Go REST API Integration
+    link: /en/blog/react-native-dasar-01-pengenalan-setup
+    desc: Focused React Native guide (Expo Router, SecureStore, Axios JWT Refresh, Image Picker FormData Avatar, Todo CRUD, & EAS Build) connected to our Go API.
   - meta: 12 Parts · Android
     title: Learning Kotlin & Jetpack Compose to Go API Integration
     link: /en/blog/compose-dasar-01-pengenalan
@@ -141,7 +165,7 @@ articles:
   - meta: 12 Parts · Frontend
     title: Learning React + TypeScript (ReactTS) to Fullstack Go Integration
     link: /en/blog/reactts-dasar-01-pengenalan
-    desc: From ReactTS basics, hooks, and generics to full Go API integration (Axios auto-refresh JWT, FormData avatar upload, and Todo CRUD).
+    desc: From ReactTS basics, hooks, and generics to full Go API integration (Axios HttpOnly Cookie auto-refresh JWT, FormData avatar upload, and Todo CRUD).
   - meta: 16 Parts · Backend
     title: Learning Go from Scratch to Clean Architecture REST API
     link: /en/blog/golang-dasar-01-pengenalan

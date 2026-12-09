@@ -8,11 +8,11 @@ Issuing a single long-lived JWT is risky because leaked tokens cannot be revoked
 
 ## Access Token and Refresh Token Flow
 
-1. On **Login**, the server issues an `access_token` (15m) and a `refresh_token` (7d), storing `SHA-256(refresh_token)` in `refresh_tokens`.
-2. Clients pass `Authorization: Bearer <access_token>` to protected endpoints (Profile and Todos).
-3. Once `access_token` expires (`401 Unauthorized`), the client calls `POST /api/v1/auth/refresh` with `refresh_token`.
-4. The server validates the refresh token signature, checks its hash in PostgreSQL, marks the old token `revoked = true`, and issues a fresh pair (**Refresh Token Rotation**).
-5. On **Logout**, the server marks the refresh token `revoked = true` so it can never be reused.
+1. On **Login**, the server issues an `access_token` (15m) and a `refresh_token` (7d), stores `SHA-256(refresh_token)` in `refresh_tokens`, sets both as **HttpOnly Cookies** (for web clients to stay safe from XSS), and returns the JSON payload (for mobile clients like Flutter, Kotlin, and React Native).
+2. Web clients send HttpOnly cookies automatically (`withCredentials: true`), while mobile clients send `Authorization: Bearer <access_token>` to protected endpoints (Profile and Todos).
+3. Once `access_token` expires (`401 Unauthorized`), the client calls `POST /api/v1/auth/refresh` (via the `refresh_token` HttpOnly cookie on web, or JSON body on mobile).
+4. The server validates the refresh token signature, checks its hash in PostgreSQL, marks the old token `revoked = true`, and issues a fresh pair of tokens and cookies (**Refresh Token Rotation**).
+5. On **Logout**, the server marks the refresh token `revoked = true` and clears the browser's HttpOnly cookies so the session cannot be reused.
 
 ## Password Hashing with `bcrypt`
 
@@ -187,7 +187,7 @@ func Err(c *gin.Context, status int, message string, detail any) {
 }
 ```
 
-Then create the Gin auth middleware in `internal/delivery/http/middleware/auth.go`:
+Then create the Gin auth middleware in `internal/delivery/http/middleware/auth.go`, reading the token from either the `Authorization: Bearer` header (mobile/Swagger) or the **`access_token` HttpOnly Cookie** (web/ReactTS):
 
 ```go
 package middleware
@@ -205,15 +205,14 @@ const ContextUserIDKey = "auth_user_id"
 
 func Auth(jwtMgr *security.JWTManager) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		header := c.GetHeader("Authorization")
-		parts := strings.SplitN(header, " ", 2)
-		if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
+		tokenStr := extractAccessToken(c)
+		if tokenStr == "" {
 			response.Err(c, http.StatusUnauthorized, "authorization token not provided", nil)
 			c.Abort()
 			return
 		}
 
-		claims, err := jwtMgr.ParseAccessToken(parts[1])
+		claims, err := jwtMgr.ParseAccessToken(tokenStr)
 		if err != nil {
 			response.Err(c, http.StatusUnauthorized, "invalid or expired access token", nil)
 			c.Abort()
@@ -223,6 +222,21 @@ func Auth(jwtMgr *security.JWTManager) gin.HandlerFunc {
 		c.Set(ContextUserIDKey, claims.UserID)
 		c.Next()
 	}
+}
+
+func extractAccessToken(c *gin.Context) string {
+	// 1. Prefer Authorization: Bearer header (mobile clients / Swagger)
+	header := c.GetHeader("Authorization")
+	parts := strings.SplitN(header, " ", 2)
+	if len(parts) == 2 && strings.EqualFold(parts[0], "Bearer") && strings.TrimSpace(parts[1]) != "" {
+		return strings.TrimSpace(parts[1])
+	}
+
+	// 2. Fallback to HttpOnly Cookie (web clients / ReactTS)
+	if cookieToken, err := c.Cookie("access_token"); err == nil && strings.TrimSpace(cookieToken) != "" {
+		return strings.TrimSpace(cookieToken)
+	}
+	return ""
 }
 
 func GetUserID(c *gin.Context) (uint, bool) {
@@ -290,6 +304,6 @@ Explain why `SHA-256` is preferred over both plaintext and `bcrypt` for storing 
 
 - User passwords are hashed with `bcrypt` before persistence.
 - Access and refresh tokens use distinct signing secrets and `token_type` claims so they cannot be confused.
-- `middleware.Auth` verifies Bearer tokens and stores `user_id` on `gin.Context` for all protected handlers.
+- `middleware.Auth` verifies tokens from either `Authorization: Bearer` or the `access_token` HttpOnly Cookie and stores `user_id` on `gin.Context`.
 
 Next: [Implementing Auth: Register, Login, Refresh Token, and Logout](/en/blog/golang-clean-api-04-auth-register-login).

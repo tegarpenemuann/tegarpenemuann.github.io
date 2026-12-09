@@ -1,14 +1,34 @@
 ---
-title: "Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh Token"
+title: "Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh with HttpOnly Cookies"
 ---
 
-# Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh Token
+# Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh with HttpOnly Cookies
 
-In this continuation of **Learning ReactTS from Scratch** (parts 09 through 12), we connect our React + TypeScript frontend directly to the [Go Clean Architecture REST API](/en/blog/golang-clean-api-01-setup-clean-arch) built in the Go series (JWT Auth + Refresh Token Rotation, Profile Avatar Image CRUD, and Todo CRUD). First, we configure CORS, typed DTOs, and an Axios client with **automatic `401` token refresh**.
+In this continuation of **Learning ReactTS from Scratch** (parts 09 through 12), we connect our React + TypeScript frontend directly to the [Go Clean Architecture REST API](/en/blog/golang-clean-api-01-setup-clean-arch) built in the Go series (JWT Auth + Refresh Token Rotation, Profile Avatar Image CRUD, and Todo CRUD). For production-grade browser security, we store JWTs in **HttpOnly Cookies** (instead of `localStorage`) and configure Axios with `withCredentials: true` plus an **automatic `401` refresh queue**.
+
+## Why HttpOnly Cookies Instead of `localStorage`?
+
+Storing `access_token` or `refresh_token` in `localStorage` exposes web apps to **XSS (Cross-Site Scripting)** token theft: if a compromised third-party dependency or script injection runs JavaScript on your page, an attacker can immediately read every token via `localStorage.getItem(...)`.
+
+With **HttpOnly Cookies** (already configured in our [Go Auth Handler](/en/blog/golang-clean-api-04-auth-register-login) and [Auth Middleware](/en/blog/golang-clean-api-03-jwt-refresh-token)):
+
+- **Invisible to JavaScript**: `document.cookie` cannot read either `access_token` or `refresh_token`.
+- **Attached automatically by the browser**: enable `withCredentials: true` on Axios.
+- **Tightly scoped**: the `refresh_token` cookie is restricted to `Path=/api/v1/auth` (only sent to `/refresh` and `/logout`), with `SameSite=Lax` and `Secure` over production HTTPS to mitigate CSRF and network sniffing.
 
 ## Go CORS Setup and Frontend Dependencies
 
-Because the ReactTS dev server runs on `http://localhost:5173` while the Go API runs on `http://localhost:8080`, make sure your Go backend registers a CORS middleware (such as `github.com/gin-contrib/cors`) allowing the frontend origin and `Authorization` + `Content-Type` headers.
+Because the ReactTS dev server runs on `http://localhost:5173` while the Go API runs on `http://localhost:8080`, ensure your Go backend registers CORS with **`AllowCredentials: true`** and an explicit origin allowlist (browsers **reject** cookies when the origin is wildcard `*`):
+
+```go
+r.Use(cors.New(cors.Config{
+	AllowOrigins:     []string{"http://localhost:5173"},
+	AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+	AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+	AllowCredentials: true,
+	MaxAge:           12 * time.Hour,
+}))
+```
 
 Install `axios` and `react-router-dom` in your ReactTS project:
 
@@ -24,7 +44,7 @@ VITE_API_BASE_URL=http://localhost:8080
 
 ## Typed DTO Definitions (`src/types/api.ts`)
 
-Mirror the Go backend's JSON DTO structs so your entire UI layer gets strict autocomplete and compile-time safety:
+Mirror the Go backend's JSON DTO structs so your entire UI layer gets strict autocomplete. Because web JavaScript never reads tokens, the frontend only consumes the `user` payload:
 
 ```ts
 export type ApiEnvelope<T> = {
@@ -42,8 +62,6 @@ export type User = {
 }
 
 export type AuthData = {
-  access_token: string
-  refresh_token: string
   user: User
 }
 
@@ -64,81 +82,37 @@ export type TodoListData = {
 }
 ```
 
-## Token Storage (`src/lib/tokenStorage.ts`)
+## Axios Client with `withCredentials` & Auto-Refresh Queue (`src/lib/apiClient.ts`)
 
-Centralize token persistence in one small module so swapping strategies later (such as HTTP-only cookies) stays localized:
+Notice how clean Axios becomes with HttpOnly Cookies: no `tokenStorage.ts`, no `localStorage`, and no request interceptor manually attaching an `Authorization` header.
 
-```ts
-const ACCESS_KEY = 'todo_access_token'
-const REFRESH_KEY = 'todo_refresh_token'
-
-export const tokenStorage = {
-  getAccess(): string | null {
-    return localStorage.getItem(ACCESS_KEY)
-  },
-  getRefresh(): string | null {
-    return localStorage.getItem(REFRESH_KEY)
-  },
-  setTokens(accessToken: string, refreshToken: string) {
-    localStorage.setItem(ACCESS_KEY, accessToken)
-    localStorage.setItem(REFRESH_KEY, refreshToken)
-  },
-  clear() {
-    localStorage.removeItem(ACCESS_KEY)
-    localStorage.removeItem(REFRESH_KEY)
-  }
-}
-```
-
-## Axios Client with Auto-Refresh Queue (`src/lib/apiClient.ts`)
-
-When `access_token` expires (after 15 minutes), several parallel requests may receive `401 Unauthorized` simultaneously. Because our Go backend enforces **Refresh Token Rotation** (single-use refresh tokens), we deduplicate refreshes through a shared **`refreshPromise`** so only **one** `POST /api/v1/auth/refresh` call runs and every queued request retries with the fresh access token:
+When the `access_token` cookie expires (after 15 minutes), several parallel requests may receive `401 Unauthorized` simultaneously. Because our Go backend enforces **Refresh Token Rotation** (single-use refresh tokens), we still deduplicate refreshes through a shared **`refreshPromise`** so only **one** `POST /api/v1/auth/refresh` runs, the browser stores the rotated cookies from `Set-Cookie`, and every queued request retries automatically:
 
 ```ts
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
-import type { ApiEnvelope, AuthData } from '../types/api'
-import { tokenStorage } from './tokenStorage'
+import type { ApiEnvelope } from '../types/api'
 
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000
-})
-
-// Attach Access Token to outgoing requests
-apiClient.interceptors.request.use((config) => {
-  const token = tokenStorage.getAccess()
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
-  }
-  return config
+  timeout: 15000,
+  withCredentials: true // automatically send & receive HttpOnly Cookies
 })
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean }
 
-let refreshPromise: Promise<string> | null = null
+let refreshPromise: Promise<void> | null = null
 
-async function requestNewAccessToken(): Promise<string> {
-  const refreshToken = tokenStorage.getRefresh()
-  if (!refreshToken) {
-    throw new Error('Refresh token is missing')
-  }
-
-  // Use raw axios to avoid re-entering apiClient interceptors
-  const res = await axios.post<ApiEnvelope<AuthData>>(
+async function requestSessionRefresh(): Promise<void> {
+  // Use raw axios to avoid re-entering apiClient interceptors.
+  // The browser automatically attaches the refresh_token HttpOnly cookie and saves rotated cookies.
+  await axios.post(
     `${API_BASE_URL}/api/v1/auth/refresh`,
-    { refresh_token: refreshToken }
+    {},
+    { withCredentials: true }
   )
-
-  const authData = res.data.data
-  if (!authData) {
-    throw new Error('Invalid refresh token response')
-  }
-
-  tokenStorage.setTokens(authData.access_token, authData.refresh_token)
-  return authData.access_token
 }
 
 apiClient.interceptors.response.use(
@@ -159,16 +133,15 @@ apiClient.interceptors.response.use(
 
     try {
       if (!refreshPromise) {
-        refreshPromise = requestNewAccessToken().finally(() => {
+        refreshPromise = requestSessionRefresh().finally(() => {
           refreshPromise = null
         })
       }
 
-      const newAccessToken = await refreshPromise
-      originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
+      await refreshPromise
+      // Retry request: the browser automatically sends the fresh access_token HttpOnly cookie
       return apiClient(originalRequest)
     } catch (refreshError) {
-      tokenStorage.clear()
       window.dispatchEvent(new Event('auth:expired'))
       return Promise.reject(refreshError)
     }
@@ -184,12 +157,13 @@ export function getApiErrorMessage(err: unknown, fallback = 'Something went wron
 }
 ```
 
-Notice `window.dispatchEvent(new Event('auth:expired'))`: when a refresh fails or is revoked server-side, `AuthContext` listens for this event and cleanly signs the user out.
+Notice `window.dispatchEvent(new Event('auth:expired'))`: when a refresh cookie fails or is revoked server-side, `AuthContext` listens for this event and cleanly signs the user out.
 
 ## Official Documentation
 
+- [OWASP HTML5 Security Cheat Sheet (Local Storage vs Cookies)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#local-storage)
+- [MDN: Using HTTP Cookies (`HttpOnly`, `Secure`, `SameSite`)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
 - [Axios Interceptors Documentation](https://axios-http.com/docs/interceptors)
-- [Vite Environment Variables (`VITE_*`)](https://vite.dev/guide/env-and-mode)
 - [Gin CORS Middleware (`gin-contrib/cors`)](https://github.com/gin-contrib/cors)
 
 ## Challenges
@@ -211,21 +185,22 @@ export function resolveAssetUrl(path: string): string {
 
 </details>
 
-### Challenge 2: Why Is a Shared `refreshPromise` Essential with Token Rotation?
+### Challenge 2: Why Can't `AllowOrigins: ["*"]` Be Used with `withCredentials: true`?
 
-Explain what breaks when a page requests `/api/v1/profile` and `/api/v1/todos` concurrently right after `access_token` expires if you do not share a single `refreshPromise`.
+Explain what browsers do when a Go backend combines `AllowOrigins: ["*"]` with `AllowCredentials: true`, and why a shared `refreshPromise` is still mandatory even with HttpOnly Cookies.
 
 <details>
 <summary>Show solution</summary>
 
-Without a shared `refreshPromise`, both `401` responses fire `/api/v1/auth/refresh` with the exact same refresh token. The first succeeds and revokes the old token, while the second submits the newly revoked token and triggers **reuse detection** on the Go backend, revoking all sessions for that user.
+1. **Browser CORS Rule**: the Fetch/CORS specification forbids wildcard `*` whenever credentials (`Cookie`) are included so arbitrary origins cannot read authenticated responses; browsers block the request unless the exact frontend origin is whitelisted (e.g. `http://localhost:5173` or your production domain).
+2. **Why `refreshPromise` still matters**: even when `refresh_token` travels in an HttpOnly Cookie, two parallel `401` responses would still trigger two `/api/v1/auth/refresh` calls carrying the exact same old cookie, tripping **reuse detection** on the Go backend unless deduplicated via `refreshPromise`.
 
 </details>
 
 ## Summary
 
-- Typed DTOs in `src/types/api.ts` match the Go backend JSON envelope verbatim.
-- Axios request interceptors attach `Bearer <access_token>` automatically.
-- Response interceptors with a shared `refreshPromise` perform safe token rotation without tripping reuse detection.
+- Storing JWTs in **HttpOnly Cookies** (`SameSite=Lax`, `Secure` in production) protects tokens from JavaScript/XSS exfiltration compared to `localStorage`.
+- Axios only needs `withCredentials: true`, paired with Go CORS `AllowCredentials: true` and an explicit origin allowlist.
+- Response interceptors with a shared `refreshPromise` perform safe session rotation transparently without tripping reuse detection.
 
 Next: [Auth Flow in ReactTS: AuthContext, Register, Login, Logout, and Protected Routes](/en/blog/reactts-dasar-10-auth-login-register-route).

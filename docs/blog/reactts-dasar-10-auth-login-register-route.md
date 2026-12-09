@@ -4,11 +4,11 @@ title: "Auth Flow di ReactTS: AuthContext, Register, Login, Logout, dan Protecte
 
 # Auth Flow di ReactTS: AuthContext, Register, Login, Logout, dan Protected Route
 
-Dengan Axios client dan auto-refresh token sudah siap, sekarang kita membangun lapisan autentikasi ReactTS secara utuh: `authService`, `AuthContext` (mendukung auto-login saat reload halaman dan penanganan event `auth:expired`), `ProtectedRoute`, serta halaman `LoginPage` dan `RegisterPage`.
+Dengan Axios client (`withCredentials: true`) dan auto-refresh HttpOnly Cookie sudah siap, sekarang kita membangun lapisan autentikasi ReactTS secara utuh: `authService`, `AuthContext` (mendukung auto-login saat reload halaman lewat `GET /api/v1/profile` dan penanganan event `auth:expired`), `ProtectedRoute`, serta halaman `LoginPage` dan `RegisterPage`.
 
 ## Auth Service (`src/services/authService.ts`)
 
-Pisahkan panggilan endpoint API ke folder `src/services/` agar komponen UI tetap bersih:
+Pisahkan panggilan endpoint API ke folder `src/services/`. Karena `access_token` dan `refresh_token` dikelola otomatis oleh browser lewat **HttpOnly Cookie**, `logout()` tidak perlu mengirim token manual di body:
 
 ```ts
 import { apiClient } from '../lib/apiClient'
@@ -32,10 +32,8 @@ export const authService = {
     return res.data.data!
   },
 
-  async logout(refreshToken: string): Promise<void> {
-    await apiClient.post('/api/v1/auth/logout', {
-      refresh_token: refreshToken
-    })
+  async logout(): Promise<void> {
+    await apiClient.post('/api/v1/auth/logout')
   },
 
   async getProfile(): Promise<User> {
@@ -47,7 +45,10 @@ export const authService = {
 
 ## AuthContext (`src/context/AuthContext.tsx`)
 
-`AuthContext` memuat profil user saat aplikasi pertama dibuka (jika token tersimpan di storage), menyimpan state `user`, menyediakan aksi `login`/`register`/`logout`/`setUser`, dan mendengarkan event `auth:expired` dari interceptor:
+Karena JavaScript tidak bisa membaca **HttpOnly Cookie**, cara standar memeriksa sesi saat aplikasi dibuka (`hydrateSession`) adalah langsung memanggil `GET /api/v1/profile`:
+- Jika cookie `access_token` valid, profil langsung kembali.
+- Jika `access_token` expired sementara `refresh_token` cookie masih valid, interceptor Axios otomatis memanggil `/api/v1/auth/refresh` lalu mengulang `/api/v1/profile`.
+- Jika user memang belum login, request gagal dengan `401` dan state `user` diset `null`.
 
 ```tsx
 import {
@@ -58,7 +59,6 @@ import {
   useState,
   type ReactNode
 } from 'react'
-import { tokenStorage } from '../lib/tokenStorage'
 import { authService } from '../services/authService'
 import type { User } from '../types/api'
 
@@ -79,15 +79,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     async function hydrateSession() {
-      if (!tokenStorage.getAccess() && !tokenStorage.getRefresh()) {
-        setIsLoading(false)
-        return
-      }
       try {
         const profile = await authService.getProfile()
         setUser(profile)
       } catch {
-        tokenStorage.clear()
         setUser(null)
       } finally {
         setIsLoading(false)
@@ -105,24 +100,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const data = await authService.login(email, password)
-    tokenStorage.setTokens(data.access_token, data.refresh_token)
+    // Browser otomatis menyimpan HttpOnly Cookie dari header Set-Cookie
     setUser(data.user)
   }, [])
 
   const register = useCallback(async (name: string, email: string, password: string) => {
     const data = await authService.register(name, email, password)
-    tokenStorage.setTokens(data.access_token, data.refresh_token)
     setUser(data.user)
   }, [])
 
   const logout = useCallback(async () => {
-    const refresh = tokenStorage.getRefresh()
     try {
-      if (refresh) {
-        await authService.logout(refresh)
-      }
+      // Backend mencabut refresh token di PostgreSQL dan menghapus kedua cookie (MaxAge=-1)
+      await authService.logout()
     } finally {
-      tokenStorage.clear()
       setUser(null)
     }
   }, [])
@@ -337,8 +328,8 @@ export function GuestRoute() {
 
 ## Ringkasan
 
-- `AuthContext` menjaga status sesi tetap sinkron lintas halaman, termasuk saat refresh browser dan saat sesi expired.
-- `logout()` memanggil `POST /api/v1/auth/logout` untuk mencabut refresh token di PostgreSQL sebelum membersihkan storage lokal.
+- `AuthContext` memulihkan sesi secara aman lewat `GET /api/v1/profile` tanpa pernah menyentuh atau menyimpan token di `localStorage`.
+- `logout()` memanggil `POST /api/v1/auth/logout` agar backend Go mencabut refresh token di PostgreSQL sekaligus menghapus HttpOnly Cookie di browser.
 - `ProtectedRoute` memastikan halaman Profile dan Todo hanya bisa diakses oleh user terautentikasi.
 
 Lanjut ke [Update Profile dan CRUD Gambar Avatar dengan FormData di ReactTS](/blog/reactts-dasar-11-profile-avatar-upload).

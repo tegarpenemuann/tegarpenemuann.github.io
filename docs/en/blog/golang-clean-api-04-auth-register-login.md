@@ -304,7 +304,7 @@ type LoginRequest struct {
 }
 
 type RefreshRequest struct {
-	RefreshToken string `json:"refresh_token" binding:"required"`
+	RefreshToken string `json:"refresh_token"`
 }
 
 type UserResponse struct {
@@ -321,7 +321,7 @@ type AuthResponse struct {
 }
 ```
 
-Create `internal/delivery/http/handler/auth_handler.go`:
+Create `internal/delivery/http/handler/auth_handler.go`. Notice the `setAuthCookies` and `clearAuthCookies` helpers: alongside returning JSON (for mobile clients and Swagger), the server sets `access_token` and `refresh_token` in **HttpOnly Cookies** (`SameSite=Lax`, `Secure` on production HTTPS) so web frontends like ReactTS never store JWTs in `localStorage`:
 
 ```go
 package handler
@@ -329,6 +329,7 @@ package handler
 import (
 	"errors"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/username/go-todo-clean-api/internal/delivery/http/dto"
@@ -338,10 +339,11 @@ import (
 
 type AuthHandler struct {
 	authUC usecase.AuthUsecase
+	isProd bool
 }
 
-func NewAuthHandler(authUC usecase.AuthUsecase) *AuthHandler {
-	return &AuthHandler{authUC: authUC}
+func NewAuthHandler(authUC usecase.AuthUsecase, isProd bool) *AuthHandler {
+	return &AuthHandler{authUC: authUC, isProd: isProd}
 }
 
 // Register godoc
@@ -371,6 +373,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 
+	h.setAuthCookies(c, tokens)
 	response.OK(c, http.StatusCreated, "registration successful", toAuthResponse(tokens))
 }
 
@@ -400,6 +403,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		return
 	}
 
+	h.setAuthCookies(c, tokens)
 	response.OK(c, http.StatusOK, "login successful", toAuthResponse(tokens))
 }
 
@@ -408,23 +412,25 @@ func (h *AuthHandler) Login(c *gin.Context) {
 // @Tags         Auth
 // @Accept       json
 // @Produce      json
-// @Param        request body dto.RefreshRequest true "Refresh token"
+// @Param        request body dto.RefreshRequest false "Refresh token (optional when using HttpOnly cookie)"
 // @Success      200 {object} response.Envelope{data=dto.AuthResponse}
 // @Failure      401 {object} response.Envelope
 // @Router       /api/v1/auth/refresh [post]
 func (h *AuthHandler) Refresh(c *gin.Context) {
-	var req dto.RefreshRequest
-	if err := c.ShouldBindJSON(&req); err != nil {
-		response.Err(c, http.StatusBadRequest, "invalid input", err.Error())
-		return
-	}
-
-	tokens, err := h.authUC.Refresh(c.Request.Context(), req.RefreshToken)
-	if err != nil {
+	rawRefresh := extractRefreshToken(c)
+	if rawRefresh == "" {
 		response.Err(c, http.StatusUnauthorized, usecase.ErrInvalidRefresh.Error(), nil)
 		return
 	}
 
+	tokens, err := h.authUC.Refresh(c.Request.Context(), rawRefresh)
+	if err != nil {
+		h.clearAuthCookies(c)
+		response.Err(c, http.StatusUnauthorized, usecase.ErrInvalidRefresh.Error(), nil)
+		return
+	}
+
+	h.setAuthCookies(c, tokens)
 	response.OK(c, http.StatusOK, "token refreshed", toAuthResponse(tokens))
 }
 
@@ -433,18 +439,69 @@ func (h *AuthHandler) Refresh(c *gin.Context) {
 // @Tags         Auth
 // @Accept       json
 // @Produce      json
-// @Param        request body dto.RefreshRequest true "Refresh token to revoke"
+// @Param        request body dto.RefreshRequest false "Refresh token to revoke (optional when using HttpOnly cookie)"
 // @Success      200 {object} response.Envelope
 // @Router       /api/v1/auth/logout [post]
 func (h *AuthHandler) Logout(c *gin.Context) {
-	var req dto.RefreshRequest
-	if err := c.ShouldBindJSON(&req); err != nil {
-		response.Err(c, http.StatusBadRequest, "invalid input", err.Error())
-		return
+	rawRefresh := extractRefreshToken(c)
+	if rawRefresh != "" {
+		_ = h.authUC.Logout(c.Request.Context(), rawRefresh)
 	}
-
-	_ = h.authUC.Logout(c.Request.Context(), req.RefreshToken)
+	h.clearAuthCookies(c)
 	response.OK(c, http.StatusOK, "logout successful", nil)
+}
+
+func extractRefreshToken(c *gin.Context) string {
+	if cookieToken, err := c.Cookie("refresh_token"); err == nil && strings.TrimSpace(cookieToken) != "" {
+		return strings.TrimSpace(cookieToken)
+	}
+	var req dto.RefreshRequest
+	if err := c.ShouldBindJSON(&req); err == nil {
+		return strings.TrimSpace(req.RefreshToken)
+	}
+	return ""
+}
+
+func (h *AuthHandler) setAuthCookies(c *gin.Context, tokens *usecase.AuthTokens) {
+	http.SetCookie(c.Writer, &http.Cookie{
+		Name:     "access_token",
+		Value:    tokens.AccessToken,
+		Path:     "/",
+		MaxAge:   15 * 60, // 15 minutes
+		HttpOnly: true,
+		Secure:   h.isProd,
+		SameSite: http.SameSiteLaxMode,
+	})
+	http.SetCookie(c.Writer, &http.Cookie{
+		Name:     "refresh_token",
+		Value:    tokens.RefreshToken,
+		Path:     "/api/v1/auth", // only sent to /refresh and /logout
+		MaxAge:   7 * 24 * 60 * 60, // 7 days
+		HttpOnly: true,
+		Secure:   h.isProd,
+		SameSite: http.SameSiteLaxMode,
+	})
+}
+
+func (h *AuthHandler) clearAuthCookies(c *gin.Context) {
+	http.SetCookie(c.Writer, &http.Cookie{
+		Name:     "access_token",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: true,
+		Secure:   h.isProd,
+		SameSite: http.SameSiteLaxMode,
+	})
+	http.SetCookie(c.Writer, &http.Cookie{
+		Name:     "refresh_token",
+		Value:    "",
+		Path:     "/api/v1/auth",
+		MaxAge:   -1,
+		HttpOnly: true,
+		Secure:   h.isProd,
+		SameSite: http.SameSiteLaxMode,
+	})
 }
 
 func toAuthResponse(tokens *usecase.AuthTokens) dto.AuthResponse {

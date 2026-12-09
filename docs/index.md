@@ -130,18 +130,42 @@ experience:
 #     demo: https://contoh.com
 
 articles:
+  - meta: 8 Bagian · Database
+    title: Belajar MongoDB Zero to Hero dengan Docker Compose & Studi Kasus Katalog E-Commerce
+    link: /blog/mongodb-dasar-01-pengenalan-docker-compose
+    desc: Dari BSON & CRUD, Data Modeling & $jsonSchema, ESR Indexing, Aggregation $facet, hingga Go mongo-driver, ACID Transactions, Change Streams, & Replica Set di Docker.
+  - meta: 8 Bagian · Database
+    title: Belajar PostgreSQL Deep Dive dengan Docker Compose & Studi Kasus E-Wallet Ledger
+    link: /blog/postgres-dasar-01-pengenalan-docker-compose
+    desc: Dari setup Docker & Adminer, CTE & Window Functions, Indexing EXPLAIN ANALYZE, MVCC/FOR UPDATE, hingga Double-Entry Ledger, Partitioning, Full-Text Search, & PgBouncer.
+  - meta: 8 Bagian · Backend
+    title: Belajar Apache Kafka Zero to Hero (KRaft) & Studi Kasus Payment Streaming
+    link: /blog/kafka-dasar-01-pengenalan-kraft-docker-compose
+    desc: Dari arsitektur KRaft, Partition/Consumer Group, acks=all, Manual Commit & DLT, Event Replay, hingga studi kasus Payment API + Ledger & Fraud Consumer di Docker Compose.
+  - meta: 8 Bagian · Backend
+    title: Belajar Redis Zero to Hero dengan Docker Compose & Studi Kasus Flash Sale
+    link: /blog/redis-dasar-01-pengenalan-docker-compose
+    desc: Dari struktur data inti, TTL/Eviction, RDB/AOF, Cache-Aside + singleflight, hingga Rate Limiter & Anti-Overselling Flash Sale pakai Lua Script di Docker Compose.
+  - meta: 8 Bagian · Backend
+    title: Belajar RabbitMQ Zero to Hero dengan Docker Compose & Studi Kasus E-Commerce
+    link: /blog/rabbitmq-dasar-01-pengenalan-docker-compose
+    desc: Dari konsep AMQP, Work Queue, Exchange, ACK/QoS, hingga Retry TTL + DLQ dan studi kasus Order API + Inventory & Notification Worker di Docker Compose.
+  - meta: 8 Bagian · Mobile
+    title: React Native (Expo + TypeScript) untuk Integrasi REST API Go
+    link: /blog/react-native-dasar-01-pengenalan-setup
+    desc: Materi fokus React Native (Expo Router, SecureStore, Axios JWT Refresh, Image Picker FormData Avatar, Todo CRUD, & EAS Build) terhubung ke API Go.
   - meta: 12 Bagian · Android
     title: Belajar Kotlin & Jetpack Compose hingga Integrasi API Go
     link: /blog/compose-dasar-01-pengenalan
     desc: Zero to hero Android native (Material 3, MVVM, Coroutines, Room) hingga integrasi penuh API Go (Retrofit, OkHttp JWT Refresh, Avatar, & Todo).
   - meta: 12 Bagian · Mobile
-    title: Belajar Flutter dari Nol sampai CRUD Image & Integrasi API Go
+    title: Belajar Flutter dari Dasar sampai CRUD Image & Integrasi API Go
     link: /blog/flutter-dasar-01-pengenalan
     desc: Panduan zero to hero Flutter dan Dart hingga aplikasi CRUD Image lokal dan integrasi penuh ke API Go (Dio, JWT Refresh Token, Avatar, & Todo).
   - meta: 12 Bagian · Frontend
     title: Belajar React + TypeScript (ReactTS) hingga Integrasi Fullstack Go
     link: /blog/reactts-dasar-01-pengenalan
-    desc: Dari dasar ReactTS, hooks, dan generics sampai integrasi penuh ke API Go (Axios auto-refresh JWT, upload avatar FormData, dan CRUD Todo).
+    desc: Dari dasar ReactTS, hooks, dan generics sampai integrasi penuh ke API Go (Axios HttpOnly Cookie auto-refresh JWT, upload avatar FormData, dan CRUD Todo).
   - meta: 16 Bagian · Backend
     title: Belajar Golang dari Dasar hingga Clean Architecture REST API
     link: /blog/golang-dasar-01-pengenalan

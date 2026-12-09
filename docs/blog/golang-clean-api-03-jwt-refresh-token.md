@@ -8,11 +8,11 @@ Sistem autentikasi modern tidak cukup hanya mengeluarkan satu JWT berumur panjan
 
 ## Alur Access Token dan Refresh Token
 
-1. Saat **Login**, server mengeluarkan `access_token` (15 menit) dan `refresh_token` (7 hari), lalu menyimpan `SHA-256(refresh_token)` ke tabel `refresh_tokens`.
-2. Client mengirim `Authorization: Bearer <access_token>` ke endpoint terproteksi (Profile & Todo).
-3. Ketika `access_token` kedaluwarsa (`401 Unauthorized`), client memanggil `POST /api/v1/auth/refresh` dengan `refresh_token`.
-4. Server memvalidasi signature `refresh_token`, mencocokkan hash-nya di database, menandai token lama sebagai `revoked = true`, lalu menerbitkan pasangan token baru (**Refresh Token Rotation**).
-5. Saat **Logout**, server menandai `refresh_token` tersebut `revoked = true` sehingga tidak bisa dipakai lagi.
+1. Saat **Login**, server mengeluarkan `access_token` (15 menit) dan `refresh_token` (7 hari), menyimpan `SHA-256(refresh_token)` ke tabel `refresh_tokens`, serta menanamkan keduanya sebagai **HttpOnly Cookie** (untuk client web agar aman dari XSS) sekaligus mengembalikan JSON (untuk client mobile seperti Flutter, Kotlin, dan React Native).
+2. Client web mengirim HttpOnly cookie otomatis (`withCredentials: true`), sedangkan client mobile mengirim header `Authorization: Bearer <access_token>` ke endpoint terproteksi (Profile & Todo).
+3. Ketika `access_token` kedaluwarsa (`401 Unauthorized`), client memanggil `POST /api/v1/auth/refresh` (via HttpOnly cookie `refresh_token` di web, atau JSON body di mobile).
+4. Server memvalidasi signature `refresh_token`, mencocokkan hash-nya di database, menandai token lama sebagai `revoked = true`, lalu menerbitkan pasangan token dan cookie baru (**Refresh Token Rotation**).
+5. Saat **Logout**, server menandai `refresh_token` tersebut `revoked = true` dan menghapus HttpOnly cookie di browser sehingga sesi tidak bisa dipakai lagi.
 
 ## Password Hashing dengan `bcrypt`
 
@@ -187,7 +187,7 @@ func Err(c *gin.Context, status int, message string, detail any) {
 }
 ```
 
-Lalu buat Auth Middleware di `internal/delivery/http/middleware/auth.go`:
+Lalu buat Auth Middleware di `internal/delivery/http/middleware/auth.go` yang membaca token dari header `Authorization: Bearer` (mobile/Swagger) atau fallback ke **HttpOnly Cookie `access_token`** (web/ReactTS):
 
 ```go
 package middleware
@@ -205,15 +205,14 @@ const ContextUserIDKey = "auth_user_id"
 
 func Auth(jwtMgr *security.JWTManager) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		header := c.GetHeader("Authorization")
-		parts := strings.SplitN(header, " ", 2)
-		if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
+		tokenStr := extractAccessToken(c)
+		if tokenStr == "" {
 			response.Err(c, http.StatusUnauthorized, "token otorisasi tidak ditemukan", nil)
 			c.Abort()
 			return
 		}
 
-		claims, err := jwtMgr.ParseAccessToken(parts[1])
+		claims, err := jwtMgr.ParseAccessToken(tokenStr)
 		if err != nil {
 			response.Err(c, http.StatusUnauthorized, "access token tidak valid atau kedaluwarsa", nil)
 			c.Abort()
@@ -223,6 +222,21 @@ func Auth(jwtMgr *security.JWTManager) gin.HandlerFunc {
 		c.Set(ContextUserIDKey, claims.UserID)
 		c.Next()
 	}
+}
+
+func extractAccessToken(c *gin.Context) string {
+	// 1. Prioritas header Authorization: Bearer (client mobile / Swagger)
+	header := c.GetHeader("Authorization")
+	parts := strings.SplitN(header, " ", 2)
+	if len(parts) == 2 && strings.EqualFold(parts[0], "Bearer") && strings.TrimSpace(parts[1]) != "" {
+		return strings.TrimSpace(parts[1])
+	}
+
+	// 2. Fallback HttpOnly Cookie (client web / ReactTS)
+	if cookieToken, err := c.Cookie("access_token"); err == nil && strings.TrimSpace(cookieToken) != "" {
+		return strings.TrimSpace(cookieToken)
+	}
+	return ""
 }
 
 func GetUserID(c *gin.Context) (uint, bool) {
@@ -290,6 +304,6 @@ Jelaskan mengapa kita memakai `SHA-256` (bukan plain text dan bukan `bcrypt`) un
 
 - Password di-hash dengan `bcrypt` sebelum disimpan ke database.
 - Access Token dan Refresh Token memakai secret dan `token_type` terpisah sehingga tidak bisa tertukar.
-- `middleware.Auth` memverifikasi Bearer token dan menaruh `user_id` di `gin.Context` untuk seluruh endpoint terproteksi.
+- `middleware.Auth` memverifikasi token dari header `Authorization: Bearer` maupun HttpOnly Cookie `access_token`, lalu menaruh `user_id` di `gin.Context`.
 
 Lanjut ke [Implementasi Auth: Register, Login, Refresh Token, dan Logout](/blog/golang-clean-api-04-auth-register-login).

@@ -32,6 +32,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -91,13 +92,20 @@ func main() {
 	todoUC := usecase.NewTodoUsecase(todoRepo)
 
 	// Handlers
-	authHandler := handler.NewAuthHandler(authUC)
+	authHandler := handler.NewAuthHandler(authUC, cfg.AppEnv == "production")
 	profileHandler := handler.NewProfileHandler(profileUC)
 	todoHandler := handler.NewTodoHandler(todoUC)
 
 	// Router
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery())
+	r.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"http://localhost:5173"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+		AllowCredentials: true, // required so browsers send HttpOnly Cookies
+		MaxAge:           12 * time.Hour,
+	}))
 	r.MaxMultipartMemory = cfg.MaxUploadMB << 20
 
 	// Serve uploaded avatar images

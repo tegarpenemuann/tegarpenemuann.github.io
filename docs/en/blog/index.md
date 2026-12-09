@@ -68,7 +68,7 @@ An eight-part series for learning Rust from fundamentals to basic concurrency, f
 
 ## Series: Learning React + TypeScript (ReactTS) from Scratch
 
-A twelve-part series for building modern web interfaces with React and TypeScript, from Vite setup, props, state, hooks, generics, and testing to full integration with our Go REST API (Axios auto-refresh JWT, AuthContext, FormData avatar CRUD, and Todo CRUD).
+A twelve-part series for building modern web interfaces with React and TypeScript, from Vite setup, props, state, hooks, generics, and testing to full integration with our Go REST API (Axios `withCredentials` + HttpOnly Cookie auto-refresh JWT, AuthContext, FormData avatar CRUD, and Todo CRUD).
 
 - [01. Getting Started with ReactTS: Vite Setup, Project Structure, and Your First Component](/en/blog/reactts-dasar-01-pengenalan)
 - [02. Props, Type vs Interface, and Component Composition](/en/blog/reactts-dasar-02-props-komponen)
@@ -78,7 +78,7 @@ A twelve-part series for building modern web interfaces with React and TypeScrip
 - [06. useRef, useReducer, and Context API with TypeScript](/en/blog/reactts-dasar-06-hooks-ref-reducer-context)
 - [07. Custom Hooks, Generic Components, and Utility Types](/en/blog/reactts-dasar-07-custom-hooks-generics)
 - [08. Project Structure, Optimization, Testing, and Production Build](/en/blog/reactts-dasar-08-struktur-testing-build)
-- [09. Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh Token](/en/blog/reactts-dasar-09-api-client-jwt-refresh)
+- [09. Integrating Go API: Axios Client, Typed DTOs, and Auto JWT Refresh with HttpOnly Cookies](/en/blog/reactts-dasar-09-api-client-jwt-refresh)
 - [10. Auth Flow in ReactTS: AuthContext, Register, Login, Logout, and Protected Routes](/en/blog/reactts-dasar-10-auth-login-register-route)
 - [11. Profile Update and Avatar Image CRUD with FormData in ReactTS](/en/blog/reactts-dasar-11-profile-avatar-upload)
 - [12. Fullstack Todo CRUD Integration: Search, Filter, Pagination, and Error Handling](/en/blog/reactts-dasar-12-crud-todo-fullstack)
@@ -116,6 +116,84 @@ A twelve-part series for modern native Android development with Kotlin and Jetpa
 - [10. Auth Flow in Compose: AuthViewModel, Login, Register, Logout, and Auto-Login](/en/blog/compose-dasar-10-auth-login-register)
 - [11. Profile Update and Avatar Image CRUD with Go API via Photo Picker, Coil, and Retrofit Multipart](/en/blog/compose-dasar-11-profile-avatar-multipart)
 - [12. Integrating Todo CRUD API in Compose: Search, FilterChip, Pagination, and Pull-to-Refresh](/en/blog/compose-dasar-12-crud-todo-api)
+
+## Series: React Native (Expo + TypeScript) for Go REST API Integration
+
+An eight-part focused series covering everything needed in React Native to build an Android/iOS client for our Go Clean Architecture backend: core components, Expo Router, `FlatList`, `expo-secure-store`, Axios auto-refresh JWT, `expo-image-picker` + `FormData` avatar CRUD, Todo CRUD, Optimistic Updates, Jest testing, and EAS Build.
+
+- [01. Getting Started with React Native (Expo + TypeScript): Setup and Core Components](/en/blog/react-native-dasar-01-pengenalan-setup)
+- [02. Navigation with Expo Router, Responsive Layouts, and FlatList](/en/blog/react-native-dasar-02-navigasi-layout-list)
+- [03. Axios Client, Expo SecureStore, and Auto JWT Refresh Token for Go API](/en/blog/react-native-dasar-03-axios-securestore-jwt)
+- [04. Auth Flow in React Native: AuthContext, Login, Register, Logout, and Auto-Login](/en/blog/react-native-dasar-04-auth-context-login-register)
+- [05. Profile Update and Avatar Image CRUD with expo-image-picker and FormData](/en/blog/react-native-dasar-05-image-picker-avatar-crud)
+- [06. Implementing Todo CRUD API: Debounced Search, Filters, Pagination, and Pull-to-Refresh](/en/blog/react-native-dasar-06-crud-todo-api)
+- [07. Network Error Handling, Optimistic Updates, and Smooth Mobile UX](/en/blog/react-native-dasar-07-error-handling-offline-ux)
+- [08. Debugging, Jest Testing, and Production APK/AAB Builds with EAS Build](/en/blog/react-native-dasar-08-debugging-testing-eas-build)
+
+## Series: Learning RabbitMQ Zero to Hero with Docker Compose
+
+An eight-part series for learning RabbitMQ from scratch to a real-world e-commerce order processing case study running in Docker Compose: AMQP fundamentals, Producers/Consumers & Work Queues in Go (`amqp091-go`), all 4 Exchange types, Manual ACK/NACK, Prefetch (QoS), Publisher Confirms, TTL Delayed Retry Queues + DLX/DLQ, an Order API Producer, idempotent Inventory & Notification Workers, plus Prometheus monitoring and production best practices.
+
+- [01. Getting Started with RabbitMQ: Message Broker Concepts and Docker Compose Setup](/en/blog/rabbitmq-dasar-01-pengenalan-docker-compose)
+- [02. Producers, Consumers, and Work Queues with Go (amqp091-go)](/en/blog/rabbitmq-dasar-02-producer-consumer-work-queue)
+- [03. Exchanges, Bindings, and Routing Keys: Direct, Fanout, Topic, and Headers](/en/blog/rabbitmq-dasar-03-exchange-routing)
+- [04. Message Reliability: Manual ACK, NACK, Prefetch (QoS), and Publisher Confirms](/en/blog/rabbitmq-dasar-04-ack-qos-reliability)
+- [05. Dead Letter Exchanges (DLX), Dead Letter Queues (DLQ), and TTL Retry Strategies](/en/blog/rabbitmq-dasar-05-dlq-retry-ttl)
+- [06. Real-World Case Study (Part 1): E-Commerce Order System Architecture and Order API Producer](/en/blog/rabbitmq-dasar-06-studi-kasus-arsitektur-producer)
+- [07. Real-World Case Study (Part 2): Inventory Worker, Email Notification Worker, Idempotency, and DLQ](/en/blog/rabbitmq-dasar-07-studi-kasus-workers-dlq)
+- [08. Running the Full Stack in Docker Compose, Monitoring, and Production Best Practices](/en/blog/rabbitmq-dasar-08-docker-compose-monitoring-produksi)
+
+## Series: Learning Redis Zero to Hero with Docker Compose & Flash Sale Case Study
+
+An eight-part series for learning Redis from scratch to a real-world E-Commerce Flash Sale system with Go (`go-redis/v9`) and PostgreSQL in Docker Compose: core data structures (String, Hash, List, Set, Sorted Set), TTL & Eviction Policies, RDB vs AOF, Cache-Aside + `singleflight`, Sliding Window Rate Limiter, Anti-Overselling with atomic Lua Scripts, Distributed Locks, Real-Time Leaderboards, plus monitoring and production best practices.
+
+- [01. Getting Started with Redis: In-Memory Data Store, Architecture, and Docker Compose Setup](/en/blog/redis-dasar-01-pengenalan-docker-compose)
+- [02. Core Redis Data Structures: String, Hash, List, Set, and Sorted Set (ZSET)](/en/blog/redis-dasar-02-struktur-data-inti)
+- [03. TTL, Eviction Policies (LRU/LFU), and RDB vs AOF Persistence](/en/blog/redis-dasar-03-ttl-eviction-persistensi)
+- [04. Integrating Redis in Go (go-redis/v9): Cache-Aside, Cache Invalidation, and Cache Stampede](/en/blog/redis-dasar-04-go-redis-caching-pattern)
+- [05. Rate Limiting, Pipelining, Transactions, and Atomic Lua Scripts in Redis](/en/blog/redis-dasar-05-rate-limiting-pipeline-lua)
+- [06. Real-World Case Study (Part 1): E-Commerce Flash Sale Architecture, Product Cache, and Rate Limiter](/en/blog/redis-dasar-06-studi-kasus-katalog-rate-limiter)
+- [07. Real-World Case Study (Part 2): Anti-Overselling Flash Sale with Lua Scripts, Distributed Locks, and Real-Time Leaderboard](/en/blog/redis-dasar-07-studi-kasus-flash-sale-lua-leaderboard)
+- [08. Running the Full Stack in Docker Compose, Benchmarking, Monitoring, and Production Best Practices](/en/blog/redis-dasar-08-docker-compose-monitoring-produksi)
+
+## Series: Learning Apache Kafka Zero to Hero with Docker Compose (KRaft) & Payment Streaming Case Study
+
+An eight-part series for learning Apache Kafka in modern KRaft mode (no ZooKeeper) with Docker Compose from scratch to a real-world Payment Transaction & Real-Time Fraud Detection Streaming case study in Go (`segmentio/kafka-go`): Partitions & Message Keys, Consumer Groups, `acks=all`, Manual Commits & Idempotency, Dead Letter Topics (DLT), Event Replay, Consumer Lag Monitoring, and production best practices.
+
+- [01. Getting Started with Apache Kafka: Event Streaming, KRaft Mode, and Docker Compose Setup](/en/blog/kafka-dasar-01-pengenalan-kraft-docker-compose)
+- [02. Topics, Partitions, Offsets, Consumer Groups, and Rebalancing](/en/blog/kafka-dasar-02-topic-partition-offset-consumer-group)
+- [03. Kafka Producers and Consumers with Go (segmentio/kafka-go)](/en/blog/kafka-dasar-03-producer-consumer-go-kafka)
+- [04. Delivery Semantics: At-Most-Once, At-Least-Once, acks=all, Manual Commit, and Idempotency](/en/blog/kafka-dasar-04-delivery-semantics-acks-idempotency)
+- [05. Error Handling, Dead Letter Topics (DLT), Retry Topics, and Event Replay](/en/blog/kafka-dasar-05-error-handling-dlt-replay)
+- [06. Real-World Case Study (Part 1): Payment Transaction Streaming Architecture and Payment API Producer](/en/blog/kafka-dasar-06-studi-kasus-arsitektur-payment-producer)
+- [07. Real-World Case Study (Part 2): Ledger Consumer, Fraud Detection Consumer, Idempotency, and DLT](/en/blog/kafka-dasar-07-studi-kasus-consumers-fraud-dlt)
+- [08. Running the Full Stack in Docker Compose, Consumer Lag Monitoring, and Production Best Practices](/en/blog/kafka-dasar-08-docker-compose-monitoring-produksi)
+
+## Series: PostgreSQL Deep Dive with Docker Compose & E-Wallet Ledger Case Study
+
+An eight-part series to master PostgreSQL 16 in Docker Compose from fundamentals to production scale: `psql` & Adminer setup, modern data types (`TIMESTAMPTZ`, `UUID`, `NUMERIC`, `JSONB`), CTEs & Window Functions, Indexing + `EXPLAIN ANALYZE` on 200k rows, ACID/MVCC & `SELECT FOR UPDATE`, a real-world deadlock-free E-Wallet Double-Entry Ledger case study, Table Partitioning, Full-Text Search (`tsvector`), `pg_dump`, PgBouncer, and `pg_stat_statements` tuning.
+
+- [01. Getting Started with PostgreSQL: Docker Compose Setup, psql, and Adminer](/en/blog/postgres-dasar-01-pengenalan-docker-compose)
+- [02. Relational Schema Design, Modern Data Types (TIMESTAMPTZ, UUID, NUMERIC, JSONB), and Constraints](/en/blog/postgres-dasar-02-schema-tipe-data-constraints)
+- [03. Advanced Queries: JOINs, Aggregations, CTEs (WITH), and Window Functions](/en/blog/postgres-dasar-03-query-join-cte-window-function)
+- [04. Indexing and Query Optimization: B-Tree, Composite, Partial, GIN, and EXPLAIN ANALYZE](/en/blog/postgres-dasar-04-indexing-explain-analyze)
+- [05. ACID Transactions, MVCC, Isolation Levels, and Locking (SELECT FOR UPDATE)](/en/blog/postgres-dasar-05-transaksi-isolation-locking)
+- [06. Real-World Case Study (Part 1): E-Wallet Transfer System & Race-Condition-Free Double-Entry Ledger](/en/blog/postgres-dasar-06-studi-kasus-ewallet-ledger)
+- [07. Real-World Case Study (Part 2): Table Partitioning, Full-Text Search (tsvector), and JSONB Indexing](/en/blog/postgres-dasar-07-partitioning-jsonb-fts)
+- [08. Backup & Restore (pg_dump), Connection Pooling (PgBouncer), Monitoring, and Production Tuning in Docker](/en/blog/postgres-dasar-08-backup-pgbouncer-tuning-produksi)
+
+## Series: Learning MongoDB Zero to Hero with Docker Compose & E-Commerce Catalog Case Study
+
+An eight-part series for learning MongoDB 7 in Docker Compose from fundamentals to production: BSON & `mongosh`, CRUD & query operators (`$elemMatch`, `$inc`, `$addToSet`), Data Modeling (Embedding vs Referencing, Computed Pattern, `$jsonSchema`), ESR Compound + TTL/Text Indexes, Aggregation Pipelines (`$lookup`, `$facet`), Go integration (`mongo-driver`), ACID Multi-Document Transactions, Change Streams, Replica Sets, and `mongodump` backups.
+
+- [01. Getting Started with MongoDB: Document Database, BSON, and Docker Compose Setup](/en/blog/mongodb-dasar-01-pengenalan-docker-compose)
+- [02. Complete CRUD and Query Operators in MongoDB ($eq, $in, $elemMatch, $set, $inc)](/en/blog/mongodb-dasar-02-crud-query-operators)
+- [03. MongoDB Data Modeling: Embedding vs Referencing, Schema Validation, and Design Patterns](/en/blog/mongodb-dasar-03-schema-design-embedding-referencing)
+- [04. Indexing and Query Optimization: Compound Indexes (ESR Rule), Multikey, TTL, Text Indexes, and explain()](/en/blog/mongodb-dasar-04-indexing-explain-ttl-text)
+- [05. Aggregation Pipeline: $match, $group, $lookup, $unwind, and $facet](/en/blog/mongodb-dasar-05-aggregation-pipeline)
+- [06. Real-World Case Study (Part 1): E-Commerce Catalog Architecture & Go Integration (mongo-driver)](/en/blog/mongodb-dasar-06-studi-kasus-go-katalog-produk)
+- [07. Real-World Case Study (Part 2): Product Reviews, ACID Multi-Document Transactions, and Change Streams](/en/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream)
+- [08. Replica Set in Docker Compose, Backup (mongodump), Monitoring, and Production Best Practices](/en/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi)
 
 <!--
   Adding a new article:

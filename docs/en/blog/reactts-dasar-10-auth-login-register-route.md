@@ -4,11 +4,11 @@ title: "Auth Flow in ReactTS: AuthContext, Register, Login, Logout, and Protecte
 
 # Auth Flow in ReactTS: AuthContext, Register, Login, Logout, and Protected Routes
 
-With our Axios client and auto-refresh queue ready, we now build the complete ReactTS authentication flow: `authService`, `AuthContext` (with session hydration on page reload and `auth:expired` handling), `ProtectedRoute`, and the `LoginPage` and `RegisterPage` screens.
+With our Axios client (`withCredentials: true`) and HttpOnly Cookie auto-refresh queue ready, we now build the complete ReactTS authentication flow: `authService`, `AuthContext` (with session hydration on page reload via `GET /api/v1/profile` and `auth:expired` handling), `ProtectedRoute`, and the `LoginPage` and `RegisterPage` screens.
 
 ## Auth Service (`src/services/authService.ts`)
 
-Keep HTTP calls inside `src/services/` so UI components remain focused on presentation:
+Keep HTTP calls inside `src/services/`. Because the browser manages `access_token` and `refresh_token` automatically via **HttpOnly Cookies**, `logout()` needs no manual token payload:
 
 ```ts
 import { apiClient } from '../lib/apiClient'
@@ -32,10 +32,8 @@ export const authService = {
     return res.data.data!
   },
 
-  async logout(refreshToken: string): Promise<void> {
-    await apiClient.post('/api/v1/auth/logout', {
-      refresh_token: refreshToken
-    })
+  async logout(): Promise<void> {
+    await apiClient.post('/api/v1/auth/logout')
   },
 
   async getProfile(): Promise<User> {
@@ -47,7 +45,10 @@ export const authService = {
 
 ## AuthContext (`src/context/AuthContext.tsx`)
 
-`AuthContext` hydrates the signed-in user on startup (if tokens exist), exposes `login`, `register`, `logout`, and `setUser`, and listens for `auth:expired` events emitted by the Axios interceptor:
+Because JavaScript cannot inspect **HttpOnly Cookies**, the standard way to restore sessions on startup (`hydrateSession`) is calling `GET /api/v1/profile` directly:
+- If the `access_token` cookie is valid, the profile returns immediately.
+- If `access_token` expired while the `refresh_token` cookie is still valid, our Axios interceptor automatically calls `/api/v1/auth/refresh` and retries `/api/v1/profile`.
+- If the visitor is not signed in, the call fails with `401` and `user` is cleanly set to `null`.
 
 ```tsx
 import {
@@ -58,7 +59,6 @@ import {
   useState,
   type ReactNode
 } from 'react'
-import { tokenStorage } from '../lib/tokenStorage'
 import { authService } from '../services/authService'
 import type { User } from '../types/api'
 
@@ -79,15 +79,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     async function hydrateSession() {
-      if (!tokenStorage.getAccess() && !tokenStorage.getRefresh()) {
-        setIsLoading(false)
-        return
-      }
       try {
         const profile = await authService.getProfile()
         setUser(profile)
       } catch {
-        tokenStorage.clear()
         setUser(null)
       } finally {
         setIsLoading(false)
@@ -105,24 +100,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const data = await authService.login(email, password)
-    tokenStorage.setTokens(data.access_token, data.refresh_token)
+    // Browser automatically stores HttpOnly Cookies from Set-Cookie headers
     setUser(data.user)
   }, [])
 
   const register = useCallback(async (name: string, email: string, password: string) => {
     const data = await authService.register(name, email, password)
-    tokenStorage.setTokens(data.access_token, data.refresh_token)
     setUser(data.user)
   }, [])
 
   const logout = useCallback(async () => {
-    const refresh = tokenStorage.getRefresh()
     try {
-      if (refresh) {
-        await authService.logout(refresh)
-      }
+      // Backend revokes the refresh token in PostgreSQL and clears both cookies (MaxAge=-1)
+      await authService.logout()
     } finally {
-      tokenStorage.clear()
       setUser(null)
     }
   }, [])
@@ -337,8 +328,8 @@ export function GuestRoute() {
 
 ## Summary
 
-- `AuthContext` keeps session state synchronized across reloads and expired-token events.
-- `logout()` calls `POST /api/v1/auth/logout` to revoke the refresh token in PostgreSQL before clearing local storage.
+- `AuthContext` safely restores sessions through `GET /api/v1/profile` without ever reading or storing tokens in `localStorage`.
+- `logout()` calls `POST /api/v1/auth/logout` so the Go backend revokes the refresh token in PostgreSQL and clears both HttpOnly Cookies in the browser.
 - `ProtectedRoute` guards Profile and Todo routes so only authenticated users can access them.
 
 Next: [Profile Update and Avatar Image CRUD with FormData in ReactTS](/en/blog/reactts-dasar-11-profile-avatar-upload).

@@ -115,14 +115,15 @@ export default defineConfig({
                 { text: '06. useRef, useReducer, dan Context', link: '/blog/reactts-dasar-06-hooks-ref-reducer-context' },
                 { text: '07. Custom Hooks, Generics, dan Utility Types', link: '/blog/reactts-dasar-07-custom-hooks-generics' },
                 { text: '08. Struktur, Optimasi, Testing, dan Build', link: '/blog/reactts-dasar-08-struktur-testing-build' },
-                { text: '09. Integrasi API Go: Axios & Auto Refresh JWT', link: '/blog/reactts-dasar-09-api-client-jwt-refresh' },
+                { text: '09. Integrasi API Go: Axios & HttpOnly Cookie', link: '/blog/reactts-dasar-09-api-client-jwt-refresh' },
                 { text: '10. Auth Flow: Login, Register, Protected Route', link: '/blog/reactts-dasar-10-auth-login-register-route' },
                 { text: '11. Update Profile & CRUD Avatar Image', link: '/blog/reactts-dasar-11-profile-avatar-upload' },
                 { text: '12. Integrasi CRUD Todo Fullstack', link: '/blog/reactts-dasar-12-crud-todo-fullstack' }
               ]
             },
             {
-              text: 'Belajar Flutter dari Nol',
+              text: 'Belajar Flutter dari Dasar',
+              collapsed: false,
               items: [
                 { text: '01. Pengenalan Flutter & Setup', link: '/blog/flutter-dasar-01-pengenalan' },
                 { text: '02. Dasar Dart & Widget Tree', link: '/blog/flutter-dasar-02-dart-widget-dasar' },
@@ -140,6 +141,7 @@ export default defineConfig({
             },
             {
               text: 'Kotlin & Jetpack Compose',
+              collapsed: false,
               items: [
                 { text: '01. Pengenalan & Setup Android Studio', link: '/blog/compose-dasar-01-pengenalan' },
                 { text: '02. Dasar Kotlin & @Composable', link: '/blog/compose-dasar-02-kotlin-dasar-composable' },
@@ -153,6 +155,90 @@ export default defineConfig({
                 { text: '10. Auth Flow: Login, Register, Auto-Login', link: '/blog/compose-dasar-10-auth-login-register' },
                 { text: '11. Update Profile & CRUD Avatar Image', link: '/blog/compose-dasar-11-profile-avatar-multipart' },
                 { text: '12. Integrasi CRUD Todo API', link: '/blog/compose-dasar-12-crud-todo-api' }
+              ]
+            },
+            {
+              text: 'React Native (Expo + Go API)',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan Expo & Komponen Inti', link: '/blog/react-native-dasar-01-pengenalan-setup' },
+                { text: '02. Expo Router, Form, & FlatList', link: '/blog/react-native-dasar-02-navigasi-layout-list' },
+                { text: '03. Axios, SecureStore, & Auto Refresh JWT', link: '/blog/react-native-dasar-03-axios-securestore-jwt' },
+                { text: '04. Auth Flow: Login, Register, Auto-Login', link: '/blog/react-native-dasar-04-auth-context-login-register' },
+                { text: '05. Update Profile & CRUD Avatar Image', link: '/blog/react-native-dasar-05-image-picker-avatar-crud' },
+                { text: '06. CRUD Todo API & Pagination', link: '/blog/react-native-dasar-06-crud-todo-api' },
+                { text: '07. Optimistic Update & Offline UX', link: '/blog/react-native-dasar-07-error-handling-offline-ux' },
+                { text: '08. Debugging, Jest, & EAS Build', link: '/blog/react-native-dasar-08-debugging-testing-eas-build' }
+              ]
+            },
+            {
+              text: 'Belajar RabbitMQ dari Dasar',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan & Docker Compose', link: '/blog/rabbitmq-dasar-01-pengenalan-docker-compose' },
+                { text: '02. Producer, Consumer, & Work Queue', link: '/blog/rabbitmq-dasar-02-producer-consumer-work-queue' },
+                { text: '03. Exchange, Binding, & Routing Key', link: '/blog/rabbitmq-dasar-03-exchange-routing' },
+                { text: '04. ACK, NACK, QoS, & Publisher Confirms', link: '/blog/rabbitmq-dasar-04-ack-qos-reliability' },
+                { text: '05. DLX, DLQ, & Retry dengan TTL', link: '/blog/rabbitmq-dasar-05-dlq-retry-ttl' },
+                { text: '06. Studi Kasus: Arsitektur & Order API', link: '/blog/rabbitmq-dasar-06-studi-kasus-arsitektur-producer' },
+                { text: '07. Studi Kasus: Workers, Idempotency, & DLQ', link: '/blog/rabbitmq-dasar-07-studi-kasus-workers-dlq' },
+                { text: '08. Full Stack Compose, Monitoring, & Produksi', link: '/blog/rabbitmq-dasar-08-docker-compose-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar Redis dari Dasar',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan & Docker Compose', link: '/blog/redis-dasar-01-pengenalan-docker-compose' },
+                { text: '02. Struktur Data Inti Redis', link: '/blog/redis-dasar-02-struktur-data-inti' },
+                { text: '03. TTL, Eviction, & RDB vs AOF', link: '/blog/redis-dasar-03-ttl-eviction-persistensi' },
+                { text: '04. go-redis/v9, Cache-Aside, & Stampede', link: '/blog/redis-dasar-04-go-redis-caching-pattern' },
+                { text: '05. Rate Limiting, Pipeline, & Lua Script', link: '/blog/redis-dasar-05-rate-limiting-pipeline-lua' },
+                { text: '06. Studi Kasus: Katalog & Rate Limiter', link: '/blog/redis-dasar-06-studi-kasus-katalog-rate-limiter' },
+                { text: '07. Studi Kasus: Flash Sale Lua & Leaderboard', link: '/blog/redis-dasar-07-studi-kasus-flash-sale-lua-leaderboard' },
+                { text: '08. Full Stack Compose, Benchmark, & Produksi', link: '/blog/redis-dasar-08-docker-compose-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar Apache Kafka dari Dasar',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan KRaft & Docker Compose', link: '/blog/kafka-dasar-01-pengenalan-kraft-docker-compose' },
+                { text: '02. Topic, Partition, Offset, & Consumer Group', link: '/blog/kafka-dasar-02-topic-partition-offset-consumer-group' },
+                { text: '03. Producer & Consumer Go (kafka-go)', link: '/blog/kafka-dasar-03-producer-consumer-go-kafka' },
+                { text: '04. Delivery Semantics, acks=all, & Idempotency', link: '/blog/kafka-dasar-04-delivery-semantics-acks-idempotency' },
+                { text: '05. Dead Letter Topic (DLT) & Event Replay', link: '/blog/kafka-dasar-05-error-handling-dlt-replay' },
+                { text: '06. Studi Kasus: Arsitektur & Payment API', link: '/blog/kafka-dasar-06-studi-kasus-arsitektur-payment-producer' },
+                { text: '07. Studi Kasus: Ledger, Fraud, & DLT', link: '/blog/kafka-dasar-07-studi-kasus-consumers-fraud-dlt' },
+                { text: '08. Full Stack Compose, Lag, & Produksi', link: '/blog/kafka-dasar-08-docker-compose-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar PostgreSQL (Docker)',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan, Docker Compose, & psql', link: '/blog/postgres-dasar-01-pengenalan-docker-compose' },
+                { text: '02. Schema, Tipe Data Modern, & Constraints', link: '/blog/postgres-dasar-02-schema-tipe-data-constraints' },
+                { text: '03. JOIN, CTE (WITH), & Window Functions', link: '/blog/postgres-dasar-03-query-join-cte-window-function' },
+                { text: '04. Indexing & EXPLAIN ANALYZE', link: '/blog/postgres-dasar-04-indexing-explain-analyze' },
+                { text: '05. Transaksi ACID, MVCC, & Locking', link: '/blog/postgres-dasar-05-transaksi-isolation-locking' },
+                { text: '06. Studi Kasus: E-Wallet & Double-Entry Ledger', link: '/blog/postgres-dasar-06-studi-kasus-ewallet-ledger' },
+                { text: '07. Studi Kasus: Partitioning, FTS, & JSONB', link: '/blog/postgres-dasar-07-partitioning-jsonb-fts' },
+                { text: '08. Backup, PgBouncer, & Tuning Produksi', link: '/blog/postgres-dasar-08-backup-pgbouncer-tuning-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar MongoDB (Docker)',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan BSON & Docker Compose', link: '/blog/mongodb-dasar-01-pengenalan-docker-compose' },
+                { text: '02. CRUD & Query Operators', link: '/blog/mongodb-dasar-02-crud-query-operators' },
+                { text: '03. Data Modeling & Schema Validation', link: '/blog/mongodb-dasar-03-schema-design-embedding-referencing' },
+                { text: '04. Indexing (ESR Rule), TTL, & explain()', link: '/blog/mongodb-dasar-04-indexing-explain-ttl-text' },
+                { text: '05. Aggregation Pipeline ($lookup, $facet)', link: '/blog/mongodb-dasar-05-aggregation-pipeline' },
+                { text: '06. Studi Kasus: Go Katalog & $facet', link: '/blog/mongodb-dasar-06-studi-kasus-go-katalog-produk' },
+                { text: '07. Studi Kasus: ACID Transaction & Change Streams', link: '/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream' },
+                { text: '08. Replica Set, Backup, & Produksi', link: '/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi' }
               ]
             },
             // Tambahkan grup artikel lain di sini bila diperlukan.
@@ -259,7 +345,7 @@ export default defineConfig({
                 { text: '06. useRef, useReducer, and Context', link: '/en/blog/reactts-dasar-06-hooks-ref-reducer-context' },
                 { text: '07. Custom Hooks, Generics, and Utility Types', link: '/en/blog/reactts-dasar-07-custom-hooks-generics' },
                 { text: '08. Structure, Optimization, Testing, and Build', link: '/en/blog/reactts-dasar-08-struktur-testing-build' },
-                { text: '09. Go API Integration: Axios & Auto JWT Refresh', link: '/en/blog/reactts-dasar-09-api-client-jwt-refresh' },
+                { text: '09. Go API Integration: Axios & HttpOnly Cookies', link: '/en/blog/reactts-dasar-09-api-client-jwt-refresh' },
                 { text: '10. Auth Flow: Login, Register, Protected Routes', link: '/en/blog/reactts-dasar-10-auth-login-register-route' },
                 { text: '11. Profile Update & Avatar Image CRUD', link: '/en/blog/reactts-dasar-11-profile-avatar-upload' },
                 { text: '12. Fullstack Todo CRUD Integration', link: '/en/blog/reactts-dasar-12-crud-todo-fullstack' }
@@ -267,6 +353,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Flutter from Scratch',
+              collapsed: false,
               items: [
                 { text: '01. Getting Started with Flutter', link: '/en/blog/flutter-dasar-01-pengenalan' },
                 { text: '02. Dart Basics & Widget Tree', link: '/en/blog/flutter-dasar-02-dart-widget-dasar' },
@@ -284,6 +371,7 @@ export default defineConfig({
             },
             {
               text: 'Kotlin & Jetpack Compose',
+              collapsed: false,
               items: [
                 { text: '01. Getting Started & Android Studio', link: '/en/blog/compose-dasar-01-pengenalan' },
                 { text: '02. Kotlin Essentials & @Composable', link: '/en/blog/compose-dasar-02-kotlin-dasar-composable' },
@@ -297,6 +385,90 @@ export default defineConfig({
                 { text: '10. Auth Flow: Login, Register, Auto-Login', link: '/en/blog/compose-dasar-10-auth-login-register' },
                 { text: '11. Profile Update & Avatar Image CRUD', link: '/en/blog/compose-dasar-11-profile-avatar-multipart' },
                 { text: '12. Todo CRUD API Integration', link: '/en/blog/compose-dasar-12-crud-todo-api' }
+              ]
+            },
+            {
+              text: 'React Native (Expo + Go API)',
+              collapsed: false,
+              items: [
+                { text: '01. Expo Setup & Core Components', link: '/en/blog/react-native-dasar-01-pengenalan-setup' },
+                { text: '02. Expo Router, Forms, & FlatList', link: '/en/blog/react-native-dasar-02-navigasi-layout-list' },
+                { text: '03. Axios, SecureStore, & Auto JWT Refresh', link: '/en/blog/react-native-dasar-03-axios-securestore-jwt' },
+                { text: '04. Auth Flow: Login, Register, Auto-Login', link: '/en/blog/react-native-dasar-04-auth-context-login-register' },
+                { text: '05. Profile Update & Avatar Image CRUD', link: '/en/blog/react-native-dasar-05-image-picker-avatar-crud' },
+                { text: '06. Todo CRUD API & Pagination', link: '/en/blog/react-native-dasar-06-crud-todo-api' },
+                { text: '07. Optimistic Updates & Offline UX', link: '/en/blog/react-native-dasar-07-error-handling-offline-ux' },
+                { text: '08. Debugging, Jest, & EAS Build', link: '/en/blog/react-native-dasar-08-debugging-testing-eas-build' }
+              ]
+            },
+            {
+              text: 'Learning RabbitMQ from Scratch',
+              collapsed: false,
+              items: [
+                { text: '01. Basics & Docker Compose Setup', link: '/en/blog/rabbitmq-dasar-01-pengenalan-docker-compose' },
+                { text: '02. Producers, Consumers, & Work Queues', link: '/en/blog/rabbitmq-dasar-02-producer-consumer-work-queue' },
+                { text: '03. Exchanges, Bindings, & Routing Keys', link: '/en/blog/rabbitmq-dasar-03-exchange-routing' },
+                { text: '04. ACK, NACK, QoS, & Publisher Confirms', link: '/en/blog/rabbitmq-dasar-04-ack-qos-reliability' },
+                { text: '05. DLX, DLQ, & TTL Retry Strategies', link: '/en/blog/rabbitmq-dasar-05-dlq-retry-ttl' },
+                { text: '06. Case Study: Architecture & Order API', link: '/en/blog/rabbitmq-dasar-06-studi-kasus-arsitektur-producer' },
+                { text: '07. Case Study: Workers, Idempotency, & DLQ', link: '/en/blog/rabbitmq-dasar-07-studi-kasus-workers-dlq' },
+                { text: '08. Full Stack Compose, Monitoring, & Production', link: '/en/blog/rabbitmq-dasar-08-docker-compose-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Learning Redis from Scratch',
+              collapsed: false,
+              items: [
+                { text: '01. Basics & Docker Compose Setup', link: '/en/blog/redis-dasar-01-pengenalan-docker-compose' },
+                { text: '02. Core Redis Data Structures', link: '/en/blog/redis-dasar-02-struktur-data-inti' },
+                { text: '03. TTL, Eviction, & RDB vs AOF', link: '/en/blog/redis-dasar-03-ttl-eviction-persistensi' },
+                { text: '04. go-redis/v9, Cache-Aside, & Stampede', link: '/en/blog/redis-dasar-04-go-redis-caching-pattern' },
+                { text: '05. Rate Limiting, Pipelining, & Lua', link: '/en/blog/redis-dasar-05-rate-limiting-pipeline-lua' },
+                { text: '06. Case Study: Catalog & Rate Limiter', link: '/en/blog/redis-dasar-06-studi-kasus-katalog-rate-limiter' },
+                { text: '07. Case Study: Flash Sale Lua & Leaderboard', link: '/en/blog/redis-dasar-07-studi-kasus-flash-sale-lua-leaderboard' },
+                { text: '08. Full Stack Compose, Benchmark, & Production', link: '/en/blog/redis-dasar-08-docker-compose-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Learning Apache Kafka from Scratch',
+              collapsed: false,
+              items: [
+                { text: '01. KRaft Mode & Docker Compose Setup', link: '/en/blog/kafka-dasar-01-pengenalan-kraft-docker-compose' },
+                { text: '02. Topics, Partitions, & Consumer Groups', link: '/en/blog/kafka-dasar-02-topic-partition-offset-consumer-group' },
+                { text: '03. Go Producers & Consumers (kafka-go)', link: '/en/blog/kafka-dasar-03-producer-consumer-go-kafka' },
+                { text: '04. Delivery Semantics, acks=all, & Idempotency', link: '/en/blog/kafka-dasar-04-delivery-semantics-acks-idempotency' },
+                { text: '05. Dead Letter Topics (DLT) & Event Replay', link: '/en/blog/kafka-dasar-05-error-handling-dlt-replay' },
+                { text: '06. Case Study: Architecture & Payment API', link: '/en/blog/kafka-dasar-06-studi-kasus-arsitektur-payment-producer' },
+                { text: '07. Case Study: Ledger, Fraud, & DLT', link: '/en/blog/kafka-dasar-07-studi-kasus-consumers-fraud-dlt' },
+                { text: '08. Full Stack Compose, Lag, & Production', link: '/en/blog/kafka-dasar-08-docker-compose-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Learning PostgreSQL (Docker)',
+              collapsed: false,
+              items: [
+                { text: '01. Docker Compose Setup, psql, & Adminer', link: '/en/blog/postgres-dasar-01-pengenalan-docker-compose' },
+                { text: '02. Schema, Modern Data Types, & Constraints', link: '/en/blog/postgres-dasar-02-schema-tipe-data-constraints' },
+                { text: '03. JOINs, CTEs (WITH), & Window Functions', link: '/en/blog/postgres-dasar-03-query-join-cte-window-function' },
+                { text: '04. Indexing & EXPLAIN ANALYZE', link: '/en/blog/postgres-dasar-04-indexing-explain-analyze' },
+                { text: '05. ACID Transactions, MVCC, & Locking', link: '/en/blog/postgres-dasar-05-transaksi-isolation-locking' },
+                { text: '06. Case Study: E-Wallet & Double-Entry Ledger', link: '/en/blog/postgres-dasar-06-studi-kasus-ewallet-ledger' },
+                { text: '07. Case Study: Partitioning, FTS, & JSONB', link: '/en/blog/postgres-dasar-07-partitioning-jsonb-fts' },
+                { text: '08. Backup, PgBouncer, & Production Tuning', link: '/en/blog/postgres-dasar-08-backup-pgbouncer-tuning-produksi' }
+              ]
+            },
+            {
+              text: 'Learning MongoDB (Docker)',
+              collapsed: false,
+              items: [
+                { text: '01. BSON & Docker Compose Setup', link: '/en/blog/mongodb-dasar-01-pengenalan-docker-compose' },
+                { text: '02. CRUD & Query Operators', link: '/en/blog/mongodb-dasar-02-crud-query-operators' },
+                { text: '03. Data Modeling & Schema Validation', link: '/en/blog/mongodb-dasar-03-schema-design-embedding-referencing' },
+                { text: '04. Indexing (ESR Rule), TTL, & explain()', link: '/en/blog/mongodb-dasar-04-indexing-explain-ttl-text' },
+                { text: '05. Aggregation Pipeline ($lookup, $facet)', link: '/en/blog/mongodb-dasar-05-aggregation-pipeline' },
+                { text: '06. Case Study: Go Catalog & $facet', link: '/en/blog/mongodb-dasar-06-studi-kasus-go-katalog-produk' },
+                { text: '07. Case Study: ACID Transactions & Change Streams', link: '/en/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream' },
+                { text: '08. Replica Set, Backups, & Production', link: '/en/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi' }
               ]
             },
             // Add other article groups here if needed.

@@ -68,7 +68,7 @@ Seri delapan bagian untuk belajar Rust dari fondasi sampai concurrency dasar, de
 
 ## Seri: Belajar React + TypeScript (ReactTS) dari Dasar
 
-Seri dua belas bagian untuk belajar membangun antarmuka web modern dengan React dan TypeScript, dari setup Vite, props, state, hooks, generics, dan testing hingga integrasi penuh ke REST API Go (Axios auto-refresh JWT, AuthContext, upload/hapus avatar FormData, dan CRUD Todo).
+Seri dua belas bagian untuk belajar membangun antarmuka web modern dengan React dan TypeScript, dari setup Vite, props, state, hooks, generics, dan testing hingga integrasi penuh ke REST API Go (Axios `withCredentials` + HttpOnly Cookie auto-refresh JWT, AuthContext, upload/hapus avatar FormData, dan CRUD Todo).
 
 - [01. Pengenalan ReactTS: Setup Vite, Struktur Proyek, dan Komponen Pertama](/blog/reactts-dasar-01-pengenalan)
 - [02. Props, Type vs Interface, dan Komposisi Komponen](/blog/reactts-dasar-02-props-komponen)
@@ -78,12 +78,12 @@ Seri dua belas bagian untuk belajar membangun antarmuka web modern dengan React 
 - [06. useRef, useReducer, dan Context API dengan TypeScript](/blog/reactts-dasar-06-hooks-ref-reducer-context)
 - [07. Custom Hooks, Generic Component, dan Utility Types](/blog/reactts-dasar-07-custom-hooks-generics)
 - [08. Struktur Proyek, Optimasi, Testing, dan Build Produksi](/blog/reactts-dasar-08-struktur-testing-build)
-- [09. Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token JWT](/blog/reactts-dasar-09-api-client-jwt-refresh)
+- [09. Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token dengan HttpOnly Cookie](/blog/reactts-dasar-09-api-client-jwt-refresh)
 - [10. Auth Flow di ReactTS: AuthContext, Register, Login, Logout, dan Protected Route](/blog/reactts-dasar-10-auth-login-register-route)
 - [11. Update Profile dan CRUD Gambar Avatar dengan FormData di ReactTS](/blog/reactts-dasar-11-profile-avatar-upload)
 - [12. Integrasi CRUD Todo Fullstack: Search, Filter, Pagination, dan Error Handling](/blog/reactts-dasar-12-crud-todo-fullstack)
 
-## Seri: Belajar Flutter dari Nol sampai Aplikasi CRUD Image & Integrasi API Go
+## Seri: Belajar Flutter dari Dasar sampai Aplikasi CRUD Image & Integrasi API Go
 
 Seri dua belas bagian (zero to hero) untuk belajar Flutter dan Dart beserta tautan dokumentasi resminya, dari instalasi, widget dasar, layout, SQLite + `image_picker` (CRUD Image lokal), hingga integrasi penuh ke REST API Go memakai `Dio`, `flutter_secure_storage`, auto-refresh JWT, upload avatar, dan CRUD Todo.
 
@@ -116,6 +116,84 @@ Seri dua belas bagian untuk belajar pengembangan Android native modern dengan Ko
 - [10. Auth Flow di Compose: AuthViewModel, Login, Register, Logout, dan Auto-Login](/blog/compose-dasar-10-auth-login-register)
 - [11. Update Profile dan CRUD Avatar Image ke API Go dengan Photo Picker, Coil, dan Retrofit Multipart](/blog/compose-dasar-11-profile-avatar-multipart)
 - [12. Integrasi CRUD Todo API di Compose: Search, FilterChip, Pagination, dan Pull-to-Refresh](/blog/compose-dasar-12-crud-todo-api)
+
+## Seri: React Native (Expo + TypeScript) untuk Implementasi REST API Go
+
+Seri delapan bagian fokus pada materi React Native yang dibutuhkan untuk menghubungkan aplikasi Android/iOS ke backend Go Clean Architecture: komponen inti, Expo Router, `FlatList`, `expo-secure-store`, Axios auto-refresh JWT, `expo-image-picker` + `FormData` CRUD avatar, CRUD Todo, Optimistic Update, testing Jest, dan EAS Build.
+
+- [01. Pengenalan React Native (Expo + TypeScript): Setup dan Komponen Inti](/blog/react-native-dasar-01-pengenalan-setup)
+- [02. Navigasi dengan Expo Router, Layout Responsif, dan FlatList](/blog/react-native-dasar-02-navigasi-layout-list)
+- [03. Axios Client, Expo SecureStore, dan Auto Refresh Token JWT untuk API Go](/blog/react-native-dasar-03-axios-securestore-jwt)
+- [04. Auth Flow di React Native: AuthContext, Login, Register, Logout, dan Auto-Login](/blog/react-native-dasar-04-auth-context-login-register)
+- [05. Update Profile dan CRUD Avatar Image dengan expo-image-picker dan FormData](/blog/react-native-dasar-05-image-picker-avatar-crud)
+- [06. Implementasi CRUD Todo API: Search Debounce, Filter, Pagination, dan Pull-to-Refresh](/blog/react-native-dasar-06-crud-todo-api)
+- [07. Penanganan Error Jaringan, Optimistic Update, dan UX Mobile yang Halus](/blog/react-native-dasar-07-error-handling-offline-ux)
+- [08. Debugging, Testing dengan Jest, dan Build Produksi APK/AAB dengan EAS Build](/blog/react-native-dasar-08-debugging-testing-eas-build)
+
+## Seri: Belajar RabbitMQ Zero to Hero dengan Docker Compose
+
+Seri delapan bagian untuk belajar RabbitMQ dari dasar sampai studi kasus nyata sistem pemrosesan order e-commerce dijalankan dengan Docker Compose: konsep AMQP, Producer/Consumer & Work Queue dengan Go (`amqp091-go`), 4 tipe Exchange, Manual ACK/NACK, Prefetch (QoS), Publisher Confirms, Delayed Retry Queue dengan TTL + DLX/DLQ, Order API Producer, Inventory & Notification Worker idempotent, hingga monitoring Prometheus dan best practices produksi.
+
+- [01. Pengenalan RabbitMQ: Konsep Message Broker dan Setup Docker Compose](/blog/rabbitmq-dasar-01-pengenalan-docker-compose)
+- [02. Producer, Consumer, dan Work Queue dengan Go (amqp091-go)](/blog/rabbitmq-dasar-02-producer-consumer-work-queue)
+- [03. Exchange, Binding, dan Routing Key: Direct, Fanout, Topic, dan Headers](/blog/rabbitmq-dasar-03-exchange-routing)
+- [04. Reliabilitas Pesan: Manual ACK, NACK, Prefetch (QoS), dan Publisher Confirms](/blog/rabbitmq-dasar-04-ack-qos-reliability)
+- [05. Dead Letter Exchange (DLX), Dead Letter Queue (DLQ), dan Strategi Retry dengan TTL](/blog/rabbitmq-dasar-05-dlq-retry-ttl)
+- [06. Studi Kasus Nyata (Bagian 1): Arsitektur Sistem Order E-Commerce dan Order API Producer](/blog/rabbitmq-dasar-06-studi-kasus-arsitektur-producer)
+- [07. Studi Kasus Nyata (Bagian 2): Inventory Worker, Email Notification Worker, Idempotency, dan DLQ](/blog/rabbitmq-dasar-07-studi-kasus-workers-dlq)
+- [08. Menjalankan Full Stack di Docker Compose, Monitoring, dan Best Practices Produksi](/blog/rabbitmq-dasar-08-docker-compose-monitoring-produksi)
+
+## Seri: Belajar Redis Zero to Hero dengan Docker Compose & Studi Kasus Flash Sale
+
+Seri delapan bagian untuk belajar Redis dari dasar sampai studi kasus nyata sistem Flash Sale E-Commerce bersama Go (`go-redis/v9`) dan PostgreSQL di Docker Compose: struktur data inti (String, Hash, List, Set, Sorted Set), TTL & Eviction Policy, RDB vs AOF, Cache-Aside + `singleflight`, Sliding Window Rate Limiter, Anti-Overselling dengan Lua Script atomik, Distributed Lock, Leaderboard Real-Time, hingga monitoring dan best practices produksi.
+
+- [01. Pengenalan Redis: In-Memory Data Store, Arsitektur, dan Setup Docker Compose](/blog/redis-dasar-01-pengenalan-docker-compose)
+- [02. Struktur Data Inti Redis: String, Hash, List, Set, dan Sorted Set (ZSET)](/blog/redis-dasar-02-struktur-data-inti)
+- [03. TTL, Eviction Policy (LRU/LFU), dan Persistensi RDB vs AOF](/blog/redis-dasar-03-ttl-eviction-persistensi)
+- [04. Integrasi Redis di Go (go-redis/v9): Cache-Aside, Cache Invalidation, dan Cache Stampede](/blog/redis-dasar-04-go-redis-caching-pattern)
+- [05. Rate Limiting, Pipeline, Transaction, dan Atomic Lua Script di Redis](/blog/redis-dasar-05-rate-limiting-pipeline-lua)
+- [06. Studi Kasus Nyata (Bagian 1): Arsitektur Flash Sale E-Commerce, Product Cache, dan Rate Limiter](/blog/redis-dasar-06-studi-kasus-katalog-rate-limiter)
+- [07. Studi Kasus Nyata (Bagian 2): Anti-Overselling Flash Sale dengan Lua Script, Distributed Lock, dan Leaderboard Real-Time](/blog/redis-dasar-07-studi-kasus-flash-sale-lua-leaderboard)
+- [08. Menjalankan Full Stack di Docker Compose, Benchmark, Monitoring, dan Best Practices Produksi](/blog/redis-dasar-08-docker-compose-monitoring-produksi)
+
+## Seri: Belajar Apache Kafka Zero to Hero dengan Docker Compose (KRaft) & Studi Kasus Payment Streaming
+
+Seri delapan bagian untuk belajar Apache Kafka mode modern KRaft (tanpa ZooKeeper) di Docker Compose dari dasar sampai studi kasus nyata sistem Payment Transaction & Real-Time Fraud Detection Streaming memakai Go (`segmentio/kafka-go`): Partition & Message Key, Consumer Group, `acks=all`, Manual Commit & Idempotency, Dead Letter Topic (DLT), Event Replay, Consumer Lag Monitoring, hingga best practices produksi.
+
+- [01. Pengenalan Apache Kafka: Event Streaming, KRaft Mode, dan Setup Docker Compose](/blog/kafka-dasar-01-pengenalan-kraft-docker-compose)
+- [02. Topic, Partition, Offset, Consumer Group, dan Rebalancing](/blog/kafka-dasar-02-topic-partition-offset-consumer-group)
+- [03. Producer dan Consumer Kafka dengan Go (segmentio/kafka-go)](/blog/kafka-dasar-03-producer-consumer-go-kafka)
+- [04. Delivery Semantics: At-Most-Once, At-Least-Once, acks=all, Manual Commit, dan Idempotency](/blog/kafka-dasar-04-delivery-semantics-acks-idempotency)
+- [05. Error Handling, Dead Letter Topic (DLT), Retry Topic, dan Event Replay](/blog/kafka-dasar-05-error-handling-dlt-replay)
+- [06. Studi Kasus Nyata (Bagian 1): Arsitektur Streaming Transaksi Pembayaran dan Payment API Producer](/blog/kafka-dasar-06-studi-kasus-arsitektur-payment-producer)
+- [07. Studi Kasus Nyata (Bagian 2): Ledger Consumer, Fraud Detection Consumer, Idempotency, dan DLT](/blog/kafka-dasar-07-studi-kasus-consumers-fraud-dlt)
+- [08. Menjalankan Full Stack di Docker Compose, Consumer Lag Monitoring, dan Best Practices Produksi](/blog/kafka-dasar-08-docker-compose-monitoring-produksi)
+
+## Seri: Belajar PostgreSQL Deep Dive dengan Docker Compose & Studi Kasus E-Wallet Ledger
+
+Seri delapan bagian untuk menguasai PostgreSQL 16 di Docker Compose dari dasar sampai level produksi: setup `psql` & Adminer, tipe data modern (`TIMESTAMPTZ`, `UUID`, `NUMERIC`, `JSONB`), CTE & Window Functions, Indexing + `EXPLAIN ANALYZE` pada 200 ribu baris, ACID/MVCC & `SELECT FOR UPDATE`, studi kasus nyata Transfer E-Wallet Double-Entry Ledger anti-deadlock, Table Partitioning, Full-Text Search (`tsvector`), `pg_dump`, PgBouncer, hingga tuning `pg_stat_statements`.
+
+- [01. Pengenalan PostgreSQL: Setup Docker Compose, psql, dan Adminer](/blog/postgres-dasar-01-pengenalan-docker-compose)
+- [02. Desain Schema Relasional, Tipe Data Modern (TIMESTAMPTZ, UUID, NUMERIC, JSONB), dan Constraints](/blog/postgres-dasar-02-schema-tipe-data-constraints)
+- [03. Query Lanjutan: JOIN, Agregasi, CTE (WITH), dan Window Functions](/blog/postgres-dasar-03-query-join-cte-window-function)
+- [04. Indexing dan Query Optimization: B-Tree, Composite, Partial, GIN, dan EXPLAIN ANALYZE](/blog/postgres-dasar-04-indexing-explain-analyze)
+- [05. Transaksi ACID, MVCC, Isolation Level, dan Locking (SELECT FOR UPDATE)](/blog/postgres-dasar-05-transaksi-isolation-locking)
+- [06. Studi Kasus Nyata (Bagian 1): Sistem Transfer E-Wallet & Double-Entry Ledger Anti Race Condition](/blog/postgres-dasar-06-studi-kasus-ewallet-ledger)
+- [07. Studi Kasus Nyata (Bagian 2): Table Partitioning, Pencarian Full-Text (tsvector), dan JSONB Indexing](/blog/postgres-dasar-07-partitioning-jsonb-fts)
+- [08. Backup & Restore (pg_dump), Connection Pooling (PgBouncer), Monitoring, dan Tuning Produksi di Docker](/blog/postgres-dasar-08-backup-pgbouncer-tuning-produksi)
+
+## Seri: Belajar MongoDB Zero to Hero dengan Docker Compose & Studi Kasus Katalog E-Commerce
+
+Seri delapan bagian untuk belajar MongoDB 7 di Docker Compose dari dasar sampai level produksi: BSON & `mongosh`, CRUD & query operators (`$elemMatch`, `$inc`, `$addToSet`), Data Modeling (Embedding vs Referencing, Computed Pattern, `$jsonSchema`), ESR Compound Index + TTL/Text Index, Aggregation Pipeline (`$lookup`, `$facet`), integrasi Go (`mongo-driver`), ACID Multi-Document Transactions, Change Streams, Replica Set, dan backup `mongodump`.
+
+- [01. Pengenalan MongoDB: Document Database, BSON, dan Setup Docker Compose](/blog/mongodb-dasar-01-pengenalan-docker-compose)
+- [02. CRUD Lengkap dan Query Operators di MongoDB ($eq, $in, $elemMatch, $set, $inc)](/blog/mongodb-dasar-02-crud-query-operators)
+- [03. Data Modeling MongoDB: Embedding vs Referencing, Schema Validation, dan Pola Desain](/blog/mongodb-dasar-03-schema-design-embedding-referencing)
+- [04. Indexing dan Optimasi Query: Compound Index (ESR Rule), Multikey, TTL, Text Index, dan explain()](/blog/mongodb-dasar-04-indexing-explain-ttl-text)
+- [05. Aggregation Pipeline: $match, $group, $lookup, $unwind, dan $facet](/blog/mongodb-dasar-05-aggregation-pipeline)
+- [06. Studi Kasus Nyata (Bagian 1): Arsitektur Katalog E-Commerce & Integrasi Go (mongo-driver)](/blog/mongodb-dasar-06-studi-kasus-go-katalog-produk)
+- [07. Studi Kasus Nyata (Bagian 2): Review Produk, ACID Multi-Document Transaction, dan Change Streams](/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream)
+- [08. Replica Set di Docker Compose, Backup (mongodump), Monitoring, dan Best Practices Produksi](/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi)
 
 <!--
   Menambah artikel baru:

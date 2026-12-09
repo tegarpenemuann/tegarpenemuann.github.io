@@ -32,6 +32,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -91,13 +92,20 @@ func main() {
 	todoUC := usecase.NewTodoUsecase(todoRepo)
 
 	// Handlers
-	authHandler := handler.NewAuthHandler(authUC)
+	authHandler := handler.NewAuthHandler(authUC, cfg.AppEnv == "production")
 	profileHandler := handler.NewProfileHandler(profileUC)
 	todoHandler := handler.NewTodoHandler(todoUC)
 
 	// Router
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery())
+	r.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"http://localhost:5173"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+		AllowCredentials: true, // wajib true agar HttpOnly Cookie terkirim dari browser
+		MaxAge:           12 * time.Hour,
+	}))
 	r.MaxMultipartMemory = cfg.MaxUploadMB << 20
 
 	// Serve file avatar yang sudah diupload
@@ -181,6 +189,33 @@ Buka browser ke `http://localhost:8080/swagger/index.html`, lalu uji alur lengka
 3. Uji `PUT /api/v1/profile` untuk mengunggah file gambar avatar, lalu buka URL `http://localhost:8080/uploads/avatars/...` di browser.
 4. Uji `POST`, `GET`, `PUT`, dan `DELETE /api/v1/todos`.
 5. Uji `POST /api/v1/auth/refresh` untuk mendapatkan pasangan token baru, lalu pastikan refresh token lama otomatis ditolak jika dicoba lagi.
+
+## Akses API dari Flutter / Perangkat Fisik (Satu IP LAN)
+
+Server sudah di-bind ke `:` + `APP_PORT` (`0.0.0.0:8080`), artinya menerima koneksi dari semua network interface (bukan hanya `localhost`). Supaya aplikasi Flutter (HP fisik/emulator) bisa mengakses API Go lewat **satu IP address yang sama**:
+
+1. **Pastikan bind ke semua interface**: konfigurasi `Addr: ":" + cfg.AppPort` sudah benar (setara `0.0.0.0`). Jangan ubah ke `localhost:8080`.
+2. **Cek IP LAN PC kamu** (Windows):
+   ```powershell
+   ipconfig
+   ```
+   Catat `IPv4 Address`, misalnya `192.168.1.10`.
+3. **Izinkan port di firewall Windows** (sekali saja):
+   ```powershell
+   netsh advfirewall firewall add rule name="Go API 8080" dir=in action=allow protocol=TCP localport=8080
+   ```
+4. **Jalankan Flutter dengan base URL ke IP tersebut**:
+   ```bash
+   flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080
+   ```
+
+Catatan per target:
+- **HP fisik (Android/iOS)**: pakai IP LAN PC (`http://192.168.1.10:8080`) dan pastikan satu jaringan Wi‑Fi dengan PC.
+- **Android Emulator (AVD)**: host PC = `http://10.0.2.2:8080`.
+- **iOS Simulator**: bisa pakai `http://localhost:8080`.
+- **Alternatif Android via USB**: `adb reverse tcp:8080 tcp:8080`, lalu pakai `http://localhost:8080`.
+
+> Catatan: CORS relevan untuk frontend web (browser). Client mobile native seperti Flutter tidak dibatasi CORS browser, tetapi server tetap harus bisa dijangkau lewat jaringan.
 
 ## Referensi Dokumentasi Resmi
 

@@ -1,14 +1,34 @@
 ---
-title: "Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token JWT"
+title: "Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token dengan HttpOnly Cookie"
 ---
 
-# Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token JWT
+# Integrasi API Go: Axios Client, Type DTO, dan Auto Refresh Token dengan HttpOnly Cookie
 
-Di lanjutan seri **Belajar ReactTS dari Dasar** (bagian 09 sampai 12) ini, kita akan menghubungkan frontend React + TypeScript langsung ke backend [Go Clean Architecture REST API](/blog/golang-clean-api-01-setup-clean-arch) yang sudah kita bangun (Auth JWT + Refresh Token Rotation, Update Profile dengan Avatar Image, dan Todo CRUD). Langkah pertama adalah menyiapkan konfigurasi CORS, tipe DTO, dan Axios client dengan **auto-refresh token saat `401`**.
+Di lanjutan seri **Belajar ReactTS dari Dasar** (bagian 09 sampai 12) ini, kita menghubungkan frontend React + TypeScript langsung ke backend [Go Clean Architecture REST API](/blog/golang-clean-api-01-setup-clean-arch) yang sudah kita bangun (Auth JWT + Refresh Token Rotation, Update Profile dengan Avatar Image, dan Todo CRUD). Untuk keamanan produksi di browser, kita menyimpan JWT di **HttpOnly Cookie** (bukan `localStorage`) dan memakai Axios `withCredentials: true` bersama antrean **auto-refresh saat `401`**.
+
+## Kenapa HttpOnly Cookie (Bukan `localStorage`)?
+
+Menyimpan `access_token` atau `refresh_token` di `localStorage` di aplikasi web berisiko tinggi terhadap serangan **XSS (Cross-Site Scripting)**: jika satu saja library pihak ketiga atau celah input berhasil menjalankan JavaScript di halamanmu, penyerang bisa langsung mencuri seluruh token lewat `localStorage.getItem(...)`.
+
+Dengan **HttpOnly Cookie** (sudah disiapkan di [Go Auth Handler](/blog/golang-clean-api-04-auth-register-login) dan [Auth Middleware](/blog/golang-clean-api-03-jwt-refresh-token)):
+
+- **Tidak bisa dibaca JavaScript**: `document.cookie` sama sekali tidak bisa mengakses `access_token` maupun `refresh_token`.
+- **Dikirim otomatis oleh browser**: cukup aktifkan `withCredentials: true` pada Axios.
+- **Ruang lingkup ketat**: cookie `refresh_token` dibatasi `Path=/api/v1/auth` (hanya dikirim ke `/refresh` dan `/logout`), serta memakai `SameSite=Lax` dan `Secure` di HTTPS produksi untuk mencegah CSRF dan penyadapan jaringan.
 
 ## Persiapan CORS di Backend Go dan Dependency Frontend
 
-Karena frontend ReactTS berjalan di `http://localhost:5173` sedangkan API Go berjalan di `http://localhost:8080`, pastikan backend Go memasang middleware CORS (misalnya `github.com/gin-contrib/cors`) yang mengizinkan origin frontend beserta header `Authorization` dan `Content-Type`.
+Karena frontend ReactTS berjalan di `http://localhost:5173` sedangkan API Go berjalan di `http://localhost:8080`, pastikan backend Go memasang CORS dengan **`AllowCredentials: true`** dan origin eksplisit (browser **menolak** cookie jika origin berupa wildcard `*`):
+
+```go
+r.Use(cors.New(cors.Config{
+	AllowOrigins:     []string{"http://localhost:5173"},
+	AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+	AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+	AllowCredentials: true,
+	MaxAge:           12 * time.Hour,
+}))
+```
 
 Di proyek ReactTS kamu, pasang `axios` dan `react-router-dom`:
 
@@ -24,7 +44,7 @@ VITE_API_BASE_URL=http://localhost:8080
 
 ## Definisi Tipe DTO (`src/types/api.ts`)
 
-Samakan kontrak tipe TypeScript persis dengan struct DTO JSON dari backend Go agar seluruh layer UI mendapatkan autocomplete penuh:
+Samakan kontrak tipe TypeScript dengan struct DTO JSON dari backend Go agar seluruh layer UI mendapatkan autocomplete penuh. Karena web tidak pernah membaca token di JavaScript, frontend cukup memakai objek `user`:
 
 ```ts
 export type ApiEnvelope<T> = {
@@ -42,8 +62,6 @@ export type User = {
 }
 
 export type AuthData = {
-  access_token: string
-  refresh_token: string
   user: User
 }
 
@@ -64,81 +82,37 @@ export type TodoListData = {
 }
 ```
 
-## Penyimpanan Token (`src/lib/tokenStorage.ts`)
+## Axios Client dengan `withCredentials` & Auto-Refresh Queue (`src/lib/apiClient.ts`)
 
-Pisahkan akses penyimpanan token ke satu modul agar mudah diubah jika suatu saat kamu berpindah ke HTTP-only cookie:
+Perhatikan betapa bersihnya kode Axios saat memakai HttpOnly Cookie: tidak ada `tokenStorage.ts`, tidak ada `localStorage`, dan tidak perlu request interceptor untuk menempelkan header `Authorization` secara manual.
 
-```ts
-const ACCESS_KEY = 'todo_access_token'
-const REFRESH_KEY = 'todo_refresh_token'
-
-export const tokenStorage = {
-  getAccess(): string | null {
-    return localStorage.getItem(ACCESS_KEY)
-  },
-  getRefresh(): string | null {
-    return localStorage.getItem(REFRESH_KEY)
-  },
-  setTokens(accessToken: string, refreshToken: string) {
-    localStorage.setItem(ACCESS_KEY, accessToken)
-    localStorage.setItem(REFRESH_KEY, refreshToken)
-  },
-  clear() {
-    localStorage.removeItem(ACCESS_KEY)
-    localStorage.removeItem(REFRESH_KEY)
-  }
-}
-```
-
-## Axios Client dengan Auto-Refresh Queue (`src/lib/apiClient.ts`)
-
-Saat `access_token` kedaluwarsa (15 menit), beberapa request paralel bisa menerima `401 Unauthorized` secara bersamaan. Karena backend Go menerapkan **Refresh Token Rotation** (token sekali pakai!), kita wajib memakai **antrean refresh (`refreshPromise`)** agar hanya **satu** panggilan `POST /api/v1/auth/refresh` yang dikirim, lalu semua request yang tertunda diulang memakai `access_token` baru:
+Saat `access_token` cookie kedaluwarsa (15 menit), beberapa request paralel bisa menerima `401 Unauthorized` bersamaan. Karena backend Go menerapkan **Refresh Token Rotation** (token sekali pakai!), kita tetap wajib memakai **antrean refresh (`refreshPromise`)** agar hanya **satu** panggilan `POST /api/v1/auth/refresh` yang dikirim, browser menerima cookie baru via `Set-Cookie`, lalu semua request yang tertunda diulang otomatis:
 
 ```ts
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
-import type { ApiEnvelope, AuthData } from '../types/api'
-import { tokenStorage } from './tokenStorage'
+import type { ApiEnvelope } from '../types/api'
 
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000
-})
-
-// Sisipkan Access Token pada setiap request
-apiClient.interceptors.request.use((config) => {
-  const token = tokenStorage.getAccess()
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
-  }
-  return config
+  timeout: 15000,
+  withCredentials: true // kirim & terima HttpOnly Cookie secara otomatis
 })
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean }
 
-let refreshPromise: Promise<string> | null = null
+let refreshPromise: Promise<void> | null = null
 
-async function requestNewAccessToken(): Promise<string> {
-  const refreshToken = tokenStorage.getRefresh()
-  if (!refreshToken) {
-    throw new Error('Refresh token tidak tersedia')
-  }
-
-  // Pakai instance axios murni agar tidak masuk loop interceptor
-  const res = await axios.post<ApiEnvelope<AuthData>>(
+async function requestSessionRefresh(): Promise<void> {
+  // Pakai instance axios murni agar tidak masuk loop interceptor.
+  // Browser otomatis menyertakan HttpOnly Cookie refresh_token dan menyimpan cookie baru dari Set-Cookie.
+  await axios.post(
     `${API_BASE_URL}/api/v1/auth/refresh`,
-    { refresh_token: refreshToken }
+    {},
+    { withCredentials: true }
   )
-
-  const authData = res.data.data
-  if (!authData) {
-    throw new Error('Response refresh token tidak valid')
-  }
-
-  tokenStorage.setTokens(authData.access_token, authData.refresh_token)
-  return authData.access_token
 }
 
 apiClient.interceptors.response.use(
@@ -159,16 +133,15 @@ apiClient.interceptors.response.use(
 
     try {
       if (!refreshPromise) {
-        refreshPromise = requestNewAccessToken().finally(() => {
+        refreshPromise = requestSessionRefresh().finally(() => {
           refreshPromise = null
         })
       }
 
-      const newAccessToken = await refreshPromise
-      originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
+      await refreshPromise
+      // Request ulang: browser otomatis menyertakan access_token HttpOnly Cookie yang baru
       return apiClient(originalRequest)
     } catch (refreshError) {
-      tokenStorage.clear()
       window.dispatchEvent(new Event('auth:expired'))
       return Promise.reject(refreshError)
     }
@@ -184,12 +157,13 @@ export function getApiErrorMessage(err: unknown, fallback = 'Terjadi kesalahan')
 }
 ```
 
-Perhatikan `window.dispatchEvent(new Event('auth:expired'))`: jika refresh token gagal atau dicabut di server, `AuthContext` cukup mendengarkan event ini untuk otomatis mengarahkan user kembali ke halaman login.
+Perhatikan `window.dispatchEvent(new Event('auth:expired'))`: jika refresh cookie gagal atau dicabut di server, `AuthContext` mendengarkan event ini untuk otomatis mengarahkan user kembali ke halaman login.
 
 ## Referensi Dokumentasi Resmi
 
+- [OWASP HTML5 Security Cheat Sheet (Local Storage vs Cookies)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#local-storage)
+- [MDN: Using HTTP Cookies (`HttpOnly`, `Secure`, `SameSite`)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
 - [Dokumentasi Axios Interceptors](https://axios-http.com/docs/interceptors)
-- [Vite Environment Variables (`VITE_*`)](https://vite.dev/guide/env-and-mode)
 - [Gin CORS Middleware (`gin-contrib/cors`)](https://github.com/gin-contrib/cors)
 
 ## Challenge
@@ -211,21 +185,22 @@ export function resolveAssetUrl(path: string): string {
 
 </details>
 
-### Challenge 2: Kenapa `refreshPromise` Penting pada Refresh Token Rotation?
+### Challenge 2: Kenapa `AllowOrigins: ["*"]` Tidak Boleh Dipakai Bersama `withCredentials: true`?
 
-Jelaskan bug yang akan muncul saat halaman memuat `/api/v1/profile` dan `/api/v1/todos` secara bersamaan ketika `access_token` expired, jika kita tidak memakai `refreshPromise` bersama.
+Jelaskan apa yang terjadi di browser jika backend Go mengatur `AllowOrigins: ["*"]` bersamaan dengan `AllowCredentials: true`, dan kenapa `refreshPromise` tetap wajib dipakai meski token disimpan di HttpOnly Cookie.
 
 <details>
 <summary>Lihat solusi</summary>
 
-Tanpa `refreshPromise` bersama, kedua request `401` akan memanggil `/api/v1/auth/refresh` dengan refresh token yang sama. Request pertama berhasil dan merotasi token (menandai token lama `revoked = true`), sedangkan request kedua mengirim token yang baru saja revoked sehingga memicu **reuse detection** di backend Go dan mencabut seluruh sesi user secara paksa.
+1. **Aturan CORS Browser**: spesifikasi Fetch/CORS melarang wildcard `*` saat kredensial (`Cookie`) dikirim demi mencegah situs asing membaca respons terautentikasi; browser akan memblokir request. Origin frontend harus didaftarkan eksplisit (misal `http://localhost:5173` atau domain produksi).
+2. **Alasan `refreshPromise`**: meski `refresh_token` dikirim lewat HttpOnly Cookie, dua request paralel yang sama-sama menerima `401` tetap akan memanggil `/api/v1/auth/refresh` dua kali dengan cookie lama yang sama dan memicu **reuse detection** di backend Go jika tidak disatukan dalam satu `refreshPromise`.
 
 </details>
 
 ## Ringkasan
 
-- Tipe DTO TypeScript di `src/types/api.ts` menjaga konsistensi penuh dengan envelope JSON backend Go.
-- Axios request interceptor menyisipkan `Bearer <access_token>` secara otomatis.
-- Response interceptor dengan `refreshPromise` bersama melakukan auto-refresh token secara aman tanpa melanggar aturan Refresh Token Rotation di backend Go.
+- Menyimpan JWT di **HttpOnly Cookie** (`SameSite=Lax`, `Secure` di produksi) melindungi token dari pencurian JavaScript/XSS dibandingkan `localStorage`.
+- Axios cukup mengaktifkan `withCredentials: true` dan backend Go mengaktifkan CORS `AllowCredentials: true` dengan origin eksplisit.
+- Response interceptor dengan `refreshPromise` bersama melakukan auto-refresh sesi secara transparan tanpa melanggar Refresh Token Rotation di backend Go.
 
 Lanjut ke [Auth Flow di ReactTS: AuthContext, Register, Login, Logout, dan Protected Route](/blog/reactts-dasar-10-auth-login-register-route).
