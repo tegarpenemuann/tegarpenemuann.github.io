@@ -130,6 +130,10 @@ experience:
 #     demo: https://example.com
 
 articles:
+  - meta: 12 Parts · Frontend
+    title: Learning Tailwind CSS v4 Zero to Hero & SaaS Dashboard Case Study
+    link: /en/blog/tailwind4-dasar-01-pengenalan-setup-vite
+    desc: "Hands-on Tailwind CSS v4 with live interactive playgrounds: Box Model, Flexbox, CSS Grid/Bento, Positioning, OKLCH & Gradients, Modern Forms, @theme Dark Mode, & SaaS Dashboard."
   - meta: 8 Parts · Database
     title: Learning MongoDB Zero to Hero with Docker Compose & E-Commerce Catalog Case Study
     link: /en/blog/mongodb-dasar-01-pengenalan-docker-compose

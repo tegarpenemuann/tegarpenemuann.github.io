@@ -241,6 +241,24 @@ export default defineConfig({
                 { text: '08. Replica Set, Backup, & Produksi', link: '/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi' }
               ]
             },
+            {
+              text: 'Belajar Tailwind CSS v4',
+              collapsed: false,
+              items: [
+                { text: '01. Pengenalan Oxide & Setup Vite', link: '/blog/tailwind4-dasar-01-pengenalan-setup-vite' },
+                { text: '02. Ngulik Box Model, Spacing, & Overflow', link: '/blog/tailwind4-dasar-02-ngulik-box-model-spacing-sizing' },
+                { text: '03. Ngulik Flexbox Sampai Paham', link: '/blog/tailwind4-dasar-03-ngulik-flexbox-sampai-paham' },
+                { text: '04. Ngulik CSS Grid, Bento, & @container', link: '/blog/tailwind4-dasar-04-ngulik-css-grid-bento-container' },
+                { text: '05. Ngulik Positioning, Sticky, & Z-Index', link: '/blog/tailwind4-dasar-05-ngulik-positioning-sticky-zindex' },
+                { text: '06. Ngulik Tipografi, OKLCH, Gradient, & Shadow', link: '/blog/tailwind4-dasar-06-ngulik-tipografi-warna-gradient-shadow' },
+                { text: '07. Interaktivitas, has-*, & 3D Transforms', link: '/blog/tailwind4-dasar-07-interaktivitas-state-animasi' },
+                { text: '08. @theme, CSS Variables, & Dark Mode', link: '/blog/tailwind4-dasar-08-theme-css-variables-dark-mode' },
+                { text: '09. @utility, @layer, & Komponen cn()', link: '/blog/tailwind4-dasar-09-utility-kustom-layer-komponen' },
+                { text: '10. Ngulik Form, Switch, File, & Validasi', link: '/blog/tailwind4-dasar-10-ngulik-form-input-switch-validasi' },
+                { text: '11. Studi Kasus: SaaS Analytics Dashboard', link: '/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard' },
+                { text: '12. Modal, Toast, Aksesibilitas, & Produksi', link: '/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -469,6 +487,24 @@ export default defineConfig({
                 { text: '06. Case Study: Go Catalog & $facet', link: '/en/blog/mongodb-dasar-06-studi-kasus-go-katalog-produk' },
                 { text: '07. Case Study: ACID Transactions & Change Streams', link: '/en/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream' },
                 { text: '08. Replica Set, Backups, & Production', link: '/en/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Learning Tailwind CSS v4',
+              collapsed: false,
+              items: [
+                { text: '01. Oxide Engine & Vite Setup', link: '/en/blog/tailwind4-dasar-01-pengenalan-setup-vite' },
+                { text: '02. Box Model, Spacing, & Overflow Lab', link: '/en/blog/tailwind4-dasar-02-ngulik-box-model-spacing-sizing' },
+                { text: '03. Mastering Flexbox in Depth', link: '/en/blog/tailwind4-dasar-03-ngulik-flexbox-sampai-paham' },
+                { text: '04. CSS Grid, Bento, & @container Lab', link: '/en/blog/tailwind4-dasar-04-ngulik-css-grid-bento-container' },
+                { text: '05. Positioning, Sticky, & Z-Index Lab', link: '/en/blog/tailwind4-dasar-05-ngulik-positioning-sticky-zindex' },
+                { text: '06. Typography, OKLCH, Gradients, & Shadows', link: '/en/blog/tailwind4-dasar-06-ngulik-tipografi-warna-gradient-shadow' },
+                { text: '07. Interactivity, has-*, & 3D Transforms', link: '/en/blog/tailwind4-dasar-07-interaktivitas-state-animasi' },
+                { text: '08. @theme, CSS Variables, & Dark Mode', link: '/en/blog/tailwind4-dasar-08-theme-css-variables-dark-mode' },
+                { text: '09. @utility, @layer, & cn() Components', link: '/en/blog/tailwind4-dasar-09-utility-kustom-layer-komponen' },
+                { text: '10. Modern Forms, Switches, & CSS Validation', link: '/en/blog/tailwind4-dasar-10-ngulik-form-input-switch-validasi' },
+                { text: '11. Case Study: SaaS Analytics Dashboard', link: '/en/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard' },
+                { text: '12. Modal, Toast, Accessibility, & Production', link: '/en/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi' }
               ]
             },
             // Add other article groups here if needed.

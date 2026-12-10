@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import PortfolioHome from './PortfolioHome.vue'
+import TwPreview from './components/TwPreview.vue'
 import './pf.css'
 
 export default {
@@ -12,5 +13,6 @@ export default {
     // halaman home tampil DI DALAM Layout default VitePress, sehingga navbar
     // dan footer tetap ada. Tidak perlu mengoverride Layout sama sekali.
     app.component('portfolio', PortfolioHome)
+    app.component('TwPreview', TwPreview)
   }
 }

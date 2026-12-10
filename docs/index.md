@@ -130,6 +130,10 @@ experience:
 #     demo: https://contoh.com
 
 articles:
+  - meta: 12 Bagian · Frontend
+    title: Belajar Tailwind CSS v4 Zero to Hero & Studi Kasus SaaS Dashboard
+    link: /blog/tailwind4-dasar-01-pengenalan-setup-vite
+    desc: "Learning by doing Tailwind CSS v4 dengan playground live: ngulik Box Model, Flexbox, CSS Grid/Bento, Positioning, OKLCH & Gradient, Form Modern, @theme Dark Mode, hingga SaaS Dashboard."
   - meta: 8 Bagian · Database
     title: Belajar MongoDB Zero to Hero dengan Docker Compose & Studi Kasus Katalog E-Commerce
     link: /blog/mongodb-dasar-01-pengenalan-docker-compose

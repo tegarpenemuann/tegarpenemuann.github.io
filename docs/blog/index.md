@@ -195,6 +195,23 @@ Seri delapan bagian untuk belajar MongoDB 7 di Docker Compose dari dasar sampai 
 - [07. Studi Kasus Nyata (Bagian 2): Review Produk, ACID Multi-Document Transaction, dan Change Streams](/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream)
 - [08. Replica Set di Docker Compose, Backup (mongodump), Monitoring, dan Best Practices Produksi](/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi)
 
+## Seri: Belajar Tailwind CSS v4 Zero to Hero & Studi Kasus SaaS Dashboard
+
+Seri dua belas bagian *learning by doing* lengkap dengan **playground interaktif langsung di dalam artikel** untuk mengulik **Tailwind CSS v4** (Oxide Engine & CSS-first) dari dasar hingga produksi: setup `@tailwindcss/vite`, ngulik Box Model & Spacing, ngulik Flexbox sampai paham, CSS Grid & Bento Grid + Container Queries (`@container`), Positioning (`sticky`/`absolute`/`z-index`), Tipografi/OKLCH/Gradient/Shadow, Interaktivitas (`has-*`/`group`/`peer`/3D Transforms), Design System `@theme` + Dark Mode, `@utility` & `cn()`, ngulik Form Modern (Floating Label, Toggle Switch, File Input, `user-invalid:`), studi kasus SaaS Analytics Dashboard responsif, serta Modal/Toast, aksesibilitas, dan optimasi produksi.
+
+- [01. Pengenalan Tailwind CSS v4: Oxide Engine, CSS-First, dan Setup Vite](/blog/tailwind4-dasar-01-pengenalan-setup-vite)
+- [02. Ngulik Box Model, Dynamic Spacing, Sizing, Aspect Ratio, dan Overflow](/blog/tailwind4-dasar-02-ngulik-box-model-spacing-sizing)
+- [03. Ngulik Flexbox Sampai Paham: justify-*, items-*, flex-1, shrink-0, order, dan Pola Nyata](/blog/tailwind4-dasar-03-ngulik-flexbox-sampai-paham)
+- [04. Ngulik CSS Grid, Bento Grid, Subgrid, dan Built-in Container Queries](/blog/tailwind4-dasar-04-ngulik-css-grid-bento-container)
+- [05. Ngulik Positioning (relative, absolute, fixed, sticky), Z-Index, dan Overlay](/blog/tailwind4-dasar-05-ngulik-positioning-sticky-zindex)
+- [06. Ngulik Tipografi, Warna OKLCH, Gradient (linear/radial/conic), Border, dan Shadow](/blog/tailwind4-dasar-06-ngulik-tipografi-warna-gradient-shadow)
+- [07. Interaktivitas, State Variants, has-*, group/peer, Transisi, dan 3D Transforms](/blog/tailwind4-dasar-07-interaktivitas-state-animasi)
+- [08. Design System CSS-First: @theme, CSS Variables, @custom-variant, dan Dark Mode](/blog/tailwind4-dasar-08-theme-css-variables-dark-mode)
+- [09. Custom Utilities (@utility), @variant, @layer, dan Pola Komponen Reusable (clsx + tailwind-merge)](/blog/tailwind4-dasar-09-utility-kustom-layer-komponen)
+- [10. Ngulik Form Modern: Input Ikon, Floating Label, Toggle Switch, File Input, dan Validasi CSS](/blog/tailwind4-dasar-10-ngulik-form-input-switch-validasi)
+- [11. Studi Kasus Nyata: Membangun SaaS Analytics Dashboard Responsif dengan Tailwind CSS v4](/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard)
+- [12. Komponen Interaktif (Modal & Toast), Debugging, Aksesibilitas, dan Optimasi Produksi](/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`

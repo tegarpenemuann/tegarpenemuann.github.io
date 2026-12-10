@@ -195,6 +195,23 @@ An eight-part series for learning MongoDB 7 in Docker Compose from fundamentals 
 - [07. Real-World Case Study (Part 2): Product Reviews, ACID Multi-Document Transactions, and Change Streams](/en/blog/mongodb-dasar-07-studi-kasus-review-transaksi-changestream)
 - [08. Replica Set in Docker Compose, Backup (mongodump), Monitoring, and Production Best Practices](/en/blog/mongodb-dasar-08-replica-set-backup-monitoring-produksi)
 
+## Series: Learning Tailwind CSS v4 Zero to Hero & SaaS Dashboard Case Study
+
+A twelve-part hands-on series packed with **interactive live playgrounds embedded directly in every article** to master **Tailwind CSS v4** (Oxide Engine & CSS-first) by experimenting and building: `@tailwindcss/vite` setup, deep dives into Box Model & Spacing, Flexbox mastery, CSS Grid/Bento/Subgrid & Container Queries (`@container`), Positioning (`sticky`/`absolute`/`z-index`), Typography/OKLCH/Gradients/Shadows, Interactivity (`has-*`/`group`/`peer`/3D Transforms), `@theme` + Dark Mode Design Systems, `@utility` & `cn()`, modern Forms (Floating Labels, Toggle Switches, File Inputs, `user-invalid:`), a Responsive SaaS Analytics Dashboard case study, plus Modal/Toast components, accessibility, and production optimization.
+
+- [01. Getting Started with Tailwind CSS v4: Oxide Engine, CSS-First, and Vite Setup](/en/blog/tailwind4-dasar-01-pengenalan-setup-vite)
+- [02. Deep Dive into Box Model, Dynamic Spacing, Sizing, Aspect Ratio, and Overflow](/en/blog/tailwind4-dasar-02-ngulik-box-model-spacing-sizing)
+- [03. Mastering Flexbox in Depth: justify-*, items-*, flex-1, shrink-0, order, and Real-World Patterns](/en/blog/tailwind4-dasar-03-ngulik-flexbox-sampai-paham)
+- [04. Mastering CSS Grid, Bento Grids, Subgrid, and Built-in Container Queries](/en/blog/tailwind4-dasar-04-ngulik-css-grid-bento-container)
+- [05. Mastering Positioning (relative, absolute, fixed, sticky), Z-Index, and Overlays](/en/blog/tailwind4-dasar-05-ngulik-positioning-sticky-zindex)
+- [06. Deep Dive into Typography, OKLCH Colors, Gradients (linear/radial/conic), Borders, and Shadows](/en/blog/tailwind4-dasar-06-ngulik-tipografi-warna-gradient-shadow)
+- [07. Interactivity, State Variants, has-*, group/peer, Transitions, and 3D Transforms](/en/blog/tailwind4-dasar-07-interaktivitas-state-animasi)
+- [08. CSS-First Design Systems: @theme, CSS Variables, @custom-variant, and Dark Mode](/en/blog/tailwind4-dasar-08-theme-css-variables-dark-mode)
+- [09. Custom Utilities (@utility), @variant, @layer, and Reusable Component Patterns (clsx + tailwind-merge)](/en/blog/tailwind4-dasar-09-utility-kustom-layer-komponen)
+- [10. Crafting Modern Forms: Icon Inputs, Floating Labels, Toggle Switches, File Inputs, and CSS Validation](/en/blog/tailwind4-dasar-10-ngulik-form-input-switch-validasi)
+- [11. Real-World Case Study: Building a Responsive SaaS Analytics Dashboard with Tailwind CSS v4](/en/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard)
+- [12. Interactive Components (Modal & Toast), Debugging, Accessibility, and Production Optimization](/en/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`
