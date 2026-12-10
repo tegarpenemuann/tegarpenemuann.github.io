@@ -371,6 +371,42 @@ export default defineConfig({
                 { text: '08. Layer-2 Rollups, ERC-4337, & Mainnet', link: '/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi' }
               ]
             },
+            {
+              text: 'Belajar API Spec (OpenAPI / Swagger)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan Design-First & Setup', link: '/blog/openapi-dasar-01-pengenalan-design-first-setup' },
+                { text: '02. Menulis openapi.yaml & $ref', link: '/blog/openapi-dasar-02-menulis-openapi-yaml-step-by-step' },
+                { text: '03. Auth Cookie/JWT, Upload, & Bundle', link: '/blog/openapi-dasar-03-security-schemes-modular-multi-file' },
+                { text: '04. Hosting Swagger, Scalar, & Prism Mock', link: '/blog/openapi-dasar-04-hosting-docs-swagger-scalar-prism-mock' },
+                { text: '05. Codegen TypeScript FE & Go BE', link: '/blog/openapi-dasar-05-codegen-fe-typescript-be-golang' },
+                { text: '06. Linting, oasdiff, & CI/CD Pages', link: '/blog/openapi-dasar-06-linting-breaking-change-cicd-workflow' }
+              ]
+            },
+            {
+              text: 'Belajar JWT dengan Golang',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan JWT & Session Cookie', link: '/blog/jwt-go-01-pengenalan-struktur-jwt-session' },
+                { text: '02. Setup Go: Sign & Verify JWT', link: '/blog/jwt-go-02-setup-golang-sign-verify-token' },
+                { text: '03. Login bcrypt, HttpOnly Cookie, & RBAC', link: '/blog/jwt-go-03-login-middleware-httponly-cookie' },
+                { text: '04. Refresh Token Rotation & Logout', link: '/blog/jwt-go-04-refresh-token-rotation-logout' },
+                { text: '05. Asymmetric RS256 & JWKS Microservice', link: '/blog/jwt-go-05-asymmetric-rs256-jwks-microservice' },
+                { text: '06. Serangan JWT, Testing, & Checklist', link: '/blog/jwt-go-06-serangan-jwt-testing-checklist-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar OAuth 2.0 & OIDC (Golang)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan OAuth 2.0, OIDC, & 4 Roles', link: '/blog/oauth-go-01-pengenalan-oauth2-oidc-roles' },
+                { text: '02. Auth Code Flow, PKCE (S256), & state', link: '/blog/oauth-go-02-authorization-code-flow-pkce-state' },
+                { text: '03. Praktek Login with Google di Golang', link: '/blog/oauth-go-03-praktek-google-oauth-golang-step-by-step' },
+                { text: '04. OIDC ID Token, GitHub, & Account Link', link: '/blog/oauth-go-04-oidc-id-token-github-account-linking' },
+                { text: '05. OAuth ke JWT HttpOnly Cookie & Mobile', link: '/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa' },
+                { text: '06. Client Credentials, Security, & Test', link: '/blog/oauth-go-06-client-credentials-security-testing-produksi' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -729,6 +765,42 @@ export default defineConfig({
                 { text: '06. Security Audit: Reentrancy & Slither', link: '/en/blog/blockchain-dasar-06-keamanan-smart-contract-audit-reentrancy' },
                 { text: '07. Fullstack dApp: viem & Go Indexer', link: '/en/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer' },
                 { text: '08. Layer-2 Rollups, ERC-4337, & Mainnet', link: '/en/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi' }
+              ]
+            },
+            {
+              text: 'API Specs (OpenAPI / Swagger)',
+              collapsed: true,
+              items: [
+                { text: '01. Design-First Intro & Setup', link: '/en/blog/openapi-dasar-01-pengenalan-design-first-setup' },
+                { text: '02. Writing openapi.yaml & $ref', link: '/en/blog/openapi-dasar-02-menulis-openapi-yaml-step-by-step' },
+                { text: '03. Auth Cookie/JWT, Upload, & Bundle', link: '/en/blog/openapi-dasar-03-security-schemes-modular-multi-file' },
+                { text: '04. Swagger UI, Scalar, & Prism Mock', link: '/en/blog/openapi-dasar-04-hosting-docs-swagger-scalar-prism-mock' },
+                { text: '05. Codegen TypeScript FE & Go BE', link: '/en/blog/openapi-dasar-05-codegen-fe-typescript-be-golang' },
+                { text: '06. Linting, oasdiff, & CI/CD Pages', link: '/en/blog/openapi-dasar-06-linting-breaking-change-cicd-workflow' }
+              ]
+            },
+            {
+              text: 'JWT with Golang',
+              collapsed: true,
+              items: [
+                { text: '01. JWT Intro & Session Cookies', link: '/en/blog/jwt-go-01-pengenalan-struktur-jwt-session' },
+                { text: '02. Go Setup: Sign & Verify JWT', link: '/en/blog/jwt-go-02-setup-golang-sign-verify-token' },
+                { text: '03. Login bcrypt, HttpOnly Cookie, & RBAC', link: '/en/blog/jwt-go-03-login-middleware-httponly-cookie' },
+                { text: '04. Refresh Token Rotation & Logout', link: '/en/blog/jwt-go-04-refresh-token-rotation-logout' },
+                { text: '05. Asymmetric RS256 & JWKS Microservice', link: '/en/blog/jwt-go-05-asymmetric-rs256-jwks-microservice' },
+                { text: '06. JWT Attacks, Testing, & Checklist', link: '/en/blog/jwt-go-06-serangan-jwt-testing-checklist-produksi' }
+              ]
+            },
+            {
+              text: 'OAuth 2.0 & OIDC (Golang)',
+              collapsed: true,
+              items: [
+                { text: '01. OAuth 2.0, OIDC, & 4 Roles Intro', link: '/en/blog/oauth-go-01-pengenalan-oauth2-oidc-roles' },
+                { text: '02. Auth Code Flow, PKCE (S256), & state', link: '/en/blog/oauth-go-02-authorization-code-flow-pkce-state' },
+                { text: '03. Hands-On Login with Google in Go', link: '/en/blog/oauth-go-03-praktek-google-oauth-golang-step-by-step' },
+                { text: '04. OIDC ID Token, GitHub, & Account Link', link: '/en/blog/oauth-go-04-oidc-id-token-github-account-linking' },
+                { text: '05. OAuth to JWT HttpOnly Cookie & Mobile', link: '/en/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa' },
+                { text: '06. Client Credentials, Security, & Tests', link: '/en/blog/oauth-go-06-client-credentials-security-testing-produksi' }
               ]
             },
             // Add other article groups here if needed.

@@ -130,6 +130,18 @@ experience:
 #     demo: https://contoh.com
 
 articles:
+  - meta: 6 Bagian · Auth & Security (Go)
+    title: Belajar OAuth 2.0 & OpenID Connect (OIDC) Step-by-Step dengan Golang
+    link: /blog/oauth-go-01-pengenalan-oauth2-oidc-roles
+    desc: "Panduan pemula OAuth 2.0 & OIDC di Go: 4 Roles, Auth Code + PKCE (S256) + state, praktek Login with Google & GitHub, verifikasi ID Token (go-oidc), Account Linking aman, sesi JWT HttpOnly Cookie SPA, & M2M."
+  - meta: 6 Bagian · Auth & Security (Go)
+    title: Belajar JWT (JSON Web Token) Step-by-Step dengan Golang
+    link: /blog/jwt-go-01-pengenalan-struktur-jwt-session
+    desc: "Panduan pemula JWT (RFC 7519) di Go (golang-jwt/jwt/v5): Stateful vs Stateless, Sign/Verify ketat, Login bcrypt + HttpOnly Cookie + RBAC, Refresh Token Rotation + Reuse Detection, RS256 + JWKS, & httptest."
+  - meta: 6 Bagian · API Design
+    title: Belajar API Spec & OpenAPI 3.1 (Swagger) Step-by-Step untuk FE & BE
+    link: /blog/openapi-dasar-01-pengenalan-design-first-setup
+    desc: "Panduan pemula Design-First OpenAPI 3.1: menulis openapi.yaml + $ref, Auth Cookie/JWT & Upload, hosting Swagger UI/Scalar + Prism Mock Server Docker, codegen TypeScript FE & Go BE, & CI/CD oasdiff."
   - meta: 8 Bagian · Web3 & Distributed
     title: Belajar Blockchain & Web3 Engineering Zero to Hero
     link: /blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle

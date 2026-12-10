@@ -316,6 +316,39 @@ An engineering-first eight-part guide to master **Blockchain from scratch to pro
 - [07. Fullstack Web3 dApp: Connecting Frontends (Wallet + viem) & a Go Event Indexer (go-ethereum)](/en/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer)
 - [08. Modern Scaling & Production Architecture: Layer-2 Rollups (Optimistic vs ZK), Account Abstraction (ERC-4337), Oracles, & Mainnet Checklist](/en/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi)
 
+## Series: Step-by-Step API Specs & OpenAPI 3.1 (Swagger) for FE & BE Teams
+
+A beginner-friendly six-part guide to designing and publishing **API Specs (OpenAPI 3.1 / Swagger)** before coding so FE, Mobile, and BE move in parallel: Design-First vs Code-First & setup, writing a complete `openapi.yaml` (`paths`, `$ref`, `operationId`, standard errors), documenting Auth (`HttpOnly` Cookies & Bearer JWT) + Multipart Uploads + modular `redocly bundle`, hosting **Swagger UI** & **Scalar** docs + **Stoplight Prism Mock Server** via Docker Compose, auto-generating **FE (`openapi-typescript`)** & **Go BE (`oapi-codegen`)**, plus CI/CD Linting, `oasdiff` Breaking-Change Checks, & GitHub Pages.
+
+- [01. Introduction to API Specs (OpenAPI 3.1 / Swagger): Why Design Before Coding, Design-First vs Code-First, & Beginner Setup](/en/blog/openapi-dasar-01-pengenalan-design-first-setup)
+- [02. Step-by-Step Writing a Complete openapi.yaml: Paths, Parameters, Request Bodies, Schemas ($ref), & Standard Errors](/en/blog/openapi-dasar-02-menulis-openapi-yaml-step-by-step)
+- [03. Documenting Auth (HttpOnly Cookies & Bearer JWT), Multipart File Uploads, & Modular Multi-File Specs (redocly bundle)](/en/blog/openapi-dasar-03-security-schemes-modular-multi-file)
+- [04. Hosting Accessible Team Docs & Live Mock Servers (Swagger UI, Scalar, Docker Compose, & Stoplight Prism)](/en/blog/openapi-dasar-04-hosting-docs-swagger-scalar-prism-mock)
+- [05. Automatic Code Sync (Zero Mismatch): Generating FE TypeScript (openapi-typescript) & Go BE Servers (oapi-codegen)](/en/blog/openapi-dasar-05-codegen-fe-typescript-be-golang)
+- [06. Team Contract Governance: Linting (Redocly), Breaking-Change Detection (oasdiff), & GitHub Actions CI/CD](/en/blog/openapi-dasar-06-linting-breaking-change-cicd-workflow)
+
+## Series: Step-by-Step JWT (JSON Web Token) with Golang
+
+A beginner-friendly six-part guide to mastering **JWT (RFC 7519)** authentication in **Golang (`golang-jwt/jwt/v5`)** from scratch to production: Stateful Sessions vs Stateless JWT & `Header.Payload.Signature` anatomy, first sign & strict verify, Register & Login with `bcrypt` + **`HttpOnly` Cookies** + RBAC Middleware, **Short-Lived Access Tokens + Refresh Token Rotation & Reuse Detection**, Asymmetric **`RS256` + `JWKS`** for microservices, plus classic JWT attacks, automated `httptest` + `cookiejar` tests, & a production checklist.
+
+- [01. Introduction to JWT from Scratch: Stateful Sessions vs Stateless JWT, & Header.Payload.Signature Anatomy](/en/blog/jwt-go-01-pengenalan-struktur-jwt-session)
+- [02. Step-by-Step Signing & Verifying Your First JWT in Golang (golang-jwt/jwt/v5)](/en/blog/jwt-go-02-setup-golang-sign-verify-token)
+- [03. Step-by-Step Register, Login (bcrypt), HttpOnly Cookies, & Auth/Role Middleware in Golang](/en/blog/jwt-go-03-login-middleware-httponly-cookie)
+- [04. Step-by-Step Short-Lived Access Tokens + Refresh Token Rotation, Reuse Detection, & Safe Logout](/en/blog/jwt-go-04-refresh-token-rotation-logout)
+- [05. Advanced JWT: Asymmetric RS256, Key Pair Generation, & JWKS Endpoints for Microservices](/en/blog/jwt-go-05-asymmetric-rs256-jwks-microservice)
+- [06. Classic JWT Attacks, Automated Testing (httptest + cookiejar), & Production Go Checklist](/en/blog/jwt-go-06-serangan-jwt-testing-checklist-produksi)
+
+## Series: Step-by-Step OAuth 2.0 & OpenID Connect (OIDC) with Golang
+
+A beginner-friendly six-part guide to building **"Login with Google & GitHub"** and service-to-service auth in **Golang (`golang.org/x/oauth2` & `coreos/go-oidc/v3/oidc`)**: Hotel Key Card analogy & 4 OAuth 2.0 Roles vs OIDC, dissecting **Authorization Code Flow + PKCE (`S256`) + `state`** anti-CSRF, hands-on Login with Google, verifying **OIDC `ID Tokens`** + Login with GitHub + safe PostgreSQL **Account Linking**, bridging OAuth callbacks to your own **JWT `HttpOnly` Cookie** session (BFF for Vue/React SPAs + Mobile Deep Links), plus **Machine-to-Machine (`Client Credentials Flow`)**, OAuth security pitfalls, & offline `httptest` mock provider testing.
+
+- [01. Introduction to OAuth 2.0 & OpenID Connect (OIDC) from Scratch: Hotel Key Analogy, 4 Roles, & Auth vs Authz](/en/blog/oauth-go-01-pengenalan-oauth2-oidc-roles)
+- [02. Dissecting Authorization Code Flow + PKCE (S256) & CSRF Protection (state) Step-by-Step](/en/blog/oauth-go-02-authorization-code-flow-pkce-state)
+- [03. Step-by-Step Practice: Implementing Login with Google in Golang (golang.org/x/oauth2 + PKCE + state)](/en/blog/oauth-go-03-praktek-google-oauth-golang-step-by-step)
+- [04. Verifying OIDC ID Tokens (coreos/go-oidc), Login with GitHub, & Safe Database Account Linking](/en/blog/oauth-go-04-oidc-id-token-github-account-linking)
+- [05. Connecting OAuth Callbacks to Your Own App Session (JWT HttpOnly Cookies for Vue/React SPA + Mobile Deep Links)](/en/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa)
+- [06. Machine-to-Machine (Client Credentials Flow), OAuth Security Pitfalls, Mock Provider Testing, & Production Checklist](/en/blog/oauth-go-06-client-credentials-security-testing-produksi)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`

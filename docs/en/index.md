@@ -130,6 +130,18 @@ experience:
 #     demo: https://example.com
 
 articles:
+  - meta: 6 Parts · Auth & Security (Go)
+    title: Step-by-Step OAuth 2.0 & OpenID Connect (OIDC) with Golang
+    link: /en/blog/oauth-go-01-pengenalan-oauth2-oidc-roles
+    desc: "Beginner-friendly OAuth 2.0 & OIDC in Go: 4 Roles, Auth Code + PKCE (S256) + state, hands-on Login with Google & GitHub, ID Token verification (go-oidc), safe Account Linking, JWT HttpOnly Cookie SPA sessions, & M2M."
+  - meta: 6 Parts · Auth & Security (Go)
+    title: Step-by-Step JWT (JSON Web Token) with Golang
+    link: /en/blog/jwt-go-01-pengenalan-struktur-jwt-session
+    desc: "Beginner-friendly JWT (RFC 7519) in Go (golang-jwt/jwt/v5): Stateful vs Stateless, strict Sign/Verify, bcrypt Login + HttpOnly Cookies + RBAC, Refresh Token Rotation + Reuse Detection, RS256 + JWKS, & httptest."
+  - meta: 6 Parts · API Design
+    title: Step-by-Step API Specs & OpenAPI 3.1 (Swagger) for FE & BE Teams
+    link: /en/blog/openapi-dasar-01-pengenalan-design-first-setup
+    desc: "Beginner-friendly Design-First OpenAPI 3.1 guide: writing openapi.yaml + $ref, Cookie/JWT Auth & Uploads, Swagger UI/Scalar + Prism Mock Server Docker, TypeScript FE & Go BE codegen, & CI/CD oasdiff."
   - meta: 8 Parts · Web3 & Distributed
     title: Blockchain & Web3 Engineering Zero to Hero
     link: /en/blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle

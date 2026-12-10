@@ -316,6 +316,39 @@ Seri delapan bagian berbasis rekayasa sistem & praktik nyata untuk menguasai **B
 - [07. Fullstack Web3 dApp: Menghubungkan Frontend (Wallet + viem) & Backend Event Indexer dengan Golang (go-ethereum)](/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer)
 - [08. Arsitektur Modern & Skala Produksi: Layer-2 Rollups (Optimistic vs ZK-Rollups), Account Abstraction (ERC-4337), Oracles, & Checklist Mainnet](/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi)
 
+## Seri: Belajar API Spec & OpenAPI 3.1 (Swagger) Step-by-Step untuk FE & BE
+
+Seri enam bagian ramah pemula untuk merancang dan mempublikasikan **API Spec (OpenAPI 3.1 / Swagger)** sebelum mulai coding agar FE, Mobile, dan BE bisa bekerja paralel: Design-First vs Code-First & setup awal, menulis `openapi.yaml` lengkap (`paths`, `$ref`, `operationId`, error standar), mendokumentasikan Auth (`HttpOnly` Cookie & Bearer JWT) + Upload Multipart + multi-file `redocly bundle`, hosting dokumentasi **Swagger UI** & **Scalar** + **Stoplight Prism Mock Server** via Docker Compose, auto-codegen **FE (`openapi-typescript`)** & **BE Go (`oapi-codegen`)**, hingga CI/CD Linting, `oasdiff` Breaking Change Check, & GitHub Pages.
+
+- [01. Pengenalan API Spec (OpenAPI 3.1 / Swagger): Kenapa Wajib Sebelum Coding, Design-First vs Code-First, & Setup Awal](/blog/openapi-dasar-01-pengenalan-design-first-setup)
+- [02. Step-by-Step Menulis openapi.yaml Lengkap: Paths, Parameters, Request Body, Schemas ($ref), & Error Standar](/blog/openapi-dasar-02-menulis-openapi-yaml-step-by-step)
+- [03. Mendokumentasikan Auth (HttpOnly Cookie & Bearer JWT), Upload File Multipart, & Memecah Spec Multi-File (redocly bundle)](/blog/openapi-dasar-03-security-schemes-modular-multi-file)
+- [04. Membuat Docs Bisa Diakses Tim & Mock Server (Swagger UI, Scalar, Docker Compose, & Stoplight Prism)](/blog/openapi-dasar-04-hosting-docs-swagger-scalar-prism-mock)
+- [05. Sinkronisasi Kode Otomatis (Zero Mismatch): Generate TypeScript FE (openapi-typescript) & Server Go BE (oapi-codegen)](/blog/openapi-dasar-05-codegen-fe-typescript-be-golang)
+- [06. Menjaga Kualitas Kontrak di Tim: Linting (Redocly), Deteksi Breaking Change (oasdiff), & Workflow GitHub Actions](/blog/openapi-dasar-06-linting-breaking-change-cicd-workflow)
+
+## Seri: Belajar JWT (JSON Web Token) Step-by-Step dengan Golang
+
+Seri enam bagian ramah pemula untuk menguasai autentikasi **JWT (RFC 7519)** di **Golang (`golang-jwt/jwt/v5`)** dari nol hingga produksi: Stateful Session vs Stateless JWT & anatomi `Header.Payload.Signature`, sign & verify pertama dengan opsi parser ketat, Register & Login `bcrypt` + **`HttpOnly` Cookie** + RBAC Middleware, **Short-Lived Access Token + Refresh Token Rotation & Reuse Detection**, Asymmetric **`RS256` + `JWKS`** untuk Microservices, hingga 5 serangan klasik JWT, unit/integration testing (`httptest` + `cookiejar`), & checklist produksi.
+
+- [01. Pengenalan JWT dari Nol: Stateful Session vs Stateless JWT, & Anatomi Header.Payload.Signature](/blog/jwt-go-01-pengenalan-struktur-jwt-session)
+- [02. Step-by-Step Sign & Verify JWT Pertama di Golang (golang-jwt/jwt/v5)](/blog/jwt-go-02-setup-golang-sign-verify-token)
+- [03. Step-by-Step Register, Login (bcrypt), HttpOnly Cookie, & Auth/Role Middleware di Golang](/blog/jwt-go-03-login-middleware-httponly-cookie)
+- [04. Step-by-Step Short-Lived Access Token + Refresh Token Rotation, Reuse Detection, & Logout Aman](/blog/jwt-go-04-refresh-token-rotation-logout)
+- [05. JWT Tingkat Lanjut: Asymmetric RS256, Key Pair, & Endpoint JWKS untuk Microservices](/blog/jwt-go-05-asymmetric-rs256-jwks-microservice)
+- [06. Serangan Klasik JWT, Automated Testing (httptest + cookiejar), & Checklist Produksi Go](/blog/jwt-go-06-serangan-jwt-testing-checklist-produksi)
+
+## Seri: Belajar OAuth 2.0 & OpenID Connect (OIDC) Step-by-Step dengan Golang
+
+Seri enam bagian ramah pemula untuk membangun fitur **"Login with Google & GitHub"** serta autentikasi antar-layanan di **Golang (`golang.org/x/oauth2` & `coreos/go-oidc/v3/oidc`)**: Analogi Kunci Hotel & 4 Roles OAuth 2.0 vs OIDC, membedah **Authorization Code Flow + PKCE (`S256`) + `state`** anti-CSRF, praktek asli Login with Google step-by-step, verifikasi **OIDC `ID Token`** + Login with GitHub + **Account Linking** aman di PostgreSQL, menghubungkan callback OAuth ke sesi **JWT `HttpOnly` Cookie** (BFF untuk SPA Vue/React + Mobile Deep Link), hingga **Machine-to-Machine (`Client Credentials Flow`)**, celah keamanan OAuth, & testing mock provider `httptest`.
+
+- [01. Pengenalan OAuth 2.0 & OpenID Connect (OIDC) dari Nol: Analogi Kunci Hotel, 4 Roles, & Auth vs Authz](/blog/oauth-go-01-pengenalan-oauth2-oidc-roles)
+- [02. Membedah Authorization Code Flow + PKCE (S256) & Proteksi CSRF (state) Step-by-Step](/blog/oauth-go-02-authorization-code-flow-pkce-state)
+- [03. Praktek Asli Step-by-Step: Implementasi Login with Google di Golang (golang.org/x/oauth2 + PKCE + state)](/blog/oauth-go-03-praktek-google-oauth-golang-step-by-step)
+- [04. Verifikasi OIDC ID Token (coreos/go-oidc), Login with GitHub, & Account Linking di Database](/blog/oauth-go-04-oidc-id-token-github-account-linking)
+- [05. Menghubungkan OAuth Callback ke Sesi Aplikasi Sendiri (JWT HttpOnly Cookie untuk SPA Vue/React + Mobile Deep Link)](/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa)
+- [06. Machine-to-Machine (Client Credentials Flow), Celah Keamanan OAuth, Testing Mock Provider, & Checklist Produksi](/blog/oauth-go-06-client-credentials-security-testing-produksi)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`
