@@ -130,6 +130,38 @@ experience:
 #     demo: https://example.com
 
 articles:
+  - meta: 8 Parts · Web3 & Distributed
+    title: Blockchain & Web3 Engineering Zero to Hero
+    link: /en/blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle
+    desc: "Cryptography & Merkle Trees, PoW vs PoS, Mini Blockchain in Go, EVM & Solidity, Foundry + OpenZeppelin + Fuzz Tests, Reentrancy & Slither Audits, Fullstack viem + Go Indexer, & L2 Rollups."
+  - meta: 7 Parts · Backend
+    title: gRPC Zero to Hero & Production Golang (Protobuf & HTTP/2)
+    link: /en/blog/grpc-go-01-pengenalan-http2-protobuf-vs-rest
+    desc: "HTTP/2 & Protobuf vs REST/GraphQL, proto3 + protoc codegen, Unary CRUD + Deadlines, all 3 Streaming modes, Interceptors & mTLS, grpc-gateway + Health Checks, bufconn tests, k6, & L7 Load Balancing."
+  - meta: 7 Parts · Backend
+    title: GraphQL Zero to Hero & Production Golang (gqlgen)
+    link: /en/blog/graphql-go-01-pengenalan-vs-rest-sdl-dasar
+    desc: "GraphQL vs REST/gRPC, SDL, gqlgen schema-first codegen, Relay Cursor Pagination, per-request DataLoader for N+1 queries, HttpOnly Cookie + @auth Directive, WebSocket Subscriptions, & Complexity Limits."
+  - meta: 6 Parts · Backend
+    title: WebSockets & Real-Time Architecture with Golang
+    link: /en/blog/websocket-go-01-pengenalan-vs-http-polling-sse
+    desc: "WebSocket vs HTTP/Polling/SSE, 101 Handshake, Go practice (gorilla/websocket), Multi-Room Hub pattern, Ping/Pong Heartbeats, HttpOnly Cookie/Ticket Auth, Redis Pub/Sub + Nginx, & k6 load testing."
+  - meta: 8 Parts · AI Engineering
+    title: AI Engineering & Agent Skills for Developers in the Vibecoding Era
+    link: /en/blog/ai-dev-01-mindset-vibecoding-profesional-vs-slop
+    desc: "Practical AI guide for developers: Context Engineering, designing PRDs/Mermaid/ADRs, building SKILL.md/AGENTS.md/MCP, Vertical Slices, Debugging & Security Audits, Sprint/RCA Reports, & .agents/ Starter Kit."
+  - meta: 6 Parts · Fundamentals
+    title: Learning Big O Notation from Scratch to Real-World Practice
+    link: /en/blog/bigo-dasar-01-pengenalan-intuisi-aturan-dasar
+    desc: "Big O intuition & 4 rules, all 7 Time Complexity classes, Space Complexity & Call Stacks, Data Structures cheat sheet, 5 O(n^2) to O(n) patterns, plus live benchmarks, N+1 queries, & B-Tree indexes."
+  - meta: 12 Parts · Frontend
+    title: Learning Vue 3 + TypeScript Zero to Hero & Fullstack Go Integration
+    link: /en/blog/vue-dasar-01-pengenalan-setup-sfc
+    desc: "Modern Vue 3 Composition API + TypeScript guide: Reactivity, defineModel, Composables, Vue Router 4, Pinia, Vitest, through Go API integration with HttpOnly Cookies, Avatar Uploads, & Todo CRUD."
+  - meta: 10 Parts · Performance
+    title: Learning Grafana k6 Zero to Hero & Real-World Load Testing
+    link: /en/blog/k6-dasar-01-pengenalan-arsitektur-setup
+    desc: "Complete k6 guide from zero to production: Lifecycle, HTTP/Multipart, Thresholds, SharedArray, Open Model RPS, JWT/WS/gRPC, Hybrid Browser UX, Prometheus+Grafana, E2E REST API practice, & CI/CD K8s."
   - meta: 12 Parts · Frontend
     title: Learning Tailwind CSS v4 Zero to Hero & SaaS Dashboard Case Study
     link: /en/blog/tailwind4-dasar-01-pengenalan-setup-vite

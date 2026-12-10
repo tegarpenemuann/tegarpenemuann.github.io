@@ -212,6 +212,110 @@ A twelve-part hands-on series packed with **interactive live playgrounds embedde
 - [11. Real-World Case Study: Building a Responsive SaaS Analytics Dashboard with Tailwind CSS v4](/en/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard)
 - [12. Interactive Components (Modal & Toast), Debugging, Accessibility, and Production Optimization](/en/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi)
 
+## Series: Learning Grafana k6 Zero to Hero & Real-World Load Testing
+
+A complete ten-part series to master **Grafana k6** from fundamentals to production operations: Go+Sobek architecture & 4-phase Test Lifecycle, complete HTTP requests (GET/POST/PUT/DELETE/Batch/Multipart Uploads), `check()` & `thresholds` (SLO/SLA), `SharedArray` + `k6/execution` test data, Open vs Closed Model Executors (`ramping-arrival-rate`) & all 6 Load Test types (Smoke, Load, Stress, Spike, Soak, Breakpoint), Custom Metrics (`Trend`/`Rate`/`Counter`/`Gauge`) & anti-High Cardinality `http.url`, JWT/HttpOnly Cookie Auth + WebSockets + gRPC, Browser & Hybrid Testing (`k6/browser` + Core Web Vitals), Real-Time Observability (Built-in Web Dashboard + Docker Prometheus & Grafana + HTML Reports), an End-to-End REST API case study with Before/After bottleneck diagnosis, plus GitHub Actions CI/CD, `xk6`, and Kubernetes k6 Operator.
+
+- [01. Introduction to Grafana k6: Architecture, Installation (Native & Docker), Test Lifecycle, and Your First Script](/en/blog/k6-dasar-01-pengenalan-arsitektur-setup)
+- [02. Complete HTTP Requests (GET, POST, PUT, DELETE, Multipart Upload), Checks, and Thresholds (SLO/SLA)](/en/blog/k6-dasar-02-http-requests-checks-thresholds)
+- [03. Realistic Test Data Management: SharedArray, CSV/JSON, Unique Per-VU Parameterization, and Environment Variables](/en/blog/k6-dasar-03-test-data-sharedarray-csv-faker-env)
+- [04. Scenarios, Executors, and the 6 Load Test Types (Smoke, Load, Stress, Spike, Soak, Breakpoint)](/en/blog/k6-dasar-04-scenarios-executors-load-profiles)
+- [05. Custom Metrics (Trend, Rate, Counter, Gauge), Groups, Tags, and Modular Project Structure](/en/blog/k6-dasar-05-custom-metrics-groups-tags-modular)
+- [06. Testing Auth (JWT + Auto Refresh & HttpOnly Cookies), WebSockets, and gRPC in k6](/en/blog/k6-dasar-06-auth-jwt-cookie-websocket-grpc)
+- [07. k6 Browser Testing & Hybrid Performance Testing (Backend Load + Frontend Core Web Vitals)](/en/blog/k6-dasar-07-browser-testing-hybrid-core-web-vitals)
+- [08. Real-Time Observability: Built-in Web Dashboard, Docker Compose Prometheus + Grafana, and HTML Reports](/en/blog/k6-dasar-08-observability-grafana-prometheus-influxdb)
+- [09. Real-World End-to-End Practice: Load Testing a Production REST API (JWT Auth, Todo CRUD, Avatar Upload, & Bottleneck Analysis)](/en/blog/k6-dasar-09-studi-kasus-praktek-asli-rest-api)
+- [10. CI/CD Regression Gate (GitHub Actions), Distributed Execution (k6 Operator Kubernetes), & Production Troubleshooting](/en/blog/k6-dasar-10-cicd-github-actions-distributed-tuning)
+
+## Series: Learning Vue 3 + TypeScript Zero to Hero & Fullstack Go Integration
+
+A modern twelve-part series built on **Vue 3 Composition API (`<script setup lang="ts">`)**: `create-vue` + Vite setup, deep reactivity (`ref`/`reactive`/`computed`/`watch`/`onWatcherCleanup`), template directives & `v-model`, typed `defineProps`/`defineEmits`/`defineModel()` & Slots, lifecycle hooks & reusable Composables (`useTemplateRef`, `useDebounce`), Vue Router 4 + Navigation Guards, Pinia Setup Stores + `storeToRefs`, Vitest + `@vue/test-utils` & `<Teleport>`, through fullstack integration with our **Go Clean Architecture REST API** using secure **HttpOnly Cookies** (`withCredentials: true` + Refresh Queue), Session Hydration, Multipart Avatar Uploads, and Optimistic Todo CRUD.
+
+- [01. Introduction to Vue 3, Reactivity Architecture, Vite + TypeScript Setup, and Single File Components (SFC)](/en/blog/vue-dasar-01-pengenalan-setup-sfc)
+- [02. Deep Dive into Reactivity: ref, reactive, computed, watch, and watchEffect](/en/blog/vue-dasar-02-reactivity-ref-reactive-computed)
+- [03. Template Directives (v-if, v-show, v-for), Event Modifiers, and Form Binding (v-model)](/en/blog/vue-dasar-03-template-directives-form-vmodel)
+- [04. Component Architecture: Typed defineProps, defineEmits, defineModel, and Slots](/en/blog/vue-dasar-04-komponen-props-emits-slots-vmodel)
+- [05. Lifecycle Hooks, Template Refs (useTemplateRef), and Reusable Composables (use*)](/en/blog/vue-dasar-05-lifecycle-template-refs-composables)
+- [06. Vue Router 4: Dynamic Routes, Nested Layouts, Lazy Loading, and Navigation Guards](/en/blog/vue-dasar-06-vue-router-navigation-guards)
+- [07. Modern State Management with Pinia (Setup Stores, Getters, Actions, & Persistence)](/en/blog/vue-dasar-07-state-management-pinia)
+- [08. Unit & Component Testing (Vitest + Vue Test Utils), Teleport/Transition, and Production Build Optimization](/en/blog/vue-dasar-08-testing-vitest-optimasi-build)
+- [09. Go API Integration: Axios Client, withCredentials HttpOnly Cookies, and Auto Refresh Interceptor](/en/blog/vue-dasar-09-integrasi-api-go-axios-cookie)
+- [10. Complete Auth Flow: Pinia Auth Store, Login/Register Forms, Session Hydration, & Protected Routes](/en/blog/vue-dasar-10-auth-flow-pinia-router-guard)
+- [11. Profile Update & Avatar Image CRUD with FormData, Live Preview, and Upload Progress](/en/blog/vue-dasar-11-profile-avatar-multipart-upload)
+- [12. Fullstack Case Study: Protected Todo CRUD, Filter/Pagination, Optimistic Toggle, & Toast UX](/en/blog/vue-dasar-12-crud-todo-fullstack-ux)
+
+## Series: Learning Big O Notation from Scratch to Real-World Practice
+
+An intuitive, practical six-part series to master **Big O Notation & Algorithm Complexity**: growth intuition & the 4 simplification rules, all 7 Time Complexity classes (`O(1)` through `O(2^n)` & `O(n!)`), Space Complexity + Call Stacks + Time-Space Tradeoffs + `O(1)` amortized growth, essential data structures cheat sheet (Arrays, Linked Lists, HashMaps/Sets, Queues, Heaps, B-Trees), 5 practical optimization patterns (`O(n^2)` -> `O(n)`), and real-world engineering (list join refactors, N+1 queries, B-Tree indexes, and live laptop benchmarks).
+
+- [01. Introduction to Big O Notation: Growth Intuition, Why Not Seconds, and the 4 Simplification Rules](/en/blog/bigo-dasar-01-pengenalan-intuisi-aturan-dasar)
+- [02. Dissecting All 7 Time Complexity Classes with Real Code (O(1) to O(2^n) & O(n!))](/en/blog/bigo-dasar-02-kelas-kompleksitas-waktu-dengan-kode)
+- [03. Space Complexity, Recursion Call Stack, Auxiliary Space, and the Time-Space Tradeoff](/en/blog/bigo-dasar-03-space-complexity-call-stack-tradeoff)
+- [04. Essential Data Structure Big O Cheat Sheet: Arrays, Linked Lists, HashMaps/Sets, Stacks/Queues, Heaps, & BST/B-Trees](/en/blog/bigo-dasar-04-kompleksitas-struktur-data-cheatsheet)
+- [05. 5 Practical Algorithm Optimization Patterns: From O(n^2) to O(n) (HashMap, Two Pointers, Sliding Window, Binary Search, Memoization)](/en/blog/bigo-dasar-05-pola-optimasi-algoritma-praktis)
+- [06. Real-World Production Practice: Code Refactoring, Live Benchmarks, N+1 Queries, & Database Indexes](/en/blog/bigo-dasar-06-praktek-asli-produksi-benchmark-db)
+
+## Series: AI Engineering & Agent Skills for Developers in the Vibecoding Era
+
+A practical eight-part series for modern developers to master **AI Engineering & Agent Skills** across designing systems, shipping production apps, security auditing, and writing executive reports: Context Engineering vs *AI slop*, Spec Interviews + PRDs + Mermaid + ADRs, authoring `SKILL.md` / `AGENTS.md` / MCP / Hooks, Vertical Slices & Minimal Diff, Systematic Debugging + Test Matrices + Security Audits, generating Sprint Reports / Release Notes / Benchmark Reports / Blameless RCA Postmortems, Git/PR/Multi-Agent automation, and a copy-paste `.agents/` team starter kit.
+
+- [01. Professional Vibecoding vs AI Slop: Coding Agent Anatomy, Context Engineering, & Quality Guardrails](/en/blog/ai-dev-01-mindset-vibecoding-profesional-vs-slop)
+- [02. Designing Apps with AI: Spec Interviews, PRDs, ERDs, Mermaid Diagrams, & Architecture Decision Records (ADRs)](/en/blog/ai-dev-02-merancang-aplikasi-prd-arsitektur-mermaid)
+- [03. The Agent Skills Ecosystem: Authoring SKILL.md, Project Rules (AGENTS.md), MCP Servers, & Hooks](/en/blog/ai-dev-03-membangun-skill-ai-rules-mcp-hooks)
+- [04. Building Fullstack Apps with AI: Vertical Slice Workflow, Minimal Diff, & Design-to-Code](/en/blog/ai-dev-04-membangun-aplikasi-fullstack-vertical-slice)
+- [05. Systematic Debugging, Automated Testing (Unit/E2E/k6), & Security Audits with AI](/en/blog/ai-dev-05-debugging-testing-security-audit-ai)
+- [06. Generating Executive Reports & Technical Docs with AI: Sprint Reports, Release Notes, Benchmark Reports, & RCA Postmortems](/en/blog/ai-dev-06-membuat-report-dokumentasi-postmortem)
+- [07. Workflow Automation: AI Git Helpers, Automated PR Reviews, CI/CD Assistants, & Multi-Agent Delegation](/en/blog/ai-dev-07-otomasi-workflow-git-pr-ci-agent)
+- [08. Real-World Starter Kit: Building Your Team's .agents/ Playbook (Rules + 4 Custom Skills + Compound Engineering)](/en/blog/ai-dev-08-praktek-asli-playbook-starter-kit-tim)
+
+## Series: WebSockets & Real-Time Architecture with Golang
+
+A complete six-part guide from wire protocol internals to production **Go (Golang)** engineering: WebSockets vs HTTP, Short/Long Polling, & SSE, dissecting the `101 Switching Protocols` Handshake & RFC 6455 Frames, hands-on `gorilla/websocket` + `CheckOrigin` + `SetReadLimit`, race-free multi-room **Hub + `ReadPump` + `WritePump`** architecture, Ping/Pong Heartbeats + secure Auth (`HttpOnly` Cookies & One-Time Tickets) + Exponential Backoff Reconnect, horizontal scaling with **Redis Pub/Sub + Nginx Docker**, plus `httptest` (`-race`), **Grafana k6 (`k6/ws`)** load testing, and Graceful Shutdown.
+
+- [01. Understanding WebSockets in Depth: HTTP vs Polling vs Long Polling vs SSE, and the 101 Handshake](/en/blog/websocket-go-01-pengenalan-vs-http-polling-sse)
+- [02. First Golang WebSocket Practice: Project Setup, HTTP Upgrade (gorilla/websocket), Read/Write Loop, & Browser Test](/en/blog/websocket-go-02-setup-golang-echo-server)
+- [03. Production Go Architecture: Hub & Client Pattern (Goroutines, Channels, Race-Free Broadcast, & Multi-Room Chat)](/en/blog/websocket-go-03-arsitektur-hub-room-broadcast-concurrency)
+- [04. Heartbeats (Ping/Pong), Dead-Connection Detection, Secure Auth (HttpOnly Cookie / Ticket), & Auto-Reconnect](/en/blog/websocket-go-04-heartbeat-ping-pong-reconnect-auth)
+- [05. Horizontal Scaling Across Multiple Go Instances with Redis Pub/Sub, Docker Compose, & Nginx](/en/blog/websocket-go-05-scaling-horizontal-redis-pubsub)
+- [06. Unit Testing (httptest), Load Testing Thousands of Connections with Grafana k6 (k6/ws), Graceful Shutdown, & Production Checklist](/en/blog/websocket-go-06-testing-loadtest-k6-monitoring-produksi)
+
+## Series: GraphQL Zero to Hero & Production Golang (gqlgen)
+
+A complete seven-part guide from GraphQL fundamentals to production **Go (Golang) with `gqlgen`**: GraphQL vs REST/gRPC & Schema Definition Language (SDL), schema-first codegen & lazy field resolvers, Relay Cursor Pagination & structured `gqlerror`, eliminating **N+1 Queries with per-request DataLoader**, `HttpOnly` Cookie Auth + Custom `@auth` Directive, real-time **WebSocket Subscriptions**, plus **Query Complexity Limits**, APQ, and `gqlgen/client` testing.
+
+- [01. Introduction to GraphQL: REST vs GraphQL, Over-fetching/Under-fetching, & Schema Definition Language (SDL)](/en/blog/graphql-go-01-pengenalan-vs-rest-sdl-dasar)
+- [02. Setting Up GraphQL in Golang with gqlgen (Schema-First, Code Generation, & GraphQL Playground)](/en/blog/graphql-go-02-setup-golang-gqlgen-schema-first)
+- [03. Queries, Mutations, Input Validation, Cursor Pagination (Relay Connection), & Structured Error Handling](/en/blog/graphql-go-03-query-mutation-pagination-error)
+- [04. The GraphQL N+1 Query Problem & Production DataLoader Optimization (Batching + Per-Request Caching)](/en/blog/graphql-go-04-n-plus-one-dataloader-optimasi)
+- [05. GraphQL Auth & Authorization in Go: Custom @auth Directive, HttpOnly Cookie Middleware, & RBAC](/en/blog/graphql-go-05-auth-directives-httponly-cookie)
+- [06. Real-Time GraphQL Subscriptions in Go (WebSocket graphql-transport-ws, Channels, & Event Broadcasting)](/en/blog/graphql-go-06-subscriptions-realtime-websocket)
+- [07. Production GraphQL Security (Query Complexity Limits, Persisted Queries, Testing, & Deployment Checklist)](/en/blog/graphql-go-07-keamanan-complexity-testing-produksi)
+
+## Series: gRPC Zero to Hero & Production Golang (Protobuf & HTTP/2)
+
+A complete seven-part guide to master **gRPC & Protocol Buffers** from scratch to production **Go (Golang)**: HTTP/2 Multiplexing & Protobuf vs REST/GraphQL, `proto3` + backward compatibility (`reserved`) + `protoc` codegen, Unary CRUD + Status Codes + Context Deadlines (`grpc.NewClient`), all 3 Streaming modes (Server, 64 KB Client Upload, Bidirectional), Unary/Stream Interceptors (Logging, Recovery, JWT Metadata) + mTLS, **`grpc-gateway`** (REST + OpenAPI) + Kubernetes Health Checks + Reflection Docker, plus in-memory **`bufconn`** tests, **Grafana k6 (`k6/net/grpc`)** load testing, L7 Load Balancing, and `GracefulStop`.
+
+- [01. Introduction to gRPC & Protocol Buffers: HTTP/2 Multiplexing, Binary Serialization, & REST/GraphQL Comparison](/en/blog/grpc-go-01-pengenalan-http2-protobuf-vs-rest)
+- [02. Mastering Protocol Buffers (proto3), Installing protoc + Go Plugins, & Code Generation](/en/blog/grpc-go-02-protobuf-v3-setup-protoc-golang)
+- [03. First Golang Practice: Building a Full Unary gRPC Server & Client with Status Codes & Deadlines](/en/blog/grpc-go-03-implementasi-unary-rpc-crud-golang)
+- [04. Mastering All 3 gRPC Streaming Modes in Go: Server Streaming, Client Streaming (File Upload), & Bidirectional Streaming](/en/blog/grpc-go-04-streaming-rpc-server-client-bidi)
+- [05. gRPC Middleware: Unary & Stream Interceptors (Logging, Recovery, JWT Metadata Auth), & mTLS Security](/en/blog/grpc-go-05-interceptors-metadata-auth-tls)
+- [06. Bridging Browsers & Production: gRPC-Gateway (REST + OpenAPI), Health Checks, Reflection, & Docker Compose](/en/blog/grpc-go-06-grpc-gateway-healthcheck-reflection-docker)
+- [07. Fast In-Memory Testing (bufconn), Grafana k6 (k6/net/grpc) Load Testing, L7 Load Balancing, & Graceful Stop](/en/blog/grpc-go-07-testing-bufconn-loadtest-k6-tuning)
+
+## Series: Blockchain & Web3 Engineering Zero to Hero
+
+An engineering-first eight-part guide to master **Blockchain from scratch to production**: core cryptography (SHA-256/Keccak-256, ECDSA Digital Signatures, Merkle Trees), PoW vs PoS consensus + Slashing + EIP-1559 + Blockchain Trilemma, **building a Mini Blockchain from scratch in Golang**, Ethereum EVM & Solidity fundamentals, modern Smart Contracts with **Foundry (`forge`, `anvil`, `cast`) + OpenZeppelin + Fuzz Tests**, security auditing (**Reentrancy/CEI, Access Control, MEV, Slither**), Fullstack dApps (**`viem` + Go `go-ethereum` Event Indexer + SIWE**), plus **Layer-2 Rollups (Optimistic vs ZK)**, Account Abstraction (ERC-4337), and a Mainnet Multisig Launch Checklist.
+
+- [01. Blockchain Foundations: Decentralization, SHA-256/Keccak-256, Public-Key Cryptography (ECDSA), & Merkle Trees](/en/blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle)
+- [02. Consensus Mechanisms & Network Security: Proof of Work (PoW), Proof of Stake (PoS), Forks, Finality, & 51% Attacks](/en/blog/blockchain-dasar-02-konsensus-pow-pos-fork-finality)
+- [03. Hands-On Practice: Building a Mini Blockchain + Proof of Work + Chain Validator from Scratch in Golang!](/en/blog/blockchain-dasar-03-praktek-bangun-mini-blockchain-go)
+- [04. Ethereum & EVM Architecture: EOA vs Contract Accounts, Gas Mechanics (EIP-1559), ABI, & Solidity Basics](/en/blog/blockchain-dasar-04-ethereum-evm-account-gas-smart-contract)
+- [05. Modern Smart Contracts with Foundry (forge, anvil, cast): Building Escrow, ERC-20 Tokens, & Fuzz Tests](/en/blog/blockchain-dasar-05-praktek-smart-contract-foundry-erc20-nft)
+- [06. Smart Contract Security & Auditing: Reentrancy (CEI Pattern), Access Control, Front-Running, & Slither](/en/blog/blockchain-dasar-06-keamanan-smart-contract-audit-reentrancy)
+- [07. Fullstack Web3 dApp: Connecting Frontends (Wallet + viem) & a Go Event Indexer (go-ethereum)](/en/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer)
+- [08. Modern Scaling & Production Architecture: Layer-2 Rollups (Optimistic vs ZK), Account Abstraction (ERC-4337), Oracles, & Mainnet Checklist](/en/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`

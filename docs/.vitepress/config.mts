@@ -41,7 +41,7 @@ export default defineConfig({
           '/blog/': [
             {
               text: 'Belajar Golang dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Go', link: '/blog/golang-dasar-01-pengenalan' },
                 { text: '02. Variabel, Tipe Data, dan Konstanta', link: '/blog/golang-dasar-02-variabel-tipe-data' },
@@ -63,7 +63,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Docker dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Docker', link: '/blog/docker-dasar-01-pengenalan' },
                 { text: '02. Image dan Container', link: '/blog/docker-dasar-02-image-container' },
@@ -77,7 +77,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Kubernetes dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Kubernetes', link: '/blog/kubernetes-dasar-01-pengenalan' },
                 { text: '02. Pod dan Kubectl Dasar', link: '/blog/kubernetes-dasar-02-pod-kubectl' },
@@ -91,7 +91,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Rust dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Rust', link: '/blog/rust-dasar-01-pengenalan' },
                 { text: '02. Variabel, Tipe Data, dan Control Flow', link: '/blog/rust-dasar-02-variabel-tipe-control-flow' },
@@ -105,7 +105,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar ReactTS dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan ReactTS', link: '/blog/reactts-dasar-01-pengenalan' },
                 { text: '02. Props dan Komposisi Komponen', link: '/blog/reactts-dasar-02-props-komponen' },
@@ -123,7 +123,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Flutter dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Flutter & Setup', link: '/blog/flutter-dasar-01-pengenalan' },
                 { text: '02. Dasar Dart & Widget Tree', link: '/blog/flutter-dasar-02-dart-widget-dasar' },
@@ -141,7 +141,7 @@ export default defineConfig({
             },
             {
               text: 'Kotlin & Jetpack Compose',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan & Setup Android Studio', link: '/blog/compose-dasar-01-pengenalan' },
                 { text: '02. Dasar Kotlin & @Composable', link: '/blog/compose-dasar-02-kotlin-dasar-composable' },
@@ -159,7 +159,7 @@ export default defineConfig({
             },
             {
               text: 'React Native (Expo + Go API)',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Expo & Komponen Inti', link: '/blog/react-native-dasar-01-pengenalan-setup' },
                 { text: '02. Expo Router, Form, & FlatList', link: '/blog/react-native-dasar-02-navigasi-layout-list' },
@@ -173,7 +173,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar RabbitMQ dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan & Docker Compose', link: '/blog/rabbitmq-dasar-01-pengenalan-docker-compose' },
                 { text: '02. Producer, Consumer, & Work Queue', link: '/blog/rabbitmq-dasar-02-producer-consumer-work-queue' },
@@ -187,7 +187,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Redis dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan & Docker Compose', link: '/blog/redis-dasar-01-pengenalan-docker-compose' },
                 { text: '02. Struktur Data Inti Redis', link: '/blog/redis-dasar-02-struktur-data-inti' },
@@ -201,7 +201,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Apache Kafka dari Dasar',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan KRaft & Docker Compose', link: '/blog/kafka-dasar-01-pengenalan-kraft-docker-compose' },
                 { text: '02. Topic, Partition, Offset, & Consumer Group', link: '/blog/kafka-dasar-02-topic-partition-offset-consumer-group' },
@@ -215,7 +215,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar PostgreSQL (Docker)',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan, Docker Compose, & psql', link: '/blog/postgres-dasar-01-pengenalan-docker-compose' },
                 { text: '02. Schema, Tipe Data Modern, & Constraints', link: '/blog/postgres-dasar-02-schema-tipe-data-constraints' },
@@ -229,7 +229,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar MongoDB (Docker)',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan BSON & Docker Compose', link: '/blog/mongodb-dasar-01-pengenalan-docker-compose' },
                 { text: '02. CRUD & Query Operators', link: '/blog/mongodb-dasar-02-crud-query-operators' },
@@ -243,7 +243,7 @@ export default defineConfig({
             },
             {
               text: 'Belajar Tailwind CSS v4',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Pengenalan Oxide & Setup Vite', link: '/blog/tailwind4-dasar-01-pengenalan-setup-vite' },
                 { text: '02. Ngulik Box Model, Spacing, & Overflow', link: '/blog/tailwind4-dasar-02-ngulik-box-model-spacing-sizing' },
@@ -257,6 +257,118 @@ export default defineConfig({
                 { text: '10. Ngulik Form, Switch, File, & Validasi', link: '/blog/tailwind4-dasar-10-ngulik-form-input-switch-validasi' },
                 { text: '11. Studi Kasus: SaaS Analytics Dashboard', link: '/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard' },
                 { text: '12. Modal, Toast, Aksesibilitas, & Produksi', link: '/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar Grafana k6 (Load Testing)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan, Instalasi, & Lifecycle', link: '/blog/k6-dasar-01-pengenalan-arsitektur-setup' },
+                { text: '02. HTTP, Multipart, Checks, & Thresholds', link: '/blog/k6-dasar-02-http-requests-checks-thresholds' },
+                { text: '03. SharedArray, CSV/JSON, & k6/execution', link: '/blog/k6-dasar-03-test-data-sharedarray-csv-faker-env' },
+                { text: '04. Scenarios, Open Model, & 6 Tipe Test', link: '/blog/k6-dasar-04-scenarios-executors-load-profiles' },
+                { text: '05. Custom Metrics, http.url, & TypeScript', link: '/blog/k6-dasar-05-custom-metrics-groups-tags-modular' },
+                { text: '06. Auth JWT/Cookie, WebSocket, & gRPC', link: '/blog/k6-dasar-06-auth-jwt-cookie-websocket-grpc' },
+                { text: '07. k6 Browser & Hybrid Core Web Vitals', link: '/blog/k6-dasar-07-browser-testing-hybrid-core-web-vitals' },
+                { text: '08. Web Dashboard, Prometheus, & Grafana', link: '/blog/k6-dasar-08-observability-grafana-prometheus-influxdb' },
+                { text: '09. Praktek Asli E2E REST API & Bottleneck', link: '/blog/k6-dasar-09-studi-kasus-praktek-asli-rest-api' },
+                { text: '10. CI/CD GitHub Actions & k6 Operator K8s', link: '/blog/k6-dasar-10-cicd-github-actions-distributed-tuning' }
+              ]
+            },
+            {
+              text: 'Belajar Vue 3 + TypeScript',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan Vue 3, Vite, & SFC', link: '/blog/vue-dasar-01-pengenalan-setup-sfc' },
+                { text: '02. Reactivity: ref, computed, & watch', link: '/blog/vue-dasar-02-reactivity-ref-reactive-computed' },
+                { text: '03. Directives (v-if, v-for) & v-model', link: '/blog/vue-dasar-03-template-directives-form-vmodel' },
+                { text: '04. Props, Emits, defineModel, & Slots', link: '/blog/vue-dasar-04-komponen-props-emits-slots-vmodel' },
+                { text: '05. Lifecycle, useTemplateRef, & Composables', link: '/blog/vue-dasar-05-lifecycle-template-refs-composables' },
+                { text: '06. Vue Router 4 & Navigation Guards', link: '/blog/vue-dasar-06-vue-router-navigation-guards' },
+                { text: '07. State Management dengan Pinia', link: '/blog/vue-dasar-07-state-management-pinia' },
+                { text: '08. Testing Vitest, Teleport, & Build', link: '/blog/vue-dasar-08-testing-vitest-optimasi-build' },
+                { text: '09. Integrasi API Go: Axios & HttpOnly Cookie', link: '/blog/vue-dasar-09-integrasi-api-go-axios-cookie' },
+                { text: '10. Auth Flow: Pinia, Hydration, & Guards', link: '/blog/vue-dasar-10-auth-flow-pinia-router-guard' },
+                { text: '11. Update Profile & CRUD Avatar Image', link: '/blog/vue-dasar-11-profile-avatar-multipart-upload' },
+                { text: '12. Studi Kasus: CRUD Todo Optimistic UX', link: '/blog/vue-dasar-12-crud-todo-fullstack-ux' }
+              ]
+            },
+            {
+              text: 'Belajar Big O Notation',
+              collapsed: true,
+              items: [
+                { text: '01. Intuisi & 4 Aturan Penyederhanaan', link: '/blog/bigo-dasar-01-pengenalan-intuisi-aturan-dasar' },
+                { text: '02. 7 Kelas Time Complexity & Kode', link: '/blog/bigo-dasar-02-kelas-kompleksitas-waktu-dengan-kode' },
+                { text: '03. Space Complexity, Call Stack, & Tradeoff', link: '/blog/bigo-dasar-03-space-complexity-call-stack-tradeoff' },
+                { text: '04. Cheat Sheet Struktur Data & Jebakan', link: '/blog/bigo-dasar-04-kompleksitas-struktur-data-cheatsheet' },
+                { text: '05. 5 Pola Optimasi O(n^2) ke O(n)', link: '/blog/bigo-dasar-05-pola-optimasi-algoritma-praktis' },
+                { text: '06. Praktek Produksi, Benchmark, & DB Index', link: '/blog/bigo-dasar-06-praktek-asli-produksi-benchmark-db' }
+              ]
+            },
+            {
+              text: 'AI Engineering & Agent Skills',
+              collapsed: true,
+              items: [
+                { text: '01. Mindset Vibecoding & Context Engineering', link: '/blog/ai-dev-01-mindset-vibecoding-profesional-vs-slop' },
+                { text: '02. Merancang: Spec Interview, PRD, Mermaid, ADR', link: '/blog/ai-dev-02-merancang-aplikasi-prd-arsitektur-mermaid' },
+                { text: '03. SKILL.md, AGENTS.md, MCP, & Hooks', link: '/blog/ai-dev-03-membangun-skill-ai-rules-mcp-hooks' },
+                { text: '04. Membangun Fullstack: Vertical Slice & Minimal Diff', link: '/blog/ai-dev-04-membangun-aplikasi-fullstack-vertical-slice' },
+                { text: '05. Debugging, Testing (Unit/k6), & Security Audit', link: '/blog/ai-dev-05-debugging-testing-security-audit-ai' },
+                { text: '06. Report: Sprint, Release Notes, Benchmark, & RCA', link: '/blog/ai-dev-06-membuat-report-dokumentasi-postmortem' },
+                { text: '07. Otomasi Git, PR Review, CI, & Multi-Agent', link: '/blog/ai-dev-07-otomasi-workflow-git-pr-ci-agent' },
+                { text: '08. Starter Kit .agents/ Playbook Siap Pakai', link: '/blog/ai-dev-08-praktek-asli-playbook-starter-kit-tim' }
+              ]
+            },
+            {
+              text: 'Belajar WebSocket (Golang)',
+              collapsed: true,
+              items: [
+                { text: '01. WebSocket vs HTTP, Polling, & SSE', link: '/blog/websocket-go-01-pengenalan-vs-http-polling-sse' },
+                { text: '02. Praktek Go: Upgrade & Echo Server', link: '/blog/websocket-go-02-setup-golang-echo-server' },
+                { text: '03. Hub, Read/WritePump, & Multi-Room', link: '/blog/websocket-go-03-arsitektur-hub-room-broadcast-concurrency' },
+                { text: '04. Ping/Pong, Auth Aman, & Reconnect', link: '/blog/websocket-go-04-heartbeat-ping-pong-reconnect-auth' },
+                { text: '05. Scaling Redis Pub/Sub & Nginx Docker', link: '/blog/websocket-go-05-scaling-horizontal-redis-pubsub' },
+                { text: '06. httptest, Load Test k6, & Shutdown', link: '/blog/websocket-go-06-testing-loadtest-k6-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar GraphQL (Golang gqlgen)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan GraphQL vs REST & SDL', link: '/blog/graphql-go-01-pengenalan-vs-rest-sdl-dasar' },
+                { text: '02. Setup gqlgen Schema-First & Playground', link: '/blog/graphql-go-02-setup-golang-gqlgen-schema-first' },
+                { text: '03. Cursor Pagination & Structured Errors', link: '/blog/graphql-go-03-query-mutation-pagination-error' },
+                { text: '04. Solusi N+1 Query dengan DataLoader', link: '/blog/graphql-go-04-n-plus-one-dataloader-optimasi' },
+                { text: '05. Auth HttpOnly Cookie & @auth Directive', link: '/blog/graphql-go-05-auth-directives-httponly-cookie' },
+                { text: '06. Real-Time Subscriptions (WebSocket)', link: '/blog/graphql-go-06-subscriptions-realtime-websocket' },
+                { text: '07. Complexity Limit, APQ, & Testing', link: '/blog/graphql-go-07-keamanan-complexity-testing-produksi' }
+              ]
+            },
+            {
+              text: 'Belajar gRPC (Golang & Protobuf)',
+              collapsed: true,
+              items: [
+                { text: '01. gRPC, HTTP/2, & Protobuf vs REST', link: '/blog/grpc-go-01-pengenalan-http2-protobuf-vs-rest' },
+                { text: '02. Protobuf v3, protoc, & Go Codegen', link: '/blog/grpc-go-02-protobuf-v3-setup-protoc-golang' },
+                { text: '03. Unary RPC CRUD, Status, & Deadlines', link: '/blog/grpc-go-03-implementasi-unary-rpc-crud-golang' },
+                { text: '04. Server, Client Upload, & Bidi Streaming', link: '/blog/grpc-go-04-streaming-rpc-server-client-bidi' },
+                { text: '05. Interceptors, JWT Metadata, & mTLS', link: '/blog/grpc-go-05-interceptors-metadata-auth-tls' },
+                { text: '06. grpc-gateway, Health, & Reflection', link: '/blog/grpc-go-06-grpc-gateway-healthcheck-reflection-docker' },
+                { text: '07. bufconn Test, k6 Load Test, & L7 LB', link: '/blog/grpc-go-07-testing-bufconn-loadtest-k6-tuning' }
+              ]
+            },
+            {
+              text: 'Belajar Blockchain & Web3',
+              collapsed: true,
+              items: [
+                { text: '01. Kriptografi, Hash, ECDSA, & Merkle Tree', link: '/blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle' },
+                { text: '02. Konsensus PoW vs PoS, Fork, & Finality', link: '/blog/blockchain-dasar-02-konsensus-pow-pos-fork-finality' },
+                { text: '03. Praktek: Mini Blockchain + PoW di Go', link: '/blog/blockchain-dasar-03-praktek-bangun-mini-blockchain-go' },
+                { text: '04. Ethereum EVM, Gas, ABI, & Solidity', link: '/blog/blockchain-dasar-04-ethereum-evm-account-gas-smart-contract' },
+                { text: '05. Foundry, OpenZeppelin, Escrow, & Fuzz', link: '/blog/blockchain-dasar-05-praktek-smart-contract-foundry-erc20-nft' },
+                { text: '06. Security Audit: Reentrancy & Slither', link: '/blog/blockchain-dasar-06-keamanan-smart-contract-audit-reentrancy' },
+                { text: '07. Fullstack dApp: viem & Go Indexer', link: '/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer' },
+                { text: '08. Layer-2 Rollups, ERC-4337, & Mainnet', link: '/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi' }
               ]
             },
             // Tambahkan grup artikel lain di sini bila diperlukan.
@@ -289,7 +401,7 @@ export default defineConfig({
           '/en/blog/': [
             {
               text: 'Learning Go from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Getting Started with Go', link: '/en/blog/golang-dasar-01-pengenalan' },
                 { text: '02. Variables, Types, and Constants', link: '/en/blog/golang-dasar-02-variabel-tipe-data' },
@@ -311,7 +423,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Docker from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Docker Basics', link: '/en/blog/docker-dasar-01-pengenalan' },
                 { text: '02. Images and Containers', link: '/en/blog/docker-dasar-02-image-container' },
@@ -325,7 +437,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Kubernetes from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Kubernetes Basics', link: '/en/blog/kubernetes-dasar-01-pengenalan' },
                 { text: '02. Pods and Basic Kubectl', link: '/en/blog/kubernetes-dasar-02-pod-kubectl' },
@@ -339,7 +451,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Rust from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Rust Basics', link: '/en/blog/rust-dasar-01-pengenalan' },
                 { text: '02. Variables, Types, and Control Flow', link: '/en/blog/rust-dasar-02-variabel-tipe-control-flow' },
@@ -353,7 +465,7 @@ export default defineConfig({
             },
             {
               text: 'Learning ReactTS from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Getting Started with ReactTS', link: '/en/blog/reactts-dasar-01-pengenalan' },
                 { text: '02. Props and Component Composition', link: '/en/blog/reactts-dasar-02-props-komponen' },
@@ -371,7 +483,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Flutter from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Getting Started with Flutter', link: '/en/blog/flutter-dasar-01-pengenalan' },
                 { text: '02. Dart Basics & Widget Tree', link: '/en/blog/flutter-dasar-02-dart-widget-dasar' },
@@ -389,7 +501,7 @@ export default defineConfig({
             },
             {
               text: 'Kotlin & Jetpack Compose',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Getting Started & Android Studio', link: '/en/blog/compose-dasar-01-pengenalan' },
                 { text: '02. Kotlin Essentials & @Composable', link: '/en/blog/compose-dasar-02-kotlin-dasar-composable' },
@@ -407,7 +519,7 @@ export default defineConfig({
             },
             {
               text: 'React Native (Expo + Go API)',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Expo Setup & Core Components', link: '/en/blog/react-native-dasar-01-pengenalan-setup' },
                 { text: '02. Expo Router, Forms, & FlatList', link: '/en/blog/react-native-dasar-02-navigasi-layout-list' },
@@ -421,7 +533,7 @@ export default defineConfig({
             },
             {
               text: 'Learning RabbitMQ from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Basics & Docker Compose Setup', link: '/en/blog/rabbitmq-dasar-01-pengenalan-docker-compose' },
                 { text: '02. Producers, Consumers, & Work Queues', link: '/en/blog/rabbitmq-dasar-02-producer-consumer-work-queue' },
@@ -435,7 +547,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Redis from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Basics & Docker Compose Setup', link: '/en/blog/redis-dasar-01-pengenalan-docker-compose' },
                 { text: '02. Core Redis Data Structures', link: '/en/blog/redis-dasar-02-struktur-data-inti' },
@@ -449,7 +561,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Apache Kafka from Scratch',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. KRaft Mode & Docker Compose Setup', link: '/en/blog/kafka-dasar-01-pengenalan-kraft-docker-compose' },
                 { text: '02. Topics, Partitions, & Consumer Groups', link: '/en/blog/kafka-dasar-02-topic-partition-offset-consumer-group' },
@@ -463,7 +575,7 @@ export default defineConfig({
             },
             {
               text: 'Learning PostgreSQL (Docker)',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Docker Compose Setup, psql, & Adminer', link: '/en/blog/postgres-dasar-01-pengenalan-docker-compose' },
                 { text: '02. Schema, Modern Data Types, & Constraints', link: '/en/blog/postgres-dasar-02-schema-tipe-data-constraints' },
@@ -477,7 +589,7 @@ export default defineConfig({
             },
             {
               text: 'Learning MongoDB (Docker)',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. BSON & Docker Compose Setup', link: '/en/blog/mongodb-dasar-01-pengenalan-docker-compose' },
                 { text: '02. CRUD & Query Operators', link: '/en/blog/mongodb-dasar-02-crud-query-operators' },
@@ -491,7 +603,7 @@ export default defineConfig({
             },
             {
               text: 'Learning Tailwind CSS v4',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: '01. Oxide Engine & Vite Setup', link: '/en/blog/tailwind4-dasar-01-pengenalan-setup-vite' },
                 { text: '02. Box Model, Spacing, & Overflow Lab', link: '/en/blog/tailwind4-dasar-02-ngulik-box-model-spacing-sizing' },
@@ -505,6 +617,118 @@ export default defineConfig({
                 { text: '10. Modern Forms, Switches, & CSS Validation', link: '/en/blog/tailwind4-dasar-10-ngulik-form-input-switch-validasi' },
                 { text: '11. Case Study: SaaS Analytics Dashboard', link: '/en/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard' },
                 { text: '12. Modal, Toast, Accessibility, & Production', link: '/en/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi' }
+              ]
+            },
+            {
+              text: 'Learning Grafana k6 (Load Testing)',
+              collapsed: true,
+              items: [
+                { text: '01. Architecture, Setup, & Lifecycle', link: '/en/blog/k6-dasar-01-pengenalan-arsitektur-setup' },
+                { text: '02. HTTP, Multipart, Checks, & Thresholds', link: '/en/blog/k6-dasar-02-http-requests-checks-thresholds' },
+                { text: '03. SharedArray, CSV/JSON, & k6/execution', link: '/en/blog/k6-dasar-03-test-data-sharedarray-csv-faker-env' },
+                { text: '04. Scenarios, Open Model, & 6 Test Types', link: '/en/blog/k6-dasar-04-scenarios-executors-load-profiles' },
+                { text: '05. Custom Metrics, http.url, & TypeScript', link: '/en/blog/k6-dasar-05-custom-metrics-groups-tags-modular' },
+                { text: '06. JWT/Cookie Auth, WebSocket, & gRPC', link: '/en/blog/k6-dasar-06-auth-jwt-cookie-websocket-grpc' },
+                { text: '07. k6 Browser & Hybrid Core Web Vitals', link: '/en/blog/k6-dasar-07-browser-testing-hybrid-core-web-vitals' },
+                { text: '08. Web Dashboard, Prometheus, & Grafana', link: '/en/blog/k6-dasar-08-observability-grafana-prometheus-influxdb' },
+                { text: '09. E2E REST API Practice & Bottlenecks', link: '/en/blog/k6-dasar-09-studi-kasus-praktek-asli-rest-api' },
+                { text: '10. GitHub Actions CI/CD & k6 Operator K8s', link: '/en/blog/k6-dasar-10-cicd-github-actions-distributed-tuning' }
+              ]
+            },
+            {
+              text: 'Learning Vue 3 + TypeScript',
+              collapsed: true,
+              items: [
+                { text: '01. Vue 3 Intro, Vite Setup, & SFC', link: '/en/blog/vue-dasar-01-pengenalan-setup-sfc' },
+                { text: '02. Reactivity: ref, computed, & watch', link: '/en/blog/vue-dasar-02-reactivity-ref-reactive-computed' },
+                { text: '03. Directives (v-if, v-for) & v-model', link: '/en/blog/vue-dasar-03-template-directives-form-vmodel' },
+                { text: '04. Props, Emits, defineModel, & Slots', link: '/en/blog/vue-dasar-04-komponen-props-emits-slots-vmodel' },
+                { text: '05. Lifecycle, useTemplateRef, & Composables', link: '/en/blog/vue-dasar-05-lifecycle-template-refs-composables' },
+                { text: '06. Vue Router 4 & Navigation Guards', link: '/en/blog/vue-dasar-06-vue-router-navigation-guards' },
+                { text: '07. State Management with Pinia', link: '/en/blog/vue-dasar-07-state-management-pinia' },
+                { text: '08. Vitest Testing, Teleport, & Build', link: '/en/blog/vue-dasar-08-testing-vitest-optimasi-build' },
+                { text: '09. Go API: Axios & HttpOnly Cookies', link: '/en/blog/vue-dasar-09-integrasi-api-go-axios-cookie' },
+                { text: '10. Auth Flow: Pinia, Hydration, & Guards', link: '/en/blog/vue-dasar-10-auth-flow-pinia-router-guard' },
+                { text: '11. Profile Update & Avatar Image CRUD', link: '/en/blog/vue-dasar-11-profile-avatar-multipart-upload' },
+                { text: '12. Case Study: Optimistic Todo CRUD', link: '/en/blog/vue-dasar-12-crud-todo-fullstack-ux' }
+              ]
+            },
+            {
+              text: 'Learning Big O Notation',
+              collapsed: true,
+              items: [
+                { text: '01. Intuition & 4 Simplification Rules', link: '/en/blog/bigo-dasar-01-pengenalan-intuisi-aturan-dasar' },
+                { text: '02. All 7 Time Complexity Classes', link: '/en/blog/bigo-dasar-02-kelas-kompleksitas-waktu-dengan-kode' },
+                { text: '03. Space Complexity, Call Stack, & Tradeoffs', link: '/en/blog/bigo-dasar-03-space-complexity-call-stack-tradeoff' },
+                { text: '04. Data Structure Cheat Sheet & Traps', link: '/en/blog/bigo-dasar-04-kompleksitas-struktur-data-cheatsheet' },
+                { text: '05. 5 Patterns: From O(n^2) to O(n)', link: '/en/blog/bigo-dasar-05-pola-optimasi-algoritma-praktis' },
+                { text: '06. Production Practice, Benchmarks, & DB', link: '/en/blog/bigo-dasar-06-praktek-asli-produksi-benchmark-db' }
+              ]
+            },
+            {
+              text: 'AI Engineering & Agent Skills',
+              collapsed: true,
+              items: [
+                { text: '01. Pro Vibecoding & Context Engineering', link: '/en/blog/ai-dev-01-mindset-vibecoding-profesional-vs-slop' },
+                { text: '02. Designing: Spec Interview, PRD, Mermaid, ADR', link: '/en/blog/ai-dev-02-merancang-aplikasi-prd-arsitektur-mermaid' },
+                { text: '03. SKILL.md, AGENTS.md, MCP, & Hooks', link: '/en/blog/ai-dev-03-membangun-skill-ai-rules-mcp-hooks' },
+                { text: '04. Building Fullstack: Vertical Slices & Diffs', link: '/en/blog/ai-dev-04-membangun-aplikasi-fullstack-vertical-slice' },
+                { text: '05. Debugging, Testing (Unit/k6), & Security Audit', link: '/en/blog/ai-dev-05-debugging-testing-security-audit-ai' },
+                { text: '06. Reports: Sprint, Release Notes, Benchmark, RCA', link: '/en/blog/ai-dev-06-membuat-report-dokumentasi-postmortem' },
+                { text: '07. Git, PR Review, CI, & Multi-Agent Workflows', link: '/en/blog/ai-dev-07-otomasi-workflow-git-pr-ci-agent' },
+                { text: '08. Copy-Paste .agents/ Team Playbook Starter Kit', link: '/en/blog/ai-dev-08-praktek-asli-playbook-starter-kit-tim' }
+              ]
+            },
+            {
+              text: 'WebSockets with Golang',
+              collapsed: true,
+              items: [
+                { text: '01. WebSocket vs HTTP, Polling, & SSE', link: '/en/blog/websocket-go-01-pengenalan-vs-http-polling-sse' },
+                { text: '02. Go Practice: Upgrade & Echo Server', link: '/en/blog/websocket-go-02-setup-golang-echo-server' },
+                { text: '03. Hub, Read/WritePump, & Multi-Room', link: '/en/blog/websocket-go-03-arsitektur-hub-room-broadcast-concurrency' },
+                { text: '04. Ping/Pong, Secure Auth, & Reconnect', link: '/en/blog/websocket-go-04-heartbeat-ping-pong-reconnect-auth' },
+                { text: '05. Scaling Redis Pub/Sub & Nginx Docker', link: '/en/blog/websocket-go-05-scaling-horizontal-redis-pubsub' },
+                { text: '06. httptest, k6 Load Test, & Shutdown', link: '/en/blog/websocket-go-06-testing-loadtest-k6-monitoring-produksi' }
+              ]
+            },
+            {
+              text: 'GraphQL with Golang (gqlgen)',
+              collapsed: true,
+              items: [
+                { text: '01. GraphQL vs REST & SDL Basics', link: '/en/blog/graphql-go-01-pengenalan-vs-rest-sdl-dasar' },
+                { text: '02. gqlgen Schema-First & Playground', link: '/en/blog/graphql-go-02-setup-golang-gqlgen-schema-first' },
+                { text: '03. Cursor Pagination & Structured Errors', link: '/en/blog/graphql-go-03-query-mutation-pagination-error' },
+                { text: '04. Solving N+1 Queries with DataLoader', link: '/en/blog/graphql-go-04-n-plus-one-dataloader-optimasi' },
+                { text: '05. HttpOnly Cookie Auth & @auth Directive', link: '/en/blog/graphql-go-05-auth-directives-httponly-cookie' },
+                { text: '06. Real-Time Subscriptions (WebSocket)', link: '/en/blog/graphql-go-06-subscriptions-realtime-websocket' },
+                { text: '07. Complexity Limits, APQ, & Testing', link: '/en/blog/graphql-go-07-keamanan-complexity-testing-produksi' }
+              ]
+            },
+            {
+              text: 'gRPC with Golang (Protobuf)',
+              collapsed: true,
+              items: [
+                { text: '01. gRPC, HTTP/2, & Protobuf vs REST', link: '/en/blog/grpc-go-01-pengenalan-http2-protobuf-vs-rest' },
+                { text: '02. Protobuf v3, protoc, & Go Codegen', link: '/en/blog/grpc-go-02-protobuf-v3-setup-protoc-golang' },
+                { text: '03. Unary RPC CRUD, Status, & Deadlines', link: '/en/blog/grpc-go-03-implementasi-unary-rpc-crud-golang' },
+                { text: '04. Server, Client Upload, & Bidi Streaming', link: '/en/blog/grpc-go-04-streaming-rpc-server-client-bidi' },
+                { text: '05. Interceptors, JWT Metadata, & mTLS', link: '/en/blog/grpc-go-05-interceptors-metadata-auth-tls' },
+                { text: '06. grpc-gateway, Health, & Reflection', link: '/en/blog/grpc-go-06-grpc-gateway-healthcheck-reflection-docker' },
+                { text: '07. bufconn Tests, k6 Load Test, & L7 LB', link: '/en/blog/grpc-go-07-testing-bufconn-loadtest-k6-tuning' }
+              ]
+            },
+            {
+              text: 'Blockchain & Web3 Engineering',
+              collapsed: true,
+              items: [
+                { text: '01. Cryptography, Hashes, ECDSA, & Merkle', link: '/en/blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle' },
+                { text: '02. PoW vs PoS Consensus, Forks, & Finality', link: '/en/blog/blockchain-dasar-02-konsensus-pow-pos-fork-finality' },
+                { text: '03. Practice: Mini Blockchain + PoW in Go', link: '/en/blog/blockchain-dasar-03-praktek-bangun-mini-blockchain-go' },
+                { text: '04. Ethereum EVM, Gas, ABI, & Solidity', link: '/en/blog/blockchain-dasar-04-ethereum-evm-account-gas-smart-contract' },
+                { text: '05. Foundry, OpenZeppelin, Escrow, & Fuzz', link: '/en/blog/blockchain-dasar-05-praktek-smart-contract-foundry-erc20-nft' },
+                { text: '06. Security Audit: Reentrancy & Slither', link: '/en/blog/blockchain-dasar-06-keamanan-smart-contract-audit-reentrancy' },
+                { text: '07. Fullstack dApp: viem & Go Indexer', link: '/en/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer' },
+                { text: '08. Layer-2 Rollups, ERC-4337, & Mainnet', link: '/en/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi' }
               ]
             },
             // Add other article groups here if needed.

@@ -1,0 +1,298 @@
+---
+title: "Fullstack Case Study: Protected Todo CRUD, Filter/Pagination, Optimistic Toggle, & Toast UX"
+---
+
+# Fullstack Case Study: Protected Todo CRUD, Filter/Pagination, Optimistic Toggle, & Toast UX
+
+In this final part we bring together every skill from parts 01 through 11 into a snappy **Fullstack Todo CRUD** feature complete with **Optimistic UI Updates + Automatic Rollback**, debounced search (`useDebounce`), pagination, and a global **Toast Notification stack via `<Teleport to="body">`**!
+
+## 1. Todo API Service (`src/services/todoService.ts`)
+
+```ts
+// src/services/todoService.ts
+import { api } from './api'
+
+export interface Todo {
+  id: string
+  title: string
+  description: string
+  completed: boolean
+  created_at: string
+}
+
+export interface TodoListResponse {
+  data: Todo[]
+  meta: {
+    page: number
+    limit: number
+    total: number
+    total_pages: number
+  }
+}
+
+export const todoService = {
+  async list(params: { page?: number; limit?: number; search?: string; completed?: string }) {
+    const { data } = await api.get<TodoListResponse>('/todos', { params })
+    return data
+  },
+  async create(payload: { title: string; description?: string }): Promise<Todo> {
+    const { data } = await api.post<{ data: Todo }>('/todos', payload)
+    return data.data
+  },
+  async update(id: string, payload: Partial<Pick<Todo, 'title' | 'description' | 'completed'>>): Promise<Todo> {
+    const { data } = await api.put<{ data: Todo }>(`/todos/${id}`, payload)
+    return data.data
+  },
+  async remove(id: string): Promise<void> {
+    await api.delete(`/todos/${id}`)
+  },
+}
+```
+
+## 2. Pinia Todo Store with Optimistic Toggle + Rollback (`src/stores/useTodoStore.ts`)
+
+When a user clicks a checkbox, do not make them wait 300ms for a spinner! Flip the state **immediately (optimistically)**, send `PUT /todos/:id` in the background, and **roll back automatically** with an error Toast if the server rejects it!
+
+```ts
+// src/stores/useTodoStore.ts
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+import { todoService, type Todo } from '@/services/todoService'
+import { useNotificationStore } from './useNotificationStore'
+import { getApiErrorMessage } from '@/services/errorHelper'
+
+export const useTodoStore = defineStore('todo', () => {
+  const toast = useNotificationStore()
+
+  const items = ref<Todo[]>([])
+  const page = ref(1)
+  const totalPages = ref(1)
+  const isLoading = ref(false)
+
+  async function fetchTodos(filters: { page?: number; search?: string; status?: 'all' | 'active' | 'done' }) {
+    isLoading.value = true
+    try {
+      const completedParam =
+        filters.status === 'done' ? 'true' : filters.status === 'active' ? 'false' : undefined
+      const res = await todoService.list({
+        page: filters.page ?? page.value,
+        limit: 10,
+        search: filters.search || undefined,
+        completed: completedParam,
+      })
+      items.value = res.data
+      page.value = res.meta.page
+      totalPages.value = Math.max(1, res.meta.total_pages)
+    } catch (err) {
+      toast.push(getApiErrorMessage(err, 'Failed to load tasks'), 'error')
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function addTodo(title: string, description = '') {
+    const created = await todoService.create({ title, description })
+    items.value.unshift(created)
+    toast.push('New task added!', 'success')
+  }
+
+  async function toggleTodo(id: string) {
+    const target = items.value.find((t) => t.id === id)
+    if (!target) return
+
+    const previousState = target.completed
+    // 1. Optimistic UI update: instant 0ms feedback!
+    target.completed = !previousState
+
+    try {
+      await todoService.update(id, { completed: target.completed })
+    } catch (err) {
+      // 2. Automatic rollback on network/server failure!
+      target.completed = previousState
+      toast.push(getApiErrorMessage(err, 'Failed to update task'), 'error')
+    }
+  }
+
+  async function removeTodo(id: string) {
+    const snapshot = [...items.value]
+    items.value = items.value.filter((t) => t.id !== id)
+    try {
+      await todoService.remove(id)
+      toast.push('Task deleted.', 'info')
+    } catch (err) {
+      items.value = snapshot
+      toast.push(getApiErrorMessage(err, 'Failed to delete task'), 'error')
+    }
+  }
+
+  return { items, page, totalPages, isLoading, fetchTodos, addTodo, toggleTodo, removeTodo }
+})
+```
+
+## 3. Fullstack Todos Page (`src/views/TodosView.vue`)
+
+```vue
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useTodoStore } from '@/stores/useTodoStore'
+import { useDebounce } from '@/composables/useDebounce'
+import TodoItemCard from '@/components/TodoItemCard.vue'
+
+const todoStore = useTodoStore()
+const { items, page, totalPages, isLoading } = storeToRefs(todoStore)
+
+const newTitle = ref('')
+const searchInput = ref('')
+const statusFilter = ref<'all' | 'active' | 'done'>('all')
+const isCreating = ref(false)
+
+const debouncedSearch = useDebounce(searchInput, 350)
+
+// Reset back to page 1 whenever search keyword or status filter changes
+watch([debouncedSearch, statusFilter], () => {
+  page.value = 1
+  todoStore.fetchTodos({ page: 1, search: debouncedSearch.value, status: statusFilter.value })
+}, { immediate: true })
+
+function goToPage(nextPage: number) {
+  if (nextPage < 1 || nextPage > totalPages.value) return
+  page.value = nextPage
+  todoStore.fetchTodos({ page: nextPage, search: debouncedSearch.value, status: statusFilter.value })
+}
+
+async function handleCreate() {
+  if (!newTitle.value.trim()) return
+  isCreating.value = true
+  try {
+    await todoStore.addTodo(newTitle.value.trim())
+    newTitle.value = ''
+  } finally {
+    isCreating.value = false
+  }
+}
+</script>
+
+<template>
+  <section class="todos-page">
+    <header class="todos-header">
+      <h1>My Tasks</h1>
+      <div class="filters">
+        <input v-model="searchInput" type="search" placeholder="Search tasks..." />
+        <select v-model="statusFilter">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+    </header>
+
+    <form class="create-form" @submit.prevent="handleCreate">
+      <input
+        v-model.trim="newTitle"
+        type="text"
+        placeholder="Write a new task and press Enter..."
+        required
+      />
+      <button type="submit" :disabled="isCreating">
+        {{ isCreating ? 'Adding...' : 'Add' }}
+      </button>
+    </form>
+
+    <p v-if="isLoading">Loading tasks...</p>
+    <p v-else-if="items.length === 0">No tasks match your current filter.</p>
+
+    <div v-else class="todo-list">
+      <TodoItemCard
+        v-for="todo in items"
+        :key="todo.id"
+        :todo="todo"
+        @toggle="todoStore.toggleTodo"
+        @remove="todoStore.removeTodo"
+      />
+    </div>
+
+    <nav class="pagination" aria-label="Pagination">
+      <button type="button" :disabled="page <= 1" @click="goToPage(page - 1)">Previous</button>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+      <button type="button" :disabled="page >= totalPages" @click="goToPage(page + 1)">Next</button>
+    </nav>
+  </section>
+</template>
+```
+
+## 4. Global Toast Container via `<Teleport to="body">` (`src/components/ToastContainer.vue`)
+
+Mount `<ToastContainer />` once in `App.vue` so any view or store can trigger accessible notifications globally:
+
+```vue
+<script setup lang="ts">
+import { storeToRefs } from 'pinia'
+import { useNotificationStore } from '@/stores/useNotificationStore'
+
+const notificationStore = useNotificationStore()
+const { toasts } = storeToRefs(notificationStore)
+</script>
+
+<template>
+  <Teleport to="body">
+    <div class="toast-stack" aria-live="polite">
+      <div
+        v-for="toast in toasts"
+        :key="toast.id"
+        :class="['toast', `toast-${toast.type}`]"
+        @click="notificationStore.dismiss(toast.id)"
+      >
+        {{ toast.text }}
+      </div>
+    </div>
+  </Teleport>
+</template>
+```
+
+## Official Documentation References
+
+- [Vue 3 Production Deployment & Checklist](https://vuejs.org/guide/best-practices/production-deployment.html)
+- [Vue 3 Accessibility & ARIA Live Regions](https://vuejs.org/guide/best-practices/accessibility.html)
+
+## Challenges
+
+### Challenge 1: Why Reset `page.value = 1` Whenever `debouncedSearch` Changes?
+
+What UX bug happens if a user is viewing page `5` and searches for a keyword that only has `3` matching tasks on page `1` without resetting `page.value = 1`?
+
+<details>
+<summary>Show solution</summary>
+
+The app would fetch `GET /todos?page=5&search=keyword` and receive an **empty `[]` list**, tricking the user into thinking no tasks exist even though matches sit on page 1! Resetting `page.value = 1` on filter/search changes guarantees results always start on page 1.
+
+</details>
+
+### Challenge 2: Add a Confirmation Prompt Before Deleting a Task
+
+How do you add a quick confirmation safeguard before invoking `todoStore.removeTodo(id)`?
+
+<details>
+<summary>Show solution</summary>
+
+Create a small wrapper handler in `TodosView.vue` (or wire it to `BaseModal` from part 08):
+
+```ts
+async function confirmRemove(id: string) {
+  if (!window.confirm('Are you sure you want to delete this task?')) return
+  await todoStore.removeTodo(id)
+}
+```
+
+Then replace `@remove="todoStore.removeTodo"` with `@remove="confirmRemove"`.
+
+</details>
+
+## Series Wrap-Up
+
+Congratulations! You have completed all 12 parts of **Learning Vue 3 + TypeScript Zero to Hero & Fullstack Go Integration**:
+- **Modern Vue 3 Foundations**: `<script setup lang="ts">`, `ref`/`computed`/`watch`, Directives & `v-model`, Typed `defineProps`/`defineEmits`/`defineModel`/Slots, Lifecycle + `useTemplateRef` + Composables (`use*`).
+- **App Architecture & Quality**: Vue Router 4 + Navigation Guards, Pinia Setup Stores + `storeToRefs`, Vitest + Vue Test Utils, `<Teleport>`/`<Transition>`, and Vite optimization.
+- **Secure Fullstack Integration**: Axios `withCredentials` **`HttpOnly` Cookies** + Refresh Queue, Session Hydration, Multipart Avatar Upload + Live Preview, and Todo CRUD with Optimistic Updates + Debounced Search.
+
+Back to [Blog Index](/en/blog/).

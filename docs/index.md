@@ -130,6 +130,38 @@ experience:
 #     demo: https://contoh.com
 
 articles:
+  - meta: 8 Bagian · Web3 & Distributed
+    title: Belajar Blockchain & Web3 Engineering Zero to Hero
+    link: /blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle
+    desc: "Kriptografi & Merkle Tree, PoW vs PoS, praktek Mini Blockchain di Go, EVM & Solidity, Foundry + OpenZeppelin + Fuzz Test, Audit Reentrancy & Slither, Fullstack viem + Go Indexer, & L2 Rollups."
+  - meta: 7 Bagian · Backend
+    title: Belajar gRPC Zero to Hero & Implementasi Golang (Protobuf & HTTP/2)
+    link: /blog/grpc-go-01-pengenalan-http2-protobuf-vs-rest
+    desc: "HTTP/2 & Protobuf vs REST/GraphQL, proto3 + protoc codegen, Unary CRUD + Deadlines, 3 mode Streaming, Interceptors & mTLS, grpc-gateway + Health Check, hingga bufconn test, k6, & L7 Load Balancing."
+  - meta: 7 Bagian · Backend
+    title: Belajar GraphQL Zero to Hero & Implementasi Golang (gqlgen)
+    link: /blog/graphql-go-01-pengenalan-vs-rest-sdl-dasar
+    desc: "GraphQL vs REST/gRPC, SDL, gqlgen schema-first codegen, Relay Cursor Pagination, solusi N+1 Query dengan DataLoader, Auth HttpOnly Cookie + @auth Directive, Subscriptions WebSocket, & Complexity Limit."
+  - meta: 6 Bagian · Backend
+    title: Belajar WebSocket & Real-Time Architecture dengan Golang
+    link: /blog/websocket-go-01-pengenalan-vs-http-polling-sse
+    desc: "Perbedaan WebSocket vs HTTP/Polling/SSE, Handshake 101, praktek Go (gorilla/websocket), pola Hub Multi-Room, Heartbeat Ping/Pong, Auth HttpOnly Cookie/Ticket, Redis Pub/Sub + Nginx, & load test k6."
+  - meta: 8 Bagian · AI Engineering
+    title: AI Engineering & Agent Skills untuk Developer di Era Vibecoding
+    link: /blog/ai-dev-01-mindset-vibecoding-profesional-vs-slop
+    desc: "Panduan praktis AI untuk developer: Context Engineering, merancang PRD/Mermaid/ADR, membangun SKILL.md/AGENTS.md/MCP, Vertical Slice, Debugging & Security Audit, membuat Sprint/RCA Report, & Starter Kit .agents/."
+  - meta: 6 Bagian · Fundamental
+    title: Belajar Big O Notation dari Dasar sampai Praktek Asli
+    link: /blog/bigo-dasar-01-pengenalan-intuisi-aturan-dasar
+    desc: "Intuisi & 4 aturan Big O, 7 kelas Time Complexity, Space Complexity & Call Stack, cheat sheet Struktur Data, 5 pola optimasi O(n^2) ke O(n), hingga benchmark live, N+1 query, & B-Tree index."
+  - meta: 12 Bagian · Frontend
+    title: Belajar Vue 3 + TypeScript Zero to Hero hingga Integrasi Fullstack Go API
+    link: /blog/vue-dasar-01-pengenalan-setup-sfc
+    desc: "Panduan modern Vue 3 Composition API + TypeScript: Reactivity, defineModel, Composables, Vue Router 4, Pinia, Vitest, hingga integrasi API Go dengan HttpOnly Cookie, Avatar Upload, & Todo CRUD."
+  - meta: 10 Bagian · Performance
+    title: Belajar Grafana k6 Zero to Hero & Praktek Asli Load Testing
+    link: /blog/k6-dasar-01-pengenalan-arsitektur-setup
+    desc: "Panduan lengkap k6 dari nol hingga produksi: Lifecycle, HTTP/Multipart, Thresholds, SharedArray, Open Model RPS, Auth JWT/WS/gRPC, Browser Hybrid, Prometheus+Grafana, praktek E2E REST API, & CI/CD K8s."
   - meta: 12 Bagian · Frontend
     title: Belajar Tailwind CSS v4 Zero to Hero & Studi Kasus SaaS Dashboard
     link: /blog/tailwind4-dasar-01-pengenalan-setup-vite

@@ -212,6 +212,110 @@ Seri dua belas bagian *learning by doing* lengkap dengan **playground interaktif
 - [11. Studi Kasus Nyata: Membangun SaaS Analytics Dashboard Responsif dengan Tailwind CSS v4](/blog/tailwind4-dasar-11-studi-kasus-saas-dashboard)
 - [12. Komponen Interaktif (Modal & Toast), Debugging, Aksesibilitas, dan Optimasi Produksi](/blog/tailwind4-dasar-12-komponen-interaktif-aksesibilitas-produksi)
 
+## Seri: Belajar Grafana k6 Zero to Hero & Praktek Asli Load Testing
+
+Seri sepuluh bagian lengkap untuk menguasai **Grafana k6** dari fondasi hingga praktik produksi: arsitektur Go+Sobek & 4 fase Test Lifecycle, HTTP lengkap (GET/POST/PUT/DELETE/Batch/Multipart Upload), `check()` & `thresholds` (SLO/SLA), manajemen data `SharedArray` + `k6/execution`, Open vs Closed Model Executors (`ramping-arrival-rate`) & 6 tipe Load Test (Smoke, Load, Stress, Spike, Soak, Breakpoint), Custom Metrics (`Trend`/`Rate`/`Counter`/`Gauge`) & anti-High Cardinality `http.url`, Auth JWT/HttpOnly Cookie + WebSocket + gRPC, Browser & Hybrid Testing (`k6/browser` + Core Web Vitals), Real-Time Observability (Web Dashboard + Docker Prometheus & Grafana + HTML Report), studi kasus praktek asli REST API E2E + diagnosis bottleneck *Before vs After*, hingga CI/CD GitHub Actions, `xk6`, dan Kubernetes k6 Operator.
+
+- [01. Pengenalan Grafana k6: Arsitektur, Instalasi (Native & Docker), Test Lifecycle, dan Script Pertama](/blog/k6-dasar-01-pengenalan-arsitektur-setup)
+- [02. HTTP Requests Lengkap (GET, POST, PUT, DELETE, Multipart Upload), Checks, dan Thresholds (SLO/SLA)](/blog/k6-dasar-02-http-requests-checks-thresholds)
+- [03. Manajemen Data Uji Nyata: SharedArray, CSV/JSON, Parameterisasi Unik per VU, dan Environment Variables](/blog/k6-dasar-03-test-data-sharedarray-csv-faker-env)
+- [04. Scenarios, Executors, dan 6 Tipe Load Test (Smoke, Load, Stress, Spike, Soak, Breakpoint)](/blog/k6-dasar-04-scenarios-executors-load-profiles)
+- [05. Custom Metrics (Trend, Rate, Counter, Gauge), Groups, Tags, dan Struktur Proyek Modular](/blog/k6-dasar-05-custom-metrics-groups-tags-modular)
+- [06. Menguji Auth (JWT + Auto Refresh & HttpOnly Cookie), WebSocket, dan gRPC di k6](/blog/k6-dasar-06-auth-jwt-cookie-websocket-grpc)
+- [07. k6 Browser Testing & Hybrid Performance Testing (Backend Load + Frontend Core Web Vitals)](/blog/k6-dasar-07-browser-testing-hybrid-core-web-vitals)
+- [08. Real-Time Observability: Web Dashboard Bawaan, Docker Compose Prometheus + Grafana, dan HTML Report](/blog/k6-dasar-08-observability-grafana-prometheus-influxdb)
+- [09. Praktek Asli End-to-End: Load Testing REST API Nyata (Auth JWT, CRUD Todo, Upload Avatar, & Analisis Bottleneck)](/blog/k6-dasar-09-studi-kasus-praktek-asli-rest-api)
+- [10. CI/CD Regression Gate (GitHub Actions), Distributed Execution (k6 Operator Kubernetes), & Troubleshooting Produksi](/blog/k6-dasar-10-cicd-github-actions-distributed-tuning)
+
+## Seri: Belajar Vue 3 + TypeScript Zero to Hero hingga Integrasi Fullstack Go API
+
+Seri dua belas bagian modern menggunakan **Vue 3 Composition API (`<script setup lang="ts">`)**: setup `create-vue` + Vite, reactivity mendalam (`ref`/`reactive`/`computed`/`watch`/`onWatcherCleanup`), template directives & `v-model`, typed `defineProps`/`defineEmits`/`defineModel()` & Slots, lifecycle & reusable Composables (`useTemplateRef`, `useDebounce`), Vue Router 4 + Navigation Guards, Pinia Setup Stores + `storeToRefs`, testing Vitest + `@vue/test-utils` & `<Teleport>`, hingga integrasi penuh ke **Go Clean Architecture REST API** memakai **HttpOnly Cookie** (`withCredentials: true` + Refresh Queue), Session Hydration, Upload Multipart Avatar, dan CRUD Todo dengan Optimistic Update.
+
+- [01. Pengenalan Vue 3, Arsitektur Reaktivitas, Setup Vite + TypeScript, dan Single File Component (SFC)](/blog/vue-dasar-01-pengenalan-setup-sfc)
+- [02. Reactivity Mendalam: ref, reactive, computed, watch, dan watchEffect](/blog/vue-dasar-02-reactivity-ref-reactive-computed)
+- [03. Template Directives (v-if, v-show, v-for), Event Modifiers, dan Form Binding (v-model)](/blog/vue-dasar-03-template-directives-form-vmodel)
+- [04. Arsitektur Komponen: Typed defineProps, defineEmits, defineModel, dan Slots](/blog/vue-dasar-04-komponen-props-emits-slots-vmodel)
+- [05. Lifecycle Hooks, Template Refs (useTemplateRef), dan Reusable Composables (use*)](/blog/vue-dasar-05-lifecycle-template-refs-composables)
+- [06. Vue Router 4: Dynamic Routes, Nested Layouts, Lazy Loading, dan Navigation Guards](/blog/vue-dasar-06-vue-router-navigation-guards)
+- [07. State Management Modern dengan Pinia (Setup Stores, Getters, Actions, & Persistence)](/blog/vue-dasar-07-state-management-pinia)
+- [08. Unit & Component Testing (Vitest + Vue Test Utils), Teleport/Transition, dan Optimasi Build Produksi](/blog/vue-dasar-08-testing-vitest-optimasi-build)
+- [09. Integrasi API Go: Axios Client, withCredentials HttpOnly Cookie, dan Auto Refresh Interceptor](/blog/vue-dasar-09-integrasi-api-go-axios-cookie)
+- [10. Auth Flow Lengkap: Pinia Auth Store, Login/Register Form, Session Hydration, & Protected Routes](/blog/vue-dasar-10-auth-flow-pinia-router-guard)
+- [11. Update Profile & CRUD Image Avatar dengan FormData, Live Preview, dan Upload Progress](/blog/vue-dasar-11-profile-avatar-multipart-upload)
+- [12. Studi Kasus Fullstack: CRUD Todo Terproteksi, Filter/Pagination, Optimistic Toggle, & Toast UX](/blog/vue-dasar-12-crud-todo-fullstack-ux)
+
+## Seri: Belajar Big O Notation dari Dasar sampai Praktek Asli
+
+Seri enam bagian yang intuitif dan praktis untuk menguasai **Big O Notation & Kompleksitas Algoritma**: intuisi pertumbuhan operasi & 4 aturan penyederhanaan, bedah 7 kelas Time Complexity (`O(1)` hingga `O(2^n)` & `O(n!)`), Space Complexity + Call Stack + Time-Space Tradeoff + `O(1)` amortized, cheat sheet Big O struktur data (Array, Linked List, HashMap/Set, Queue, Heap, B-Tree), 5 pola optimasi algoritma (`O(n^2)` -> `O(n)`), hingga praktek nyata di dunia kerja (refactor join, N+1 query, B-Tree index, dan script benchmark live di laptop).
+
+- [01. Pengenalan Big O Notation: Intuisi Pertumbuhan Waktu, Kenapa Bukan Detik, dan 4 Aturan Penyederhanaan](/blog/bigo-dasar-01-pengenalan-intuisi-aturan-dasar)
+- [02. Membedah 7 Kelas Time Complexity dengan Contoh Kode Nyata (O(1) hingga O(2^n) & O(n!))](/blog/bigo-dasar-02-kelas-kompleksitas-waktu-dengan-kode)
+- [03. Space Complexity, Rekursi Call Stack, Auxiliary Space, dan Time-Space Tradeoff](/blog/bigo-dasar-03-space-complexity-call-stack-tradeoff)
+- [04. Big O Struktur Data Wajib Tahu: Array, Linked List, HashMap/Set, Stack/Queue, Heap, & BST/B-Tree](/blog/bigo-dasar-04-kompleksitas-struktur-data-cheatsheet)
+- [05. 5 Pola Optimasi Algoritma Praktis: Dari O(n^2) ke O(n) (HashMap, Two Pointers, Sliding Window, Binary Search, Memoization)](/blog/bigo-dasar-05-pola-optimasi-algoritma-praktis)
+- [06. Praktek Asli di Dunia Kerja: Refactor Kode Produksi, Benchmark Nyata, N+1 Query, & Index Database](/blog/bigo-dasar-06-praktek-asli-produksi-benchmark-db)
+
+## Seri: AI Engineering & Agent Skills untuk Developer di Era Vibecoding
+
+Seri delapan bagian praktis bagi developer modern untuk menguasai **AI Engineering & Agent Skills** dari tahap perancangan, pembangunan aplikasi, audit keamanan, hingga pembuatan report profesional: Context Engineering anti *AI slop*, Spec Interview + PRD + Mermaid + ADR, merancang `SKILL.md` / `AGENTS.md` / MCP / Hooks, Vertical Slice & Minimal Diff, Systematic Debugging + Test Matrix + Security Audit, menyusun Sprint Report / Release Notes / Benchmark Report / Blameless RCA Postmortem, otomasi Git/PR/Multi-Agent, hingga starter kit `.agents/` siap pakai untuk tim.
+
+- [01. Mindset Vibecoding Profesional vs AI Slop: Anatomi Coding Agent, Context Engineering, & Pagar Kualitas](/blog/ai-dev-01-mindset-vibecoding-profesional-vs-slop)
+- [02. Merancang Aplikasi dengan AI: Spec Interview, PRD, ERD, Diagram Mermaid, & Architecture Decision Record (ADR)](/blog/ai-dev-02-merancang-aplikasi-prd-arsitektur-mermaid)
+- [03. Ekosistem Agent Skills: Merancang SKILL.md, Project Rules (AGENTS.md), MCP Server, & Hooks](/blog/ai-dev-03-membangun-skill-ai-rules-mcp-hooks)
+- [04. Membangun Aplikasi Fullstack Bersama AI: Vertical Slice Workflow, Minimal Diff, & Design-to-Code](/blog/ai-dev-04-membangun-aplikasi-fullstack-vertical-slice)
+- [05. Debugging Sistematis, Automated Testing (Unit/E2E/k6), & Security Audit dengan AI](/blog/ai-dev-05-debugging-testing-security-audit-ai)
+- [06. Membuat Report & Dokumentasi Profesional dengan AI: Sprint Report, Release Notes, RCA Postmortem, & Laporan Eksekutif](/blog/ai-dev-06-membuat-report-dokumentasi-postmortem)
+- [07. Otomasi Workflow Developer: AI Git Helper, Automated PR Review, CI/CD Assistant, & Multi-Agent Delegation](/blog/ai-dev-07-otomasi-workflow-git-pr-ci-agent)
+- [08. Praktek Asli & Starter Kit: Membangun .agents/ Playbook Lengkap (Rules + 4 Custom Skills + Prompt Library)](/blog/ai-dev-08-praktek-asli-playbook-starter-kit-tim)
+
+## Seri: Belajar WebSocket & Real-Time Architecture dengan Golang
+
+Seri enam bagian lengkap dari konsep protokol hingga praktek produksi menggunakan **Golang**: perbedaan WebSocket vs HTTP, Short/Long Polling, & SSE, bedah Handshake `101 Switching Protocols` & RFC 6455 Frame, praktek `gorilla/websocket` + `CheckOrigin` + `SetReadLimit`, arsitektur **Hub + `ReadPump` + `WritePump`** multi-room anti race condition & slow client, Heartbeat Ping/Pong + Auth aman (`HttpOnly` Cookie & One-Time Ticket) + Exponential Backoff Reconnect, scaling horizontal dengan **Redis Pub/Sub + Nginx Docker**, hingga unit test `httptest` (`-race`), load test ribuan koneksi dengan **Grafana k6 (`k6/ws`)**, dan Graceful Shutdown.
+
+- [01. Mengenal WebSocket Secara Mendalam: Perbedaan dengan HTTP, Polling, Long Polling, & SSE, plus Handshake 101](/blog/websocket-go-01-pengenalan-vs-http-polling-sse)
+- [02. Praktek Golang Pertama: Setup Project, HTTP Upgrade (gorilla/websocket), Read/Write Loop, & Uji di Browser](/blog/websocket-go-02-setup-golang-echo-server)
+- [03. Arsitektur Produksi di Go: Pola Hub & Client (Goroutine, Channel, Anti Race Condition, & Multi-Room Chat)](/blog/websocket-go-03-arsitektur-hub-room-broadcast-concurrency)
+- [04. Heartbeat (Ping/Pong), Deteksi Koneksi Mati, Auth Aman (HttpOnly Cookie / Ticket), & Client Auto-Reconnect](/blog/websocket-go-04-heartbeat-ping-pong-reconnect-auth)
+- [05. Scaling WebSocket Multi-Instance dengan Redis Pub/Sub, Docker Compose, & Reverse Proxy Nginx](/blog/websocket-go-05-scaling-horizontal-redis-pubsub)
+- [06. Testing Unit (httptest), Load Testing Ribuan Koneksi dengan Grafana k6 (k6/ws), Graceful Shutdown, & Checklist Produksi](/blog/websocket-go-06-testing-loadtest-k6-monitoring-produksi)
+
+## Seri: Belajar GraphQL Zero to Hero & Implementasi Golang (gqlgen)
+
+Seri tujuh bagian lengkap dari dasar GraphQL hingga server produksi menggunakan **Golang + `gqlgen`**: perbedaan GraphQL vs REST/gRPC & Schema Definition Language (SDL), setup schema-first codegen & lazy field resolver, Relay Cursor Pagination & structured `gqlerror`, solusi **N+1 Query dengan DataLoader per-request**, Auth `HttpOnly` Cookie + Custom `@auth` Directive, real-time **Subscriptions WebSocket**, hingga proteksi **Query Complexity Limit**, APQ, dan testing `gqlgen/client`.
+
+- [01. Pengenalan GraphQL: Perbedaan dengan REST, Over-fetching/Under-fetching, & Schema Definition Language (SDL)](/blog/graphql-go-01-pengenalan-vs-rest-sdl-dasar)
+- [02. Setup GraphQL di Golang dengan gqlgen (Schema-First, Code Generation, & GraphQL Playground)](/blog/graphql-go-02-setup-golang-gqlgen-schema-first)
+- [03. Query, Mutation, Input Validation, Cursor Pagination (Relay Connection), & Structured Error Handling](/blog/graphql-go-03-query-mutation-pagination-error)
+- [04. Masalah N+1 Query di GraphQL & Solusi Produksi dengan DataLoader (Batching + Caching per Request)](/blog/graphql-go-04-n-plus-one-dataloader-optimasi)
+- [05. Autentikasi & Otorisasi GraphQL di Go: Custom @auth Directive, HttpOnly Cookie Middleware, & Role-Based Access](/blog/graphql-go-05-auth-directives-httponly-cookie)
+- [06. Real-Time GraphQL Subscriptions di Go (WebSocket graphql-transport-ws, Channels, & Broadcast Event)](/blog/graphql-go-06-subscriptions-realtime-websocket)
+- [07. Keamanan GraphQL Produksi (Query Depth & Complexity Limit, Persisted Queries, Testing, & Checklist Deploy)](/blog/graphql-go-07-keamanan-complexity-testing-produksi)
+
+## Seri: Belajar gRPC Zero to Hero & Implementasi Golang (Protobuf & HTTP/2)
+
+Seri tujuh bagian lengkap untuk menguasai **gRPC & Protocol Buffers** dari nol hingga produksi dengan **Golang**: HTTP/2 Multiplexing & Protobuf vs REST/GraphQL, `proto3` + backward compatibility (`reserved`) + `protoc` codegen, Unary CRUD + Status Codes + Context Deadlines (`grpc.NewClient`), 3 Mode Streaming (Server, Client Upload 64 KB, Bidirectional), Unary/Stream Interceptors (Logging, Recovery, JWT Metadata) + mTLS, **`grpc-gateway`** (REST + OpenAPI) + Kubernetes Health Check + Reflection Docker, hingga unit test **`bufconn`**, load test **Grafana k6 (`k6/net/grpc`)**, L7 Load Balancing, dan `GracefulStop`.
+
+- [01. Pengenalan gRPC & Protocol Buffers: HTTP/2 Multiplexing, Binary Serialization, & Perbandingan dengan REST/GraphQL](/blog/grpc-go-01-pengenalan-http2-protobuf-vs-rest)
+- [02. Menguasai Protocol Buffers (proto3), Instalasi protoc + Go Plugins, & Code Generation](/blog/grpc-go-02-protobuf-v3-setup-protoc-golang)
+- [03. Praktek Golang Pertama: Membangun Unary gRPC Server & Client CRUD Todo Lengkap dengan Error Status & Deadlines](/blog/grpc-go-03-implementasi-unary-rpc-crud-golang)
+- [04. Menguasai 3 Mode Streaming gRPC di Go: Server Streaming, Client Streaming (Upload File), & Bidirectional Streaming](/blog/grpc-go-04-streaming-rpc-server-client-bidi)
+- [05. Middleware gRPC: Unary & Stream Interceptors (Logging, Recovery, Auth JWT via Metadata), & Keamanan mTLS](/blog/grpc-go-05-interceptors-metadata-auth-tls)
+- [06. Menjembatani Browser & Produksi: gRPC-Gateway (REST + OpenAPI), gRPC Health Check, Reflection, & Docker Compose](/blog/grpc-go-06-grpc-gateway-healthcheck-reflection-docker)
+- [07. Testing Cepat (bufconn), Load Testing gRPC dengan Grafana k6 (k6/net/grpc), Keepalive, & Graceful Stop](/blog/grpc-go-07-testing-bufconn-loadtest-k6-tuning)
+
+## Seri: Belajar Blockchain & Web3 Engineering Zero to Hero
+
+Seri delapan bagian berbasis rekayasa sistem & praktik nyata untuk menguasai **Blockchain dari nol hingga produksi**: kriptografi inti (SHA-256/Keccak-256, ECDSA Digital Signature, Merkle Tree), mekanisme konsensus PoW vs PoS + Slashing + EIP-1559 + Blockchain Trilemma, **praktek membangun Mini Blockchain sendiri di Golang**, arsitektur Ethereum EVM & Solidity, Smart Contract modern dengan **Foundry (`forge`, `anvil`, `cast`) + OpenZeppelin + Fuzz Testing**, audit keamanan (**Reentrancy/CEI, Access Control, MEV, Slither**), Fullstack dApp (**`viem` + Go `go-ethereum` Event Indexer + SIWE**), hingga **Layer-2 Rollups (Optimistic vs ZK)**, Account Abstraction (ERC-4337), dan Checklist Mainnet Multisig.
+
+- [01. Fondasi Blockchain: Decentralization, SHA-256/Keccak-256, Public-Key Cryptography (ECDSA), & Merkle Tree](/blog/blockchain-dasar-01-pengenalan-kriptografi-hash-merkle)
+- [02. Mekanisme Konsensus & Keamanan Jaringan: Proof of Work (PoW), Proof of Stake (PoS), Fork, Finality, & 51% Attack](/blog/blockchain-dasar-02-konsensus-pow-pos-fork-finality)
+- [03. Praktek Asli: Membangun Mini Blockchain + Proof of Work + Validasi Rantai dari Nol dengan Golang!](/blog/blockchain-dasar-03-praktek-bangun-mini-blockchain-go)
+- [04. Arsitektur Ethereum & EVM: EOA vs Contract Account, Gas Mechanics (EIP-1559), ABI, & Dasar Solidity](/blog/blockchain-dasar-04-ethereum-evm-account-gas-smart-contract)
+- [05. Praktek Smart Contract Modern dengan Foundry (forge, anvil, cast): Membangun Escrow, Token ERC-20, & NFT ERC-721](/blog/blockchain-dasar-05-praktek-smart-contract-foundry-erc20-nft)
+- [06. Keamanan Smart Contract & Audit: Reentrancy Attack (CEI Pattern), Integer Overflow, Access Control, Front-Running, & Slither](/blog/blockchain-dasar-06-keamanan-smart-contract-audit-reentrancy)
+- [07. Fullstack Web3 dApp: Menghubungkan Frontend (Wallet + viem) & Backend Event Indexer dengan Golang (go-ethereum)](/blog/blockchain-dasar-07-fullstack-dapp-viem-wagmi-go-indexer)
+- [08. Arsitektur Modern & Skala Produksi: Layer-2 Rollups (Optimistic vs ZK-Rollups), Account Abstraction (ERC-4337), Oracles, & Checklist Mainnet](/blog/blockchain-dasar-08-layer2-rollups-zk-account-abstraction-produksi)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`
