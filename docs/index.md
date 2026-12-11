@@ -118,16 +118,15 @@ experience:
       - MVVM
       - CI/CD
 
-# Tambahkan daftar `projects:` di sini saat proyek nyata siap dipublikasikan.
-# Seksi "Proyek Pilihan" akan otomatis tampil di halaman dan navigasi.
-# Contoh format:
-# projects:
-#   - title: Nama Proyek
-#     url: https://contoh.com
-#     desc: Penjelasan singkat dampak dan fitur proyek.
-#     tags: [React, TypeScript, Go]
-#     repo: https://github.com/tegarpenemuann/nama-repo
-#     demo: https://contoh.com
+projects:
+  - title: Todo App (Android Offline)
+    url: /apps/todo
+    desc: "Aplikasi manajemen tugas Android 100% offline berbasis SQLite lokal: multi-akun, pagination & infinite scroll, kategori, filter cepat, notifikasi pengingat lokal, serta kunci aplikasi PIN, Pola, & Sidik Jari."
+    tags: [Android, SQLite, Offline-First, Biometric]
+    repo: /apps/todo
+    sourceLabel: Panduan & Detail
+    demo: /downloads/TodoApp-v1.0.0-arm64.apk
+    demoLabel: Unduh APK (18 MB)
 
 articles:
   - meta: 6 Bagian · Auth & Security (Go)

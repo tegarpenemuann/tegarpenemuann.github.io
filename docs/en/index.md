@@ -118,16 +118,15 @@ experience:
       - MVVM
       - CI/CD
 
-# Add a `projects:` list here once real projects are ready to showcase.
-# The "Selected Projects" section will automatically appear on the page and nav.
-# Example format:
-# projects:
-#   - title: Project Name
-#     url: https://example.com
-#     desc: Concise summary of what the project solves and key features.
-#     tags: [React, TypeScript, Go]
-#     repo: https://github.com/tegarpenemuann/repo-name
-#     demo: https://example.com
+projects:
+  - title: Todo App (Offline Android)
+    url: /en/apps/todo
+    desc: "A 100% offline Android task manager powered by local SQLite: multi-account support, pagination & infinite scroll, custom categories, fast filters, local due-time reminders, and PIN, Pattern, & Fingerprint app lock."
+    tags: [Android, SQLite, Offline-First, Biometric]
+    repo: /en/apps/todo
+    sourceLabel: Guide & Details
+    demo: /downloads/TodoApp-v1.0.0-arm64.apk
+    demoLabel: Download APK (18 MB)
 
 articles:
   - meta: 6 Parts · Auth & Security (Go)

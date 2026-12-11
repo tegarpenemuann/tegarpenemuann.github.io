@@ -34,6 +34,14 @@ const ICON_EXTERNAL = {
   path: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',
   corner: '15 3 21 3 21 9'
 }
+
+function isExternal(link) {
+  return /^https?:\/\//.test(link || '')
+}
+
+function isDownloadFile(link) {
+  return /\.(apk|zip|dmg|exe)$/i.test(link || '')
+}
 </script>
 
 <template>
@@ -50,7 +58,11 @@ const ICON_EXTERNAL = {
 
       <div class="pf-project-body">
         <h3 class="pf-h3">
-          <a :href="url" target="_blank" rel="noopener noreferrer">
+          <a
+            :href="url"
+            :target="isExternal(url) ? '_blank' : undefined"
+            :rel="isExternal(url) ? 'noopener noreferrer' : undefined"
+          >
             {{ title }}
             <svg class="pf-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -67,7 +79,12 @@ const ICON_EXTERNAL = {
         </ul>
 
         <div class="pf-links">
-          <a v-if="repo" :href="repo" target="_blank" rel="noopener noreferrer">
+          <a
+            v-if="repo"
+            :href="repo"
+            :target="isExternal(repo) ? '_blank' : undefined"
+            :rel="isExternal(repo) ? 'noopener noreferrer' : undefined"
+          >
             {{ sourceLabel }}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -76,7 +93,13 @@ const ICON_EXTERNAL = {
               <line x1="10" y1="14" x2="21" y2="3" />
             </svg>
           </a>
-          <a v-if="demo" :href="demo" target="_blank" rel="noopener noreferrer">
+          <a
+            v-if="demo"
+            :href="demo"
+            :download="isDownloadFile(demo) ? '' : undefined"
+            :target="isExternal(demo) ? '_blank' : undefined"
+            :rel="isExternal(demo) ? 'noopener noreferrer' : undefined"
+          >
             {{ demoLabel }}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

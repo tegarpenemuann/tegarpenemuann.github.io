@@ -1010,3 +1010,52 @@ html:not(.dark) .pf-page .pf-cta--brand:hover {
   background-color: var(--pf-accent);
   color: var(--pf-bg);
 }
+
+/* --------------------------------------------------------------------------
+   Baris unduhan sederhana untuk halaman /apps/*
+   -------------------------------------------------------------------------- */
+
+.vp-doc .app-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.vp-doc .app-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.15rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--vp-button-brand-border);
+  background-color: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.vp-doc .app-dl-btn:hover {
+  border-color: var(--vp-button-brand-hover-border);
+  background-color: var(--vp-button-brand-hover-bg);
+  color: var(--vp-button-brand-hover-text);
+}
+
+html:not(.dark) .vp-doc .app-dl-btn {
+  border-color: var(--vp-c-brand-2);
+  background-color: var(--vp-c-brand-2);
+}
+
+html:not(.dark) .vp-doc .app-dl-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .app-dl-meta {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8125rem;
+  color: var(--vp-c-text-2);
+}

@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: 'Tegar Penemuan',
+  cleanUrls: true,
 
   // Favicon dibuat dari docs/public/images/logo.jpg (tanda <r>).
   // favicon.ico tidak didaftarkan di sini — browser dan crawler memintanya
@@ -32,6 +33,7 @@ export default defineConfig({
         // https://vitepress.dev/reference/default-theme-config
         nav: [
           { text: 'Portofolio', link: '/' },
+          { text: 'Aplikasi', link: '/apps/todo' },
           { text: 'Blog', link: '/blog/' }
         ],
 
@@ -430,6 +432,7 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Portfolio', link: '/en/' },
+          { text: 'Apps', link: '/en/apps/todo' },
           { text: 'Blog', link: '/en/blog/' }
         ],
 

@@ -232,8 +232,8 @@ function isExternal(url) {
               :tags="project.tags || []"
               :repo="project.repo"
               :demo="project.demo"
-              :source-label="labels.source"
-              :demo-label="labels.demo"
+              :source-label="project.sourceLabel || labels.source"
+              :demo-label="project.demoLabel || labels.demo"
             />
           </ul>
         </section>
