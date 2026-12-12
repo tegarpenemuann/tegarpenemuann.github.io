@@ -349,6 +349,32 @@ A beginner-friendly six-part guide to building **"Login with Google & GitHub"** 
 - [05. Connecting OAuth Callbacks to Your Own App Session (JWT HttpOnly Cookies for Vue/React SPA + Mobile Deep Links)](/en/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa)
 - [06. Machine-to-Machine (Client Credentials Flow), OAuth Security Pitfalls, Mock Provider Testing, & Production Checklist](/en/blog/oauth-go-06-client-credentials-security-testing-produksi)
 
+## Series: Learning Java 21 from Scratch (Foundation for Spring Boot 3)
+
+An eight-part beginner series built specifically as the stepping stone into **Spring Boot 3**: JVM/JDK/JRE & data types (`BigDecimal`, `String`, `var`), operators & modern `switch`/methods, core OOP (Classes, Constructors, Encapsulation, `static`, `final`), advanced OOP (`interface`, Polymorphism, `enum`, `record`), Collections Framework (`List`, `Set`, `Map`, `ConcurrentHashMap`) & Generics (`<T>`), Exception Handling (`RuntimeException`, `Optional<T>`, `try-with-resources`), Lambdas, Stream API & `java.time`, through Annotations/Reflection, Maven (`pom.xml`), & Virtual Threads.
+
+- [01. Introduction to Java 21 from Scratch: JVM/JDK/JRE, Your First Program, Variables, & Data Types](/en/blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data)
+- [02. Operators, Control Flow (if, Modern switch, Loops), Arrays, & Clean Methods](/en/blog/java-dasar-02-operator-control-flow-method)
+- [03. OOP Foundations: Classes, Objects, Constructors, Encapsulation, static, & final](/en/blog/java-dasar-03-oop-class-object-encapsulation-constructor)
+- [04. Advanced OOP: Inheritance, Polymorphism, interface, enum, & Java record](/en/blog/java-dasar-04-inheritance-polymorphism-interface-record)
+- [05. Java Collections Framework & Generics (`<T>`): List, Set, Map, equals(), & hashCode()](/en/blog/java-dasar-05-collections-generics-list-set-map)
+- [06. Exception Handling, Checked vs Unchecked RuntimeException, `Optional<T>`, & try-with-resources](/en/blog/java-dasar-06-exception-handling-optional-file-io)
+- [07. Functional Java: Lambdas, Stream API (filter, map, groupingBy), & Modern Date/Time (java.time)](/en/blog/java-dasar-07-lambda-stream-api-date-time)
+- [08. Direct Bridge to Spring Boot 3: Annotations & Reflection, Maven (pom.xml), & Virtual Threads (Java 21)](/en/blog/java-dasar-08-annotations-maven-concurrency-menuju-spring)
+
+## Series: Learning Java 21 & Spring Boot 3 from Scratch to Job-Ready (+ Helm & Kubernetes)
+
+An eight-part study guide mapped directly to real-world **Java Spring Boot Backend Engineer** job requirements (banking, fintech, & enterprise): job market roadmap & modern **Java 21** (`record`, `Optional`, Stream API, Virtual Threads), **Spring Boot 3 (Maven)** setup + IoC/Constructor DI + validated REST APIs & `ProblemDetail`, **Spring Data JPA (Hibernate)** + PostgreSQL + **Flyway** + N+1 query prevention, **Spring Security 6** (`SecurityFilterChain`) + `BCrypt` + JWT (`HttpOnly` Cookies & Bearer) + `@PreAuthorize`, **Redis** caching & Event-Driven **Apache Kafka** (`@KafkaListener` + DLT), **JUnit 5 + Mockito + Testcontainers** testing, **Actuator** + Multi-Stage Layered Docker + JVM tuning, plus deploying to Kubernetes with **Helm Charts (`values.yaml`, Probes, Rollback)** & a Java Interview Cheat Sheet.
+
+- [01. Java Spring Boot Job Market Roadmap & Modern Java 21 Foundations (record, Optional, Stream API, Virtual Threads)](/en/blog/springboot-dasar-01-peta-loker-java21-fondasi)
+- [02. Spring Boot 3 Setup (Maven), IoC & Constructor Dependency Injection, & Validated REST APIs](/en/blog/springboot-dasar-02-setup-ioc-di-rest-api)
+- [03. Production Databases: Spring Data JPA (Hibernate), PostgreSQL Docker, Flyway Migrations, @Transactional, & Solving N+1 Queries](/en/blog/springboot-dasar-03-spring-data-jpa-postgresql-flyway)
+- [04. Spring Security 6 (SecurityFilterChain), BCrypt, JWT (HttpOnly Cookies & Bearer), & @PreAuthorize RBAC](/en/blog/springboot-dasar-04-spring-security-jwt-httponly-cookie)
+- [05. Enterprise Banking & Fintech Scale: Redis Caching (@Cacheable) & Event-Driven Microservices with Apache Kafka (@KafkaListener + DLT)](/en/blog/springboot-dasar-05-redis-cache-kafka-event-driven)
+- [06. Industry-Standard Testing: Unit Tests (JUnit 5 + Mockito), Web Slices (@WebMvcTest), & Real PostgreSQL Integration Tests with Testcontainers](/en/blog/springboot-dasar-06-testing-junit5-mockito-testcontainers)
+- [07. Production Readiness: Spring Boot Actuator, Prometheus Metrics, Multi-Stage Layered Docker, & JVM Container Tuning](/en/blog/springboot-dasar-07-actuator-observability-docker-jvm)
+- [08. Deploying Spring Boot to Kubernetes with Helm Charts (values.yaml, Probes, Rollback) & Java Interview Cheat Sheet](/en/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`

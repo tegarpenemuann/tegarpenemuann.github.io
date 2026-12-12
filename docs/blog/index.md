@@ -349,6 +349,32 @@ Seri enam bagian ramah pemula untuk membangun fitur **"Login with Google & GitHu
 - [05. Menghubungkan OAuth Callback ke Sesi Aplikasi Sendiri (JWT HttpOnly Cookie untuk SPA Vue/React + Mobile Deep Link)](/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa)
 - [06. Machine-to-Machine (Client Credentials Flow), Celah Keamanan OAuth, Testing Mock Provider, & Checklist Produksi](/blog/oauth-go-06-client-credentials-security-testing-produksi)
 
+## Seri: Belajar Java 21 dari Dasar (Fondasi Menuju Spring Boot 3)
+
+Seri delapan bagian dari nol yang dirancang khusus sebagai prasyarat sebelum masuk ke **Spring Boot 3**: cara kerja JVM/JDK/JRE & tipe data (`BigDecimal`, `String`, `var`), operator & modern `switch`/method, OOP fondasi (Class, Constructor, Encapsulation, `static`, `final`), OOP lanjutan (`interface`, Polymorphism, `enum`, `record`), Collections Framework (`List`, `Set`, `Map`, `ConcurrentHashMap`) & Generics (`<T>`), Exception Handling (`RuntimeException`, `Optional<T>`, `try-with-resources`), Lambda & Stream API + `java.time`, hingga Annotations/Reflection, Maven (`pom.xml`), & Virtual Threads.
+
+- [01. Pengenalan Java 21 dari Nol: Cara Kerja JVM/JDK/JRE, Program Pertama, Variabel, & Tipe Data](/blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data)
+- [02. Operator, Control Flow (if, Modern switch, Loops), Array, & Menulis Method yang Bersih](/blog/java-dasar-02-operator-control-flow-method)
+- [03. OOP Fondasi: Class, Object, Constructor, Encapsulation, static, & final](/blog/java-dasar-03-oop-class-object-encapsulation-constructor)
+- [04. OOP Lanjutan: Inheritance, Polymorphism, interface, enum, & Java record](/blog/java-dasar-04-inheritance-polymorphism-interface-record)
+- [05. Java Collections Framework & Generics (`<T>`): List, Set, Map, equals(), & hashCode()](/blog/java-dasar-05-collections-generics-list-set-map)
+- [06. Exception Handling, Checked vs Unchecked RuntimeException, `Optional<T>`, & try-with-resources](/blog/java-dasar-06-exception-handling-optional-file-io)
+- [07. Functional Java: Lambda, Stream API (filter, map, groupingBy), & Modern Date/Time (java.time)](/blog/java-dasar-07-lambda-stream-api-date-time)
+- [08. Jembatan Langsung ke Spring Boot 3: Annotations & Reflection, Maven (pom.xml), & Virtual Threads (Java 21)](/blog/java-dasar-08-annotations-maven-concurrency-menuju-spring)
+
+## Seri: Belajar Java 21 & Spring Boot 3 dari Dasar sampai Siap Kerja (+ Helm & Kubernetes)
+
+Seri delapan bagian yang disusun berdasarkan peta kualifikasi nyata lowongan kerja **Java Spring Boot Backend Engineer** (perbankan, fintech, & enterprise): peta loker & fondasi **Java 21** (`record`, `Optional`, Stream API, Virtual Threads), setup **Spring Boot 3 (Maven)** + IoC/Constructor DI + REST API & `ProblemDetail`, **Spring Data JPA (Hibernate)** + PostgreSQL + **Flyway** + solusi N+1 Query, **Spring Security 6** (`SecurityFilterChain`) + `BCrypt` + JWT (`HttpOnly` Cookie & Bearer) + `@PreAuthorize`, Caching **Redis** & Event-Driven **Apache Kafka** (`@KafkaListener` + DLT), Testing **JUnit 5 + Mockito + Testcontainers**, **Actuator** + Multi-Stage Layered Docker + JVM Tuning, hingga deploy ke Kubernetes dengan **Helm Charts (`values.yaml`, Probes, Rollback)** & Cheat Sheet Interview.
+
+- [01. Peta Loker Java Spring Boot di Indonesia & Fondasi Java 21 Modern (record, Optional, Stream API, Virtual Threads)](/blog/springboot-dasar-01-peta-loker-java21-fondasi)
+- [02. Setup Spring Boot 3 (Maven), Konsep IoC & Constructor Dependency Injection, & REST API + Validasi](/blog/springboot-dasar-02-setup-ioc-di-rest-api)
+- [03. Database Produksi: Spring Data JPA (Hibernate), PostgreSQL Docker, Flyway Migration, @Transactional, & Solusi N+1 Query](/blog/springboot-dasar-03-spring-data-jpa-postgresql-flyway)
+- [04. Spring Security 6 (SecurityFilterChain), Password BCrypt, JWT (HttpOnly Cookie & Bearer), & @PreAuthorize RBAC](/blog/springboot-dasar-04-spring-security-jwt-httponly-cookie)
+- [05. Skala Enterprise Bank & Fintech: Caching Redis (@Cacheable) & Event-Driven Microservice dengan Apache Kafka (@KafkaListener + DLT)](/blog/springboot-dasar-05-redis-cache-kafka-event-driven)
+- [06. Testing Standar Industri: Unit Test (JUnit 5 + Mockito), Slice Test (@WebMvcTest), & Integration Test dengan Testcontainers](/blog/springboot-dasar-06-testing-junit5-mockito-testcontainers)
+- [07. Production Readiness: Spring Boot Actuator, Prometheus Metrics, Multi-Stage Layered Docker, & JVM Container Tuning](/blog/springboot-dasar-07-actuator-observability-docker-jvm)
+- [08. Deploy Spring Boot ke Kubernetes dengan Helm Chart (values.yaml, Probes, Rollback) & Cheat Sheet Interview Loker Java](/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`

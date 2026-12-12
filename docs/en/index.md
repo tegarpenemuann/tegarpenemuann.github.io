@@ -129,6 +129,14 @@ projects:
     demoLabel: Download APK (18 MB)
 
 articles:
+  - meta: 8 Parts · Backend (Java)
+    title: Learning Java 21 from Scratch (Foundation for Spring Boot 3)
+    link: /en/blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data
+    desc: "Beginner-friendly Java 21 roadmap bridging into Spring Boot 3: JVM/JDK & BigDecimal, modern switch, OOP & records, Collections/Generics & hashCode, RuntimeException & Optional, Stream API & java.time, plus Annotations, Maven, & Virtual Threads."
+  - meta: 8 Parts · Backend (Java)
+    title: Learning Java 21 & Spring Boot 3 from Scratch to Job-Ready (+ Helm & Kubernetes)
+    link: /en/blog/springboot-dasar-01-peta-loker-java21-fondasi
+    desc: "Job-ready Java Spring Boot study guide: Java 21 (records, Virtual Threads), IoC/DI & REST APIs, JPA/Flyway & N+1 fixes, Spring Security 6 + JWT Cookies, Redis & Kafka DLT, JUnit 5/Testcontainers, Layered Docker, & Helm Charts."
   - meta: 6 Parts · Auth & Security (Go)
     title: Step-by-Step OAuth 2.0 & OpenID Connect (OIDC) with Golang
     link: /en/blog/oauth-go-01-pengenalan-oauth2-oidc-roles

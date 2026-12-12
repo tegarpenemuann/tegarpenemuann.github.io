@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import PortfolioHome from './PortfolioHome.vue'
 import TwPreview from './components/TwPreview.vue'
+import MermaidDiagram from './components/MermaidDiagram.vue'
 import './pf.css'
 
 export default {
@@ -14,5 +15,6 @@ export default {
     // dan footer tetap ada. Tidak perlu mengoverride Layout sama sekali.
     app.component('portfolio', PortfolioHome)
     app.component('TwPreview', TwPreview)
+    app.component('MermaidDiagram', MermaidDiagram)
   }
 }

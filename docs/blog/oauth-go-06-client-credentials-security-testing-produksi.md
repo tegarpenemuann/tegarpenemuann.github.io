@@ -23,7 +23,7 @@ sequenceDiagram
 
     Cron->>Auth: 1. POST /oauth/token (grant_type=client_credentials, client_id, client_secret, scope)
     Auth-->>Cron: 2. JSON { access_token (JWT), expires_in: 3600 }
-    Cron->>API: 3. POST /v1/send-invoice (Authorization: Bearer <access_token>)
+    Cron->>API: 3. POST /v1/send-invoice (Authorization: Bearer ACCESS_TOKEN)
     API->>API: 4. Verifikasi JWT via JWKS + cek scope "invoice:send"
     API-->>Cron: 5. 200 OK
 ```

@@ -129,6 +129,14 @@ projects:
     demoLabel: Unduh APK (18 MB)
 
 articles:
+  - meta: 8 Bagian · Backend (Java)
+    title: Belajar Java 21 dari Dasar (Fondasi Menuju Spring Boot 3)
+    link: /blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data
+    desc: "Panduan pemula Java 21 sebagai jembatan menuju Spring Boot 3: JVM/JDK & BigDecimal, modern switch, OOP & record, Collections/Generics & hashCode, RuntimeException & Optional, Stream API & java.time, hingga Annotations, Maven, & Virtual Threads."
+  - meta: 8 Bagian · Backend (Java)
+    title: Belajar Java 21 & Spring Boot 3 dari Dasar sampai Siap Kerja (+ Helm & Kubernetes)
+    link: /blog/springboot-dasar-01-peta-loker-java21-fondasi
+    desc: "Catatan belajar siap loker Java Spring Boot: Java 21 (record, Virtual Threads), IoC/DI & REST API, JPA/Flyway & anti N+1, Spring Security 6 + JWT Cookie, Redis & Kafka DLT, JUnit 5/Testcontainers, Layered Docker, & Helm Charts."
   - meta: 6 Bagian · Auth & Security (Go)
     title: Belajar OAuth 2.0 & OpenID Connect (OIDC) Step-by-Step dengan Golang
     link: /blog/oauth-go-01-pengenalan-oauth2-oidc-roles

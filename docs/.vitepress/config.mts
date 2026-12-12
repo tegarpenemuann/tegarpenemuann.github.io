@@ -5,6 +5,20 @@ export default defineConfig({
   title: 'Tegar Penemuan',
   cleanUrls: true,
 
+  markdown: {
+    config(md) {
+      const defaultFence = md.renderer.rules.fence
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        if (token.info.trim().toLowerCase() === 'mermaid') {
+          const encoded = encodeURIComponent(token.content.trim())
+          return `<MermaidDiagram code="${encoded}" />`
+        }
+        return defaultFence ? defaultFence(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
+      }
+    }
+  },
+
   // Favicon dibuat dari docs/public/images/logo.jpg (tanda <r>).
   // favicon.ico tidak didaftarkan di sini — browser dan crawler memintanya
   // sendiri di /favicon.ico sebagai cadangan.
@@ -409,6 +423,34 @@ export default defineConfig({
                 { text: '06. Client Credentials, Security, & Test', link: '/blog/oauth-go-06-client-credentials-security-testing-produksi' }
               ]
             },
+            {
+              text: 'Belajar Java 21 dari Dasar',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan JVM/JDK, Variabel, & Tipe Data', link: '/blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data' },
+                { text: '02. Operator, Control Flow, Array, & Method', link: '/blog/java-dasar-02-operator-control-flow-method' },
+                { text: '03. OOP: Class, Constructor, Encapsulation', link: '/blog/java-dasar-03-oop-class-object-encapsulation-constructor' },
+                { text: '04. Inheritance, Interface, Enum, & Record', link: '/blog/java-dasar-04-inheritance-polymorphism-interface-record' },
+                { text: '05. Collections, Generics, & hashCode', link: '/blog/java-dasar-05-collections-generics-list-set-map' },
+                { text: '06. Exception Handling, Optional, & File I/O', link: '/blog/java-dasar-06-exception-handling-optional-file-io' },
+                { text: '07. Lambda, Stream API, & java.time', link: '/blog/java-dasar-07-lambda-stream-api-date-time' },
+                { text: '08. Annotations, Maven, & Virtual Threads', link: '/blog/java-dasar-08-annotations-maven-concurrency-menuju-spring' }
+              ]
+            },
+            {
+              text: 'Belajar Java 21 & Spring Boot 3 (+ Helm)',
+              collapsed: true,
+              items: [
+                { text: '01. Peta Loker & Fondasi Java 21 Modern', link: '/blog/springboot-dasar-01-peta-loker-java21-fondasi' },
+                { text: '02. Setup Maven, IoC/DI, & REST API', link: '/blog/springboot-dasar-02-setup-ioc-di-rest-api' },
+                { text: '03. Spring Data JPA, Postgres, & Flyway', link: '/blog/springboot-dasar-03-spring-data-jpa-postgresql-flyway' },
+                { text: '04. Spring Security 6, JWT Cookie, & RBAC', link: '/blog/springboot-dasar-04-spring-security-jwt-httponly-cookie' },
+                { text: '05. Redis Cache & Apache Kafka (DLT)', link: '/blog/springboot-dasar-05-redis-cache-kafka-event-driven' },
+                { text: '06. JUnit 5, Mockito, & Testcontainers', link: '/blog/springboot-dasar-06-testing-junit5-mockito-testcontainers' },
+                { text: '07. Actuator, Layered Docker, & JVM Tuning', link: '/blog/springboot-dasar-07-actuator-observability-docker-jvm' },
+                { text: '08. Deploy K8s via Helm & Interview Cheat Sheet', link: '/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -804,6 +846,34 @@ export default defineConfig({
                 { text: '04. OIDC ID Token, GitHub, & Account Link', link: '/en/blog/oauth-go-04-oidc-id-token-github-account-linking' },
                 { text: '05. OAuth to JWT HttpOnly Cookie & Mobile', link: '/en/blog/oauth-go-05-menghubungkan-oauth-dengan-jwt-session-spa' },
                 { text: '06. Client Credentials, Security, & Tests', link: '/en/blog/oauth-go-06-client-credentials-security-testing-produksi' }
+              ]
+            },
+            {
+              text: 'Learning Java 21 from Scratch',
+              collapsed: true,
+              items: [
+                { text: '01. JVM/JDK, Variables, & Data Types', link: '/en/blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data' },
+                { text: '02. Operators, Control Flow, Arrays, & Methods', link: '/en/blog/java-dasar-02-operator-control-flow-method' },
+                { text: '03. OOP: Classes, Constructors, Encapsulation', link: '/en/blog/java-dasar-03-oop-class-object-encapsulation-constructor' },
+                { text: '04. Inheritance, Interfaces, Enums, & Records', link: '/en/blog/java-dasar-04-inheritance-polymorphism-interface-record' },
+                { text: '05. Collections, Generics, & hashCode', link: '/en/blog/java-dasar-05-collections-generics-list-set-map' },
+                { text: '06. Exceptions, Optional, & try-with-resources', link: '/en/blog/java-dasar-06-exception-handling-optional-file-io' },
+                { text: '07. Lambdas, Stream API, & java.time', link: '/en/blog/java-dasar-07-lambda-stream-api-date-time' },
+                { text: '08. Annotations, Maven, & Virtual Threads', link: '/en/blog/java-dasar-08-annotations-maven-concurrency-menuju-spring' }
+              ]
+            },
+            {
+              text: 'Java 21 & Spring Boot 3 (+ Helm)',
+              collapsed: true,
+              items: [
+                { text: '01. Job Roadmap & Modern Java 21', link: '/en/blog/springboot-dasar-01-peta-loker-java21-fondasi' },
+                { text: '02. Maven Setup, IoC/DI, & REST APIs', link: '/en/blog/springboot-dasar-02-setup-ioc-di-rest-api' },
+                { text: '03. Spring Data JPA, Postgres, & Flyway', link: '/en/blog/springboot-dasar-03-spring-data-jpa-postgresql-flyway' },
+                { text: '04. Spring Security 6, JWT Cookie, & RBAC', link: '/en/blog/springboot-dasar-04-spring-security-jwt-httponly-cookie' },
+                { text: '05. Redis Caching & Apache Kafka (DLT)', link: '/en/blog/springboot-dasar-05-redis-cache-kafka-event-driven' },
+                { text: '06. JUnit 5, Mockito, & Testcontainers', link: '/en/blog/springboot-dasar-06-testing-junit5-mockito-testcontainers' },
+                { text: '07. Actuator, Layered Docker, & JVM Tuning', link: '/en/blog/springboot-dasar-07-actuator-observability-docker-jvm' },
+                { text: '08. K8s Helm Charts & Interview Cheat Sheet', link: '/en/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview' }
               ]
             },
             // Add other article groups here if needed.

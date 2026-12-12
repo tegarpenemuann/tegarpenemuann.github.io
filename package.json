@@ -9,6 +9,7 @@
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "mermaid": "^12.4.1",
     "vitepress": "^1.6.4"
   }
 }
