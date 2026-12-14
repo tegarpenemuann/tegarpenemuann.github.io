@@ -125,8 +125,8 @@ projects:
     tags: [Android, SQLite, Offline-First, Biometric]
     repo: /en/apps/todo
     sourceLabel: Guide & Details
-    demo: /downloads/TodoApp-v1.0.0-arm64.apk
-    demoLabel: Download APK (18 MB)
+    demo: /downloads/TodoApp-v1.1.0-arm64.apk
+    demoLabel: Download APK v1.1.0 (20 MB)
 
 articles:
   - meta: 8 Parts · Backend (Java)
