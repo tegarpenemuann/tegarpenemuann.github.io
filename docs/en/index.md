@@ -129,6 +129,10 @@ projects:
     demoLabel: Download APK v1.1.0 (20 MB)
 
 articles:
+  - meta: 9 Parts · Apps Script (100% Free)
+    title: "Learning Google Apps Script from Scratch"
+    link: /en/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar
+    desc: "100% free beginner-friendly Google Apps Script guide (no credit card needed): all 9 core services, batch Sheets CRUD + LockService, Web Apps & Secure Login, Drive uploads, Docs-to-PDF, PDF OCR form auto-fill, QR Codes, Google Maps Geofencing, & clasp."
   - meta: 8 Parts · Backend (Java)
     title: Learning Java 21 from Scratch (Foundation for Spring Boot 3)
     link: /en/blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data

@@ -129,6 +129,10 @@ projects:
     demoLabel: Unduh APK v1.1.0 (20 MB)
 
 articles:
+  - meta: 9 Bagian · Apps Script (100% Gratis)
+    title: "Belajar Google Apps Script dari Dasar"
+    link: /blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar
+    desc: "Panduan pemula Google Apps Script 100% gratis tanpa kartu kredit: 9 service utama, CRUD Sheets + LockService, Web App & Login Aman, upload Drive, Docs ke PDF, baca PDF OCR auto-fill form, QR Code, Google Maps Geofencing, & workflow clasp."
   - meta: 8 Bagian · Backend (Java)
     title: Belajar Java 21 dari Dasar (Fondasi Menuju Spring Boot 3)
     link: /blog/java-dasar-01-pengenalan-jdk21-variabel-tipe-data

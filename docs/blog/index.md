@@ -375,6 +375,20 @@ Seri delapan bagian yang disusun berdasarkan peta kualifikasi nyata lowongan ker
 - [07. Production Readiness: Spring Boot Actuator, Prometheus Metrics, Multi-Stage Layered Docker, & JVM Container Tuning](/blog/springboot-dasar-07-actuator-observability-docker-jvm)
 - [08. Deploy Spring Boot ke Kubernetes dengan Helm Chart (values.yaml, Probes, Rollback) & Cheat Sheet Interview Loker Java](/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview)
 
+## Seri: Belajar Google Apps Script dari Dasar
+
+Seri sembilan bagian ramah pemula dan **100% gratis tanpa layanan berbayar** (cukup akun `@gmail.com` biasa, tanpa kartu kredit) untuk membangun aplikasi web serverless di ekosistem Google: peta lengkap 9 service bawaan & batasan quota, CRUD cepat **Google Sheets (`SpreadsheetApp`)** + `LockService`, Web App modular (`HtmlService` & `google.script.run`), **Login Aman** (`SHA-256 + Salt` & `CacheService` Session + `PropertiesService`), upload file ke **Google Drive (`DriveApp`)**, generate PDF otomatis dari template **Google Docs (`DocumentApp`)** + kirim email (`MailApp`), workflow modern (`clasp`, Triggers, & deploy), **baca PDF otomatis (OCR Drive API v3 -> Form & Sheets)**, hingga **QR Code & Google Maps bawaan Apps Script**!
+
+- [01. Pengenalan Google Apps Script dari Nol: Cara Kerja V8, Quota, & Peta Lengkap Fungsi-Fungsi Utama](/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar)
+- [02. Menguasai Google Sheets (SpreadsheetApp) Step-by-Step: CRUD Cepat (Batch), Validasi, & LockService](/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice)
+- [03. Membangun Web App Interaktif dengan HtmlService, doGet(), & Komunikasi google.script.run](/blog/appscript-dasar-03-web-app-htmlservice-google-script-run)
+- [04. Login & Keamanan di Apps Script: Google SSO, Custom Auth (SHA-256 + Salt), CacheService Session, & PropertiesService](/blog/appscript-dasar-04-login-aman-session-hashing-properties)
+- [05. Integrasi Google Drive (DriveApp): Folder Otomatis, Upload File Base64 ke Blob, Izin Berbagi, & Simpan Link ke Sheets](/blog/appscript-dasar-05-integrasi-google-drive-upload-folder)
+- [06. Integrasi Google Docs (DocumentApp) ke PDF Otomatis: Template Surat/Invoice, replaceText(), & Kirim Email (MailApp)](/blog/appscript-dasar-06-integrasi-google-docs-template-pdf-otomatis)
+- [07. Workflow Developer Modern: Desain UI dengan Google Stitch, Coding di Google Antigravity + clasp, Triggers, & Deploy Produksi](/blog/appscript-dasar-07-workflow-modern-google-stitch-antigravity-clasp)
+- [08. Membaca PDF Otomatis (OCR Drive API v3 + Regex): Auto-Fill Form Web App & Simpan ke Google Sheets](/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets)
+- [09. QR Code (Generate Tiket/PDF & Scan Kamera HP) + Integrasi Google Maps (Maps Geocoding, Geofencing, & Static Map)](/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`

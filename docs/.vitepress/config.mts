@@ -451,6 +451,21 @@ export default defineConfig({
                 { text: '08. Deploy K8s via Helm & Interview Cheat Sheet', link: '/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview' }
               ]
             },
+            {
+              text: 'Belajar Google Apps Script dari Dasar',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan V8, Quota, & Peta Fungsi', link: '/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar' },
+                { text: '02. Google Sheets CRUD Cepat & LockService', link: '/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice' },
+                { text: '03. Web App HtmlService & google.script.run', link: '/blog/appscript-dasar-03-web-app-htmlservice-google-script-run' },
+                { text: '04. Login Aman, Hashing, & CacheService', link: '/blog/appscript-dasar-04-login-aman-session-hashing-properties' },
+                { text: '05. Integrasi Google Drive & Upload File', link: '/blog/appscript-dasar-05-integrasi-google-drive-upload-folder' },
+                { text: '06. Google Docs Template ke PDF & MailApp', link: '/blog/appscript-dasar-06-integrasi-google-docs-template-pdf-otomatis' },
+                { text: '07. Workflow Google Stitch, Antigravity, & clasp', link: '/blog/appscript-dasar-07-workflow-modern-google-stitch-antigravity-clasp' },
+                { text: '08. Baca PDF OCR ke Form & Sheets', link: '/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets' },
+                { text: '09. QR Code (Scan/Gen) & Google Maps', link: '/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -874,6 +889,21 @@ export default defineConfig({
                 { text: '06. JUnit 5, Mockito, & Testcontainers', link: '/en/blog/springboot-dasar-06-testing-junit5-mockito-testcontainers' },
                 { text: '07. Actuator, Layered Docker, & JVM Tuning', link: '/en/blog/springboot-dasar-07-actuator-observability-docker-jvm' },
                 { text: '08. K8s Helm Charts & Interview Cheat Sheet', link: '/en/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview' }
+              ]
+            },
+            {
+              text: 'Learning Google Apps Script from Scratch',
+              collapsed: true,
+              items: [
+                { text: '01. V8 Runtime, Quotas, & Core Services', link: '/en/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar' },
+                { text: '02. Google Sheets Batch CRUD & LockService', link: '/en/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice' },
+                { text: '03. HtmlService Web App & google.script.run', link: '/en/blog/appscript-dasar-03-web-app-htmlservice-google-script-run' },
+                { text: '04. Secure Login, Hashing, & CacheService', link: '/en/blog/appscript-dasar-04-login-aman-session-hashing-properties' },
+                { text: '05. Google Drive Folders & File Uploads', link: '/en/blog/appscript-dasar-05-integrasi-google-drive-upload-folder' },
+                { text: '06. Google Docs Template to PDF & MailApp', link: '/en/blog/appscript-dasar-06-integrasi-google-docs-template-pdf-otomatis' },
+                { text: '07. Google Stitch, Antigravity, & clasp Flow', link: '/en/blog/appscript-dasar-07-workflow-modern-google-stitch-antigravity-clasp' },
+                { text: '08. PDF OCR to Auto-Fill Form & Sheets', link: '/en/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets' },
+                { text: '09. QR Codes (Gen/Scan) & Google Maps', link: '/en/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi' }
               ]
             },
             // Add other article groups here if needed.

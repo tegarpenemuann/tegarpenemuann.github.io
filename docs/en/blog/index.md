@@ -375,6 +375,20 @@ An eight-part study guide mapped directly to real-world **Java Spring Boot Backe
 - [07. Production Readiness: Spring Boot Actuator, Prometheus Metrics, Multi-Stage Layered Docker, & JVM Container Tuning](/en/blog/springboot-dasar-07-actuator-observability-docker-jvm)
 - [08. Deploying Spring Boot to Kubernetes with Helm Charts (values.yaml, Probes, Rollback) & Java Interview Cheat Sheet](/en/blog/springboot-dasar-08-helm-chart-kubernetes-deploy-interview)
 
+## Series: Learning Google Apps Script from Scratch
+
+A beginner-friendly nine-part guide that is **100% free with zero paid services** (works with a standard `@gmail.com` account, no credit card required) for building serverless web apps on Google's cloud: complete map of all 9 core services & quotas, fast batch **Google Sheets (`SpreadsheetApp`)** CRUD + `LockService`, modular `HtmlService` Web Apps & `google.script.run`, **Secure Login** (`SHA-256 + Salt` & `CacheService` Sessions + `PropertiesService`), **Google Drive (`DriveApp`)** file uploads, automated **Google Docs (`DocumentApp`) -> PDF** generation + Gmail (`MailApp`), modern `clasp` & Triggers workflow, **automated PDF OCR -> Auto-Fill Form & Sheets**, plus **QR Codes & built-in Google Maps**!
+
+- [01. Introduction to Google Apps Script from Scratch: V8 Runtime, Quotas, & Complete Map of Core Built-In Services](/en/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar)
+- [02. Mastering Google Sheets (SpreadsheetApp) Step-by-Step: Fast Batch CRUD, Validation, & LockService](/en/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice)
+- [03. Building Interactive Web Apps with HtmlService, doGet(), & google.script.run](/en/blog/appscript-dasar-03-web-app-htmlservice-google-script-run)
+- [04. Secure Login in Apps Script: Google SSO, Custom Auth (SHA-256 + Salt), CacheService Sessions, & PropertiesService](/en/blog/appscript-dasar-04-login-aman-session-hashing-properties)
+- [05. Google Drive Integration (DriveApp): Auto Folders, Base64-to-Blob Uploads, Sharing Permissions, & Saving Links to Sheets](/en/blog/appscript-dasar-05-integrasi-google-drive-upload-folder)
+- [06. Google Docs (DocumentApp) to Automated PDFs: Letter/Invoice Templates, replaceText(), & Email (MailApp)](/en/blog/appscript-dasar-06-integrasi-google-docs-template-pdf-otomatis)
+- [07. Modern Developer Workflow: Designing UI in Google Stitch, Coding in Google Antigravity + clasp, Triggers, & Production Deploy](/en/blog/appscript-dasar-07-workflow-modern-google-stitch-antigravity-clasp)
+- [08. Reading PDFs Automatically (Drive API v3 OCR + Regex): Auto-Fill Web App Forms & Save to Google Sheets](/en/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets)
+- [09. QR Codes (PDF/Ticket Generation & Mobile Camera Scanning) + Google Maps (Maps Geocoding, Geofencing, & Static Maps)](/en/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`
