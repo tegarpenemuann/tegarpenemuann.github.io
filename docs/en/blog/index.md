@@ -415,6 +415,19 @@ An eight-part step-by-step guide to authorization with **Casbin (`casbin.org`)**
 - [07. Step-by-Step Casbin Project (4/4): Wiring main.go, Local Run, Multi-Stage Dockerfile, & Live curl Testing](/en/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata)
 - [08. Production Ready Casbin: Multi-Pod Redis Watcher, Model Unit Testing, Caching Performance, & Security Checklist](/en/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist)
 
+## Series: Learning Helm for Kubernetes from Scratch to Production
+
+An eight-part step-by-step guide to mastering **Helm v3 (`helm.sh`)** on Kubernetes: client-only architecture without Tiller, public Artifact Hub charts + `--atomic` upgrade/rollback, `helm create` & multi-environment values (`dev`, `staging`, `prod`), Go Templates + Sprig + `_helpers.tpl`, production REST API Chart case study (Probes, `checksum/config`, TLS Ingress, HPA), Subcharts & Library Charts, Helm Hooks (DB Migrations & `helm test`) + secure Secrets (ESO/Sealed Secrets), plus OCI Registries (`ghcr.io`), `values.schema.json`, GitHub Actions, & Argo CD GitOps!
+
+- [01. Introduction to Helm for Kubernetes: Why You Need a Package Manager, Helm v3 Architecture, & Environment Setup](/en/blog/helm-k8s-01-pengenalan-helm-arsitektur-install)
+- [02. Using Public Charts from Artifact Hub: Repos, Custom Values, Atomic Upgrades, & Rollback](/en/blog/helm-k8s-02-menggunakan-chart-publik-artifacthub-upgrade-rollback)
+- [03. Helm Chart Structure (helm create), Chart.yaml Deep Dive, & Multi-Environment Values Strategy (Dev, Staging, Prod)](/en/blog/helm-k8s-03-struktur-chart-helm-create-values-multi-env)
+- [04. Mastering Go Templates in Helm: Built-in Objects, Sprig Pipelines, Control Flow, & Named Templates (_helpers.tpl)](/en/blog/helm-k8s-04-go-template-sprig-flow-control-named-templates)
+- [05. Step-by-Step Case Study: Building a Production REST API Helm Chart (Deployment, Probes, ConfigMap Checksum, Ingress, & HPA)](/en/blog/helm-k8s-05-studi-kasus-step-by-step-chart-api-go-postgres-ingress)
+- [06. Subcharts, Dependencies (Chart.lock), Umbrella Charts, & Library Charts in Helm](/en/blog/helm-k8s-06-subcharts-dependencies-library-charts-umbrella)
+- [07. Helm Hooks (Automated DB Migrations), helm test, & Secure Secrets Management in Production](/en/blog/helm-k8s-07-helm-hooks-tests-secrets-management)
+- [08. Production Helm: OCI Registry (ghcr.io), values.schema.json, GitHub Actions CI/CD, Argo CD GitOps, & Checklist](/en/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`

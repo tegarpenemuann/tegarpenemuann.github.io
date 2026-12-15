@@ -415,6 +415,19 @@ Seri delapan bagian step-by-step untuk memahami hak akses (Authorization) dengan
 - [07. Step-by-Step Proyek Casbin (4/4): Wiring main.go, Uji Jalan Lokal, Multi-Stage Dockerfile, & Simulasi Live curl](/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata)
 - [08. Production Ready Casbin: Redis Watcher Multi-Pod, Unit Testing Model, Performa Caching, & Checklist Keamanan](/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist)
 
+## Seri: Belajar Helm untuk Kubernetes dari Dasar hingga Produksi
+
+Seri delapan bagian step-by-step untuk menguasai **Helm v3 (`helm.sh`)** di Kubernetes: arsitektur client-only tanpa Tiller, memakai chart publik Artifact Hub + `--atomic` upgrade/rollback, `helm create` & strategi multi-environment values (`dev`, `staging`, `prod`), Go Template + Sprig + `_helpers.tpl`, studi kasus Chart API produksi (Probes, `checksum/config`, Ingress TLS, HPA), Subcharts & Library Charts, Helm Hooks (DB Migration & `helm test`) + Secrets aman (ESO/Sealed Secrets), hingga OCI Registry (`ghcr.io`), `values.schema.json`, GitHub Actions, & Argo CD GitOps!
+
+- [01. Pengenalan Helm untuk Kubernetes: Kenapa Butuh Package Manager, Arsitektur Helm v3, & Setup Environment](/blog/helm-k8s-01-pengenalan-helm-arsitektur-install)
+- [02. Menggunakan Chart Publik dari Artifact Hub: Repo, Custom Values, Upgrade Atomic, & Rollback](/blog/helm-k8s-02-menggunakan-chart-publik-artifacthub-upgrade-rollback)
+- [03. Struktur Helm Chart (helm create), Bedah Chart.yaml, & Strategi Multi-Environment Values (Dev, Staging, Prod)](/blog/helm-k8s-03-struktur-chart-helm-create-values-multi-env)
+- [04. Menguasai Go Template di Helm: Built-in Objects, Sprig Pipelines, Control Flow, & Named Templates (_helpers.tpl)](/blog/helm-k8s-04-go-template-sprig-flow-control-named-templates)
+- [05. Studi Kasus Step-by-Step: Membangun Helm Chart Produksi untuk REST API (Deployment, Probes, ConfigMap Checksum, Ingress, & HPA)](/blog/helm-k8s-05-studi-kasus-step-by-step-chart-api-go-postgres-ingress)
+- [06. Subcharts, Dependencies (Chart.lock), Umbrella Chart, & Library Charts di Helm](/blog/helm-k8s-06-subcharts-dependencies-library-charts-umbrella)
+- [07. Helm Hooks (Database Migration Otomatis), helm test, & Manajemen Secrets yang Aman di Produksi](/blog/helm-k8s-07-helm-hooks-tests-secrets-management)
+- [08. Helm di Produksi: OCI Registry (ghcr.io), values.schema.json, CI/CD GitHub Actions, Argo CD GitOps, & Checklist](/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`

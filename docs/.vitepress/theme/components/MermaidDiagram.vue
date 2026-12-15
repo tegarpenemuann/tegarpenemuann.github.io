@@ -20,18 +20,37 @@ async function renderDiagram() {
 
   try {
     const { default: mermaid } = await import('mermaid')
+    const dark = isDark.value
     mermaid.initialize({
       startOnLoad: false,
-      theme: isDark.value ? 'dark' : 'default',
+      theme: dark ? 'dark' : 'default',
       securityLevel: 'strict',
-      fontFamily: 'var(--vp-font-family-base)',
-      fontSize: 16,
+      fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, sans-serif',
+      fontSize: 15,
+      themeVariables: {
+        fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, sans-serif',
+        fontSize: '15px',
+        ...(dark
+          ? {
+              primaryTextColor: '#f1f5f9',
+              secondaryTextColor: '#e2e8f0',
+              tertiaryTextColor: '#e2e8f0',
+              lineColor: '#94a3b8'
+            }
+          : {
+              primaryTextColor: '#0f172a',
+              secondaryTextColor: '#1e293b',
+              tertiaryTextColor: '#1e293b',
+              lineColor: '#475569'
+            })
+      },
       flowchart: {
         useMaxWidth: false,
         htmlLabels: true,
+        wrappingWidth: 260,
         nodeSpacing: 45,
         rankSpacing: 55,
-        padding: 16
+        padding: 18
       },
       sequence: {
         useMaxWidth: false,
@@ -87,6 +106,23 @@ watch(isDark, renderDiagram)
   margin: 0 auto;
   max-width: none !important;
   height: auto;
+}
+
+/* VitePress `.vp-doc p` sets `margin: 16px 0; line-height: 28px`, which pushes
+   Mermaid v12's `<foreignObject><p>` node labels downward and clips them! */
+.mmd-svg :deep(p) {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
+}
+
+.mmd-svg :deep(.nodeLabel),
+.mmd-svg :deep(.edgeLabel) {
+  line-height: 1.4 !important;
+}
+
+.mmd-svg :deep(foreignObject) {
+  overflow: visible;
 }
 
 .mmd-loading {

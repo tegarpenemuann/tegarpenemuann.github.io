@@ -129,6 +129,10 @@ projects:
     demoLabel: Unduh APK v1.1.0 (20 MB)
 
 articles:
+  - meta: 8 Bagian · Cloud & DevOps (Kubernetes)
+    title: "Belajar Helm untuk Kubernetes dari Dasar hingga Produksi"
+    link: /blog/helm-k8s-01-pengenalan-helm-arsitektur-install
+    desc: "Panduan lengkap Helm v3 di Kubernetes: Artifact Hub, --atomic upgrade/rollback, Go Template & Sprig, multi-env values, Chart API (Probes, checksum/config, Ingress, HPA), Subcharts & Library Charts, DB Migration Hooks, OCI Registry, & Argo CD."
   - meta: 8 Bagian · AuthZ & Security (Go)
     title: "Belajar Casbin & Casbin Editor dari Dasar hingga Proyek Go Clean Architecture"
     link: /blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn

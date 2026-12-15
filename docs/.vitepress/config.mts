@@ -494,6 +494,20 @@ export default defineConfig({
                 { text: '08. Redis Watcher, Unit Test, & Produksi', link: '/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist' }
               ]
             },
+            {
+              text: 'Belajar Helm untuk Kubernetes',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan Helm v3, Arsitektur, & Install', link: '/blog/helm-k8s-01-pengenalan-helm-arsitektur-install' },
+                { text: '02. Artifact Hub, Custom Values, & Rollback', link: '/blog/helm-k8s-02-menggunakan-chart-publik-artifacthub-upgrade-rollback' },
+                { text: '03. helm create, Chart.yaml, & Multi-Env Values', link: '/blog/helm-k8s-03-struktur-chart-helm-create-values-multi-env' },
+                { text: '04. Go Template, Sprig, Flow, & _helpers.tpl', link: '/blog/helm-k8s-04-go-template-sprig-flow-control-named-templates' },
+                { text: '05. Studi Kasus Chart API: Probes, Ingress, HPA', link: '/blog/helm-k8s-05-studi-kasus-step-by-step-chart-api-go-postgres-ingress' },
+                { text: '06. Subcharts, Chart.lock, Umbrella, & Library', link: '/blog/helm-k8s-06-subcharts-dependencies-library-charts-umbrella' },
+                { text: '07. Helm Hooks (DB Migrate), Tests, & Secrets', link: '/blog/helm-k8s-07-helm-hooks-tests-secrets-management' },
+                { text: '08. OCI Registry, Schema, CI/CD, & Argo CD', link: '/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -960,6 +974,20 @@ export default defineConfig({
                 { text: '06. Project (3/4): Gin Middleware & /me/permissions', link: '/en/blog/casbin-dasar-06-gin-middleware-authz-multi-tenant-rbac-api' },
                 { text: '07. Project (4/4): main.go, Docker, & Live curl', link: '/en/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata' },
                 { text: '08. Redis Watcher, Unit Tests, & Production', link: '/en/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist' }
+              ]
+            },
+            {
+              text: 'Learning Helm for Kubernetes',
+              collapsed: true,
+              items: [
+                { text: '01. Helm v3 Intro, Architecture, & Install', link: '/en/blog/helm-k8s-01-pengenalan-helm-arsitektur-install' },
+                { text: '02. Artifact Hub, Custom Values, & Rollback', link: '/en/blog/helm-k8s-02-menggunakan-chart-publik-artifacthub-upgrade-rollback' },
+                { text: '03. helm create, Chart.yaml, & Multi-Env Values', link: '/en/blog/helm-k8s-03-struktur-chart-helm-create-values-multi-env' },
+                { text: '04. Go Templates, Sprig, Flow, & _helpers.tpl', link: '/en/blog/helm-k8s-04-go-template-sprig-flow-control-named-templates' },
+                { text: '05. API Chart Case Study: Probes, Ingress, HPA', link: '/en/blog/helm-k8s-05-studi-kasus-step-by-step-chart-api-go-postgres-ingress' },
+                { text: '06. Subcharts, Chart.lock, Umbrella, & Library', link: '/en/blog/helm-k8s-06-subcharts-dependencies-library-charts-umbrella' },
+                { text: '07. Helm Hooks (DB Migrate), Tests, & Secrets', link: '/en/blog/helm-k8s-07-helm-hooks-tests-secrets-management' },
+                { text: '08. OCI Registry, Schema, CI/CD, & Argo CD', link: '/en/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist' }
               ]
             },
             // Add other article groups here if needed.

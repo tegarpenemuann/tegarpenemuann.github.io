@@ -129,6 +129,10 @@ projects:
     demoLabel: Download APK v1.1.0 (20 MB)
 
 articles:
+  - meta: 8 Parts · Cloud & DevOps (Kubernetes)
+    title: "Learning Helm for Kubernetes from Scratch to Production"
+    link: /en/blog/helm-k8s-01-pengenalan-helm-arsitektur-install
+    desc: "Complete Helm v3 guide for Kubernetes: Artifact Hub, --atomic upgrade/rollback, Go Templates & Sprig, multi-env values, production API Charts (Probes, checksum/config, Ingress, HPA), Subcharts & Library Charts, DB Migration Hooks, OCI Registry, & Argo CD."
   - meta: 8 Parts · AuthZ & Security (Go)
     title: "Learning Casbin & Casbin Editor from Scratch to Go Clean Architecture Project"
     link: /en/blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn
