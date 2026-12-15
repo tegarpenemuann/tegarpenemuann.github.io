@@ -466,6 +466,34 @@ export default defineConfig({
                 { text: '09. QR Code (Scan/Gen) & Google Maps', link: '/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi' }
               ]
             },
+            {
+              text: 'Belajar OpenTelemetry (Go, Jaeger, Loki, Grafana)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan OTel & 3 Pilar Observability', link: '/blog/otel-go-01-pengenalan-observability-tiga-pilar-arsitektur' },
+                { text: '02. Docker Compose: Collector, Jaeger, Loki, Grafana', link: '/blog/otel-go-02-docker-compose-collector-jaeger-prometheus-loki-grafana' },
+                { text: '03. Go Clean Arch (Gin + GORM) & OTel SDK', link: '/blog/otel-go-03-setup-go-clean-architecture-gin-gorm-otel-sdk' },
+                { text: '04. Tracing: otelgin, otelgorm, & Jaeger UI', link: '/blog/otel-go-04-distributed-tracing-gin-gorm-custom-span' },
+                { text: '05. Logging: slog + otelslog + trace_id ke Loki', link: '/blog/otel-go-05-structured-logging-slog-trace-correlation-loki' },
+                { text: '06. Metrics: RED, Histogram, PromQL, & Exemplars', link: '/blog/otel-go-06-metrics-red-method-custom-counter-histogram-grafana' },
+                { text: '07. Studi Kasus Order API & Live Troubleshooting', link: '/blog/otel-go-07-studi-kasus-order-api-clean-arch-full-instrumentation' },
+                { text: '08. Tail Sampling, Cardinality, PII, & Produksi', link: '/blog/otel-go-08-sampling-cardinality-security-production-checklist' }
+              ]
+            },
+            {
+              text: 'Belajar Casbin & Casbin Editor (Go)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan Casbin & PERM Metamodel', link: '/blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn' },
+                { text: '02. Panduan Casbin Online Editor & Simulasi', link: '/blog/casbin-dasar-02-panduan-casbin-editor-simulasi-live' },
+                { text: '03. Peta 7 Model: ACL, RBAC, Domains, ABAC, Deny', link: '/blog/casbin-dasar-03-peta-lengkap-model-casbin-acl-rbac-abac-restful' },
+                { text: '04. Proyek (1/4): Setup Go, Viper, & model.conf', link: '/blog/casbin-dasar-04-step-by-step-setup-project-go-clean-arch-viper-docker' },
+                { text: '05. Proyek (2/4): SyncedEnforcer & GORM Adapter', link: '/blog/casbin-dasar-05-enforcer-gorm-adapter-postgresql-seeder' },
+                { text: '06. Proyek (3/4): Gin Middleware & /me/permissions', link: '/blog/casbin-dasar-06-gin-middleware-authz-multi-tenant-rbac-api' },
+                { text: '07. Proyek (4/4): main.go, Docker, & Uji curl', link: '/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata' },
+                { text: '08. Redis Watcher, Unit Test, & Produksi', link: '/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -904,6 +932,34 @@ export default defineConfig({
                 { text: '07. Google Stitch, Antigravity, & clasp Flow', link: '/en/blog/appscript-dasar-07-workflow-modern-google-stitch-antigravity-clasp' },
                 { text: '08. PDF OCR to Auto-Fill Form & Sheets', link: '/en/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets' },
                 { text: '09. QR Codes (Gen/Scan) & Google Maps', link: '/en/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi' }
+              ]
+            },
+            {
+              text: 'OpenTelemetry (Go, Jaeger, Loki, Grafana)',
+              collapsed: true,
+              items: [
+                { text: '01. OTel Intro & 3 Pillars of Observability', link: '/en/blog/otel-go-01-pengenalan-observability-tiga-pilar-arsitektur' },
+                { text: '02. Docker Compose: Collector, Jaeger, Loki, Grafana', link: '/en/blog/otel-go-02-docker-compose-collector-jaeger-prometheus-loki-grafana' },
+                { text: '03. Go Clean Arch (Gin + GORM) & OTel SDK', link: '/en/blog/otel-go-03-setup-go-clean-architecture-gin-gorm-otel-sdk' },
+                { text: '04. Tracing: otelgin, otelgorm, & Jaeger UI', link: '/en/blog/otel-go-04-distributed-tracing-gin-gorm-custom-span' },
+                { text: '05. Logging: slog + otelslog + trace_id to Loki', link: '/en/blog/otel-go-05-structured-logging-slog-trace-correlation-loki' },
+                { text: '06. Metrics: RED, Histograms, PromQL, & Exemplars', link: '/en/blog/otel-go-06-metrics-red-method-custom-counter-histogram-grafana' },
+                { text: '07. Order API Case Study & Live Troubleshooting', link: '/en/blog/otel-go-07-studi-kasus-order-api-clean-arch-full-instrumentation' },
+                { text: '08. Tail Sampling, Cardinality, PII, & Production', link: '/en/blog/otel-go-08-sampling-cardinality-security-production-checklist' }
+              ]
+            },
+            {
+              text: 'Casbin & Casbin Editor (Go)',
+              collapsed: true,
+              items: [
+                { text: '01. Casbin Intro & PERM Metamodel', link: '/en/blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn' },
+                { text: '02. Casbin Online Editor & Live Labs', link: '/en/blog/casbin-dasar-02-panduan-casbin-editor-simulasi-live' },
+                { text: '03. All 7 Models: ACL, RBAC, Domains, ABAC, Deny', link: '/en/blog/casbin-dasar-03-peta-lengkap-model-casbin-acl-rbac-abac-restful' },
+                { text: '04. Project (1/4): Go Setup, Viper, & model.conf', link: '/en/blog/casbin-dasar-04-step-by-step-setup-project-go-clean-arch-viper-docker' },
+                { text: '05. Project (2/4): SyncedEnforcer & GORM Adapter', link: '/en/blog/casbin-dasar-05-enforcer-gorm-adapter-postgresql-seeder' },
+                { text: '06. Project (3/4): Gin Middleware & /me/permissions', link: '/en/blog/casbin-dasar-06-gin-middleware-authz-multi-tenant-rbac-api' },
+                { text: '07. Project (4/4): main.go, Docker, & Live curl', link: '/en/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata' },
+                { text: '08. Redis Watcher, Unit Tests, & Production', link: '/en/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist' }
               ]
             },
             // Add other article groups here if needed.

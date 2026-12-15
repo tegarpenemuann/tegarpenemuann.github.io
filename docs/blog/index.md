@@ -389,6 +389,32 @@ Seri sembilan bagian ramah pemula dan **100% gratis tanpa layanan berbayar** (cu
 - [08. Membaca PDF Otomatis (OCR Drive API v3 + Regex): Auto-Fill Form Web App & Simpan ke Google Sheets](/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets)
 - [09. QR Code (Generate Tiket/PDF & Scan Kamera HP) + Integrasi Google Maps (Maps Geocoding, Geofencing, & Static Map)](/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi)
 
+## Seri: Belajar OpenTelemetry & Full Observability dengan Golang (Gin, GORM, Jaeger, Loki, Prometheus, & Grafana)
+
+Seri delapan bagian step-by-step untuk membangun **Full Observability (Traces, Logs, & Metrics)** di **Go Clean Architecture (Gin + GORM + PostgreSQL)** menggunakan **OpenTelemetry (`opentelemetry.io`)** dan **Docker Compose**: arsitektur 3 pilar + OTel Collector, stack **Jaeger + Prometheus + Grafana Loki 3.x + Grafana auto-provisioned**, distributed tracing `otelgin` + `otelgorm` + custom span, structured logging `log/slog` + `otelslog` + korelasi `trace_id`, metrik RED + Exemplars, studi kasus Order API + `otelhttp`, hingga **Tail-Based Sampling**, anti high-cardinality, & PII redaction!
+
+- [01. Pengenalan OpenTelemetry & 3 Pilar Observability (Traces, Metrics, Logs) untuk Backend Go](/blog/otel-go-01-pengenalan-observability-tiga-pilar-arsitektur)
+- [02. Setup Observability Stack di Docker Compose: OTel Collector, Jaeger, Prometheus, Loki, Grafana, & PostgreSQL](/blog/otel-go-02-docker-compose-collector-jaeger-prometheus-loki-grafana)
+- [03. Setup Proyek Go Clean Architecture (Gin + GORM) & Bootstrap OpenTelemetry SDK (Traces, Metrics, Logs)](/blog/otel-go-03-setup-go-clean-architecture-gin-gorm-otel-sdk)
+- [04. Distributed Tracing di Gin & GORM: Auto-Instrumentation, Custom Span Usecase, & Waterfall Jaeger UI](/blog/otel-go-04-distributed-tracing-gin-gorm-custom-span)
+- [05. Structured Logging (log/slog) + Trace Correlation (trace_id & span_id) ke Grafana Loki](/blog/otel-go-05-structured-logging-slog-trace-correlation-loki)
+- [06. Metrics (RED Method, Custom Counter & Histogram, PromQL, & Exemplars) di Prometheus & Grafana](/blog/otel-go-06-metrics-red-method-custom-counter-histogram-grafana)
+- [07. Studi Kasus End-to-End: Order API Go Clean Architecture, Context Propagation (otelhttp), Dockerfile, & Troubleshooting Live](/blog/otel-go-07-studi-kasus-order-api-clean-arch-full-instrumentation)
+- [08. OpenTelemetry di Produksi: Tail-Based Sampling, Anti High-Cardinality, PII Redaction, Alerting, & Checklist](/blog/otel-go-08-sampling-cardinality-security-production-checklist)
+
+## Seri: Belajar Casbin & Casbin Editor dari Dasar hingga Proyek Go Clean Architecture (ACL, RBAC, Multi-Tenant, ABAC, & Deny-Override)
+
+Seri delapan bagian step-by-step untuk memahami hak akses (Authorization) dengan **Casbin (`casbin.org`)** dan **Casbin Online Editor (`editor.casbin.org`)** dari nol sampai proyek nyata **Go Clean Architecture (Gin + GORM + Viper + PostgreSQL + Docker)**: PERM Metamodel, simulasi live di Casbin Editor, peta lengkap 7 keluarga model (ACL, RBAC, Multi-Tenant Domains, ABAC, RESTful, Deny-Override, Hybrid), setup folder + Viper nested struct, `SyncedEnforcer` + `gorm-adapter/v3`, middleware Gin + `/me/permissions`, uji live `curl`, hingga **Redis Watcher** & unit test CI/CD!
+
+- [01. Pengenalan Casbin dari Nol: AuthN vs AuthZ, PERM Metamodel, & Arsitektur Enforcer](/blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn)
+- [02. Panduan Lengkap Casbin Online Editor (editor.casbin.org): Memahami Panel, Model Gallery, & Simulasi Live](/blog/casbin-dasar-02-panduan-casbin-editor-simulasi-live)
+- [03. Peta Lengkap Semua Macam Model di Casbin: ACL, RBAC, Multi-Tenant Domains, ABAC, RESTful, Deny-Override, & Hybrid](/blog/casbin-dasar-03-peta-lengkap-model-casbin-acl-rbac-abac-restful)
+- [04. Step-by-Step Proyek Casbin (1/4): Setup Environment, Folder Go Clean Architecture, Docker Postgres, Viper Nested Struct, & casbin_model.conf](/blog/casbin-dasar-04-step-by-step-setup-project-go-clean-arch-viper-docker)
+- [05. Step-by-Step Proyek Casbin (2/4): SyncedEnforcer, GORM Adapter PostgreSQL (casbin_rule), Seeder, & Authz Service](/blog/casbin-dasar-05-enforcer-gorm-adapter-postgresql-seeder)
+- [06. Step-by-Step Proyek Casbin (3/4): Gin AuthZ Middleware, Admin CRUD Role/Policy API, & Endpoint /me/permissions](/blog/casbin-dasar-06-gin-middleware-authz-multi-tenant-rbac-api)
+- [07. Step-by-Step Proyek Casbin (4/4): Wiring main.go, Uji Jalan Lokal, Multi-Stage Dockerfile, & Simulasi Live curl](/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata)
+- [08. Production Ready Casbin: Redis Watcher Multi-Pod, Unit Testing Model, Performa Caching, & Checklist Keamanan](/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`

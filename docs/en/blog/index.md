@@ -389,6 +389,32 @@ A beginner-friendly nine-part guide that is **100% free with zero paid services*
 - [08. Reading PDFs Automatically (Drive API v3 OCR + Regex): Auto-Fill Web App Forms & Save to Google Sheets](/en/blog/appscript-dasar-08-baca-pdf-ocr-autofill-form-sheets)
 - [09. QR Codes (PDF/Ticket Generation & Mobile Camera Scanning) + Google Maps (Maps Geocoding, Geofencing, & Static Maps)](/en/blog/appscript-dasar-09-qrcode-dan-google-maps-absensi-lokasi)
 
+## Series: OpenTelemetry & Full Observability with Golang (Gin, GORM, Jaeger, Loki, Prometheus, & Grafana)
+
+An eight-part step-by-step guide to building **Full Observability (Traces, Logs, & Metrics)** in **Go Clean Architecture (Gin + GORM + PostgreSQL)** with **OpenTelemetry (`opentelemetry.io`)** and **Docker Compose**: 3-pillar architecture + OTel Collector, **Jaeger + Prometheus + Grafana Loki 3.x + auto-provisioned Grafana**, distributed tracing with `otelgin` + `otelgorm` + custom spans, structured `log/slog` + `otelslog` + `trace_id` correlation, RED metrics + Exemplars, end-to-end Order API + `otelhttp`, plus **Tail-Based Sampling**, cardinality guardrails, & PII redaction!
+
+- [01. Introduction to OpenTelemetry & the 3 Pillars of Observability (Traces, Metrics, Logs) for Go Backends](/en/blog/otel-go-01-pengenalan-observability-tiga-pilar-arsitektur)
+- [02. Full Observability Stack in Docker Compose: OTel Collector, Jaeger, Prometheus, Loki, Grafana, & PostgreSQL](/en/blog/otel-go-02-docker-compose-collector-jaeger-prometheus-loki-grafana)
+- [03. Go Clean Architecture Setup (Gin + GORM) & Bootstrapping the OpenTelemetry SDK (Traces, Metrics, Logs)](/en/blog/otel-go-03-setup-go-clean-architecture-gin-gorm-otel-sdk)
+- [04. Distributed Tracing in Gin & GORM: Auto-Instrumentation, Custom Usecase Spans, & Jaeger Waterfall UI](/en/blog/otel-go-04-distributed-tracing-gin-gorm-custom-span)
+- [05. Structured Logging (log/slog) + Trace Correlation (trace_id & span_id) to Grafana Loki](/en/blog/otel-go-05-structured-logging-slog-trace-correlation-loki)
+- [06. Metrics (RED Method, Custom Counter & Histogram, PromQL, & Exemplars) in Prometheus & Grafana](/en/blog/otel-go-06-metrics-red-method-custom-counter-histogram-grafana)
+- [07. End-to-End Case Study: Go Clean Architecture Order API, Context Propagation (otelhttp), Dockerfile, & Live Troubleshooting](/en/blog/otel-go-07-studi-kasus-order-api-clean-arch-full-instrumentation)
+- [08. OpenTelemetry in Production: Tail-Based Sampling, Anti High-Cardinality, PII Redaction, Alerting, & Checklist](/en/blog/otel-go-08-sampling-cardinality-security-production-checklist)
+
+## Series: Learning Casbin & Casbin Editor from Scratch to Go Clean Architecture Project (ACL, RBAC, Multi-Tenant, ABAC, & Deny-Override)
+
+An eight-part step-by-step guide to authorization with **Casbin (`casbin.org`)** and the **Casbin Online Editor (`editor.casbin.org`)** from first principles to a real **Go Clean Architecture (Gin + GORM + Viper + PostgreSQL + Docker)** project: PERM Metamodel, live Casbin Editor simulations, full catalog of all 7 model families (ACL, RBAC, Multi-Tenant Domains, ABAC, RESTful, Deny-Override, Hybrid), folder scaffolding + Viper nested structs, `SyncedEnforcer` + `gorm-adapter/v3`, Gin middleware + `/me/permissions`, live `curl` testing, plus **Redis Watcher** & CI/CD unit tests!
+
+- [01. Introduction to Casbin from Scratch: AuthN vs AuthZ, PERM Metamodel, & Enforcer Architecture](/en/blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn)
+- [02. Complete Guide to the Casbin Online Editor (editor.casbin.org): Panels, Model Gallery, & Live Simulations](/en/blog/casbin-dasar-02-panduan-casbin-editor-simulasi-live)
+- [03. Complete Catalog of Casbin Access Control Models: ACL, RBAC, Multi-Tenant Domains, ABAC, RESTful, Deny-Override, & Hybrid](/en/blog/casbin-dasar-03-peta-lengkap-model-casbin-acl-rbac-abac-restful)
+- [04. Step-by-Step Casbin Project (1/4): Environment, Go Clean Architecture, Docker Postgres, Viper Nested Struct, & casbin_model.conf](/en/blog/casbin-dasar-04-step-by-step-setup-project-go-clean-arch-viper-docker)
+- [05. Step-by-Step Casbin Project (2/4): SyncedEnforcer, GORM PostgreSQL Adapter (casbin_rule), Seeder, & Authz Service](/en/blog/casbin-dasar-05-enforcer-gorm-adapter-postgresql-seeder)
+- [06. Step-by-Step Casbin Project (3/4): Gin AuthZ Middleware, Admin CRUD Role/Policy API, & /me/permissions Endpoint](/en/blog/casbin-dasar-06-gin-middleware-authz-multi-tenant-rbac-api)
+- [07. Step-by-Step Casbin Project (4/4): Wiring main.go, Local Run, Multi-Stage Dockerfile, & Live curl Testing](/en/blog/casbin-dasar-07-wiring-main-docker-uji-live-curl-skenario-nyata)
+- [08. Production Ready Casbin: Multi-Pod Redis Watcher, Model Unit Testing, Caching Performance, & Security Checklist](/en/blog/casbin-dasar-08-scaling-redis-watcher-testing-security-checklist)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`

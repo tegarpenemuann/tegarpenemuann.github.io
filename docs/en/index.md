@@ -129,6 +129,14 @@ projects:
     demoLabel: Download APK v1.1.0 (20 MB)
 
 articles:
+  - meta: 8 Parts · AuthZ & Security (Go)
+    title: "Learning Casbin & Casbin Editor from Scratch to Go Clean Architecture Project"
+    link: /en/blog/casbin-dasar-01-pengenalan-perm-metamodel-authz-vs-authn
+    desc: "Complete Casbin guide (PERM, editor.casbin.org, all 7 models: ACL, RBAC, Multi-Tenant Domains, ABAC, RESTful, Deny-Override) through a step-by-step Go Clean Architecture project (Gin, GORM Adapter, Viper, Docker, & Redis Watcher)."
+  - meta: 8 Parts · Observability (Go)
+    title: "OpenTelemetry & Full Observability with Go Clean Architecture (Gin, GORM, Jaeger, Loki, & Grafana)"
+    link: /en/blog/otel-go-01-pengenalan-observability-tiga-pilar-arsitektur
+    desc: "Complete Traces, Logs, & Metrics guide in Go (Gin + GORM + Docker Compose): OTel Collector, Jaeger, Prometheus, Loki 3.x OTLP, Grafana Trace-to-Logs & Exemplars, slog + otelslog, Order API case study, plus Tail Sampling & PII redaction."
   - meta: 9 Parts · Apps Script (100% Free)
     title: "Learning Google Apps Script from Scratch"
     link: /en/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar
