@@ -119,6 +119,14 @@ experience:
       - CI/CD
 
 projects:
+  - title: Rutinku (Offline Android)
+    url: /en/apps/rutinku
+    desc: "A 100% offline 24-hour weekly routine planner (Mon-Sun) backed by SQLite for Android: interactive timeline, automatic conflict splitting, category donut charts, custom emoji/color categories, & weekly reminders."
+    tags: [Android, SQLite, Offline-First, Routine Planner]
+    repo: /en/apps/rutinku
+    sourceLabel: Guide & Details
+    demo: /downloads/Rutinku-v1.0.0-arm64.apk
+    demoLabel: Download APK v1.0.0 (9.2 MB)
   - title: Pomodoro (Offline Android)
     url: /en/apps/pomodoro
     desc: "A 100% offline minimalist Pomodoro focus timer for Android: 3 modes (Pomodoro, Short/Long Break), auto-start flow, classic & custom audio alarms, independent alarm volume, and local auto-save."

@@ -56,6 +56,7 @@ export default defineConfig({
         sidebar: {
           '/apps/': [
             { text: 'Semua Aplikasi', link: '/apps/' },
+            { text: 'Rutinku', link: '/apps/rutinku' },
             { text: 'Pomodoro', link: '/apps/pomodoro' },
             { text: 'Flip Time', link: '/apps/fliptime' },
             { text: 'Todo App', link: '/apps/todo' }
@@ -544,6 +545,7 @@ export default defineConfig({
         sidebar: {
           '/en/apps/': [
             { text: 'All Apps', link: '/en/apps/' },
+            { text: 'Rutinku', link: '/en/apps/rutinku' },
             { text: 'Pomodoro', link: '/en/apps/pomodoro' },
             { text: 'Flip Time', link: '/en/apps/fliptime' },
             { text: 'Todo App', link: '/en/apps/todo' }

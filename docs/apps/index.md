@@ -1,12 +1,21 @@
 ---
 title: "Aplikasi"
-description: "Daftar aplikasi Android offline buatan Tegar Penemuan (Pomodoro, Flip Time, & Todo App)."
+description: "Daftar aplikasi Android offline buatan Tegar Penemuan (Rutinku, Pomodoro, Flip Time, & Todo App)."
 aside: false
 ---
 
 # Aplikasi
 
 Kumpulan aplikasi Android ringan dan 100% offline. Pilih aplikasi di bawah untuk melihat detail fitur, cara install, atau langsung mengunduh file APK.
+
+## Rutinku
+
+Aplikasi perencana rutinitas mingguan 24 jam (Senin-Minggu) berbasis SQLite offline untuk Android dengan timeline interaktif, fitur Sisipkan jadwal bentrok, chart donat statistik kategori, dan pengingat mingguan ber-volume independen.
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/Rutinku-v1.0.0-arm64.apk" download="Rutinku-v1.0.0-arm64.apk">Unduh APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 9,2 MB · Android 5.0+ (ARM64) · <a href="/apps/rutinku">Detail &amp; Cara Install</a></span>
+</p>
 
 ## Pomodoro
 

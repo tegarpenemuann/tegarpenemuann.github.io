@@ -1,12 +1,21 @@
 ---
 title: "Apps"
-description: "Offline Android apps built by Tegar Penemuan (Pomodoro, Flip Time, & Todo App)."
+description: "Offline Android apps built by Tegar Penemuan (Rutinku, Pomodoro, Flip Time, & Todo App)."
 aside: false
 ---
 
 # Apps
 
 A collection of lightweight, 100% offline Android apps. Pick an app below to view features, installation steps, or download the APK directly.
+
+## Rutinku
+
+A 24-hour weekly routine planner (Monday-Sunday) for Android backed by local SQLite, featuring an interactive timeline, automatic conflict splitting, category donut charts, and weekly reminders with independent volume.
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/Rutinku-v1.0.0-arm64.apk" download="Rutinku-v1.0.0-arm64.apk">Download APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 9.2 MB · Android 5.0+ (ARM64) · <a href="/en/apps/rutinku">Details &amp; Install Guide</a></span>
+</p>
 
 ## Pomodoro
 
