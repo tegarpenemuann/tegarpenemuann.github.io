@@ -119,6 +119,22 @@ experience:
       - CI/CD
 
 projects:
+  - title: Pomodoro (Offline Android)
+    url: /en/apps/pomodoro
+    desc: "A 100% offline minimalist Pomodoro focus timer for Android: 3 modes (Pomodoro, Short/Long Break), auto-start flow, classic & custom audio alarms, independent alarm volume, and local auto-save."
+    tags: [Android, Offline-First, Productivity, Focus Timer]
+    repo: /en/apps/pomodoro
+    sourceLabel: Guide & Details
+    demo: /downloads/Pomodoro-v1.0.0-arm64.apk
+    demoLabel: Download APK v1.0.0 (8.2 MB)
+  - title: Flip Time (Offline Android)
+    url: /en/apps/fliptime
+    desc: "A distraction-free fullscreen 3D split-flap desk clock for Android with zero accounts or servers: 24h/AM-PM formats, keep awake, mechanical flip sound, orientation lock, and custom color or photo backgrounds."
+    tags: [Android, Offline-First, Minimalist, 3D Flip]
+    repo: /en/apps/fliptime
+    sourceLabel: Guide & Details
+    demo: /downloads/FlipTime-v1.0.0-arm64.apk
+    demoLabel: Download APK v1.0.0 (8.3 MB)
   - title: Todo App (Offline Android)
     url: /en/apps/todo
     desc: "A 100% offline Android task manager powered by local SQLite: multi-account support, pagination & infinite scroll, custom categories, fast filters, local due-time reminders, and PIN, Pattern, & Fingerprint app lock."

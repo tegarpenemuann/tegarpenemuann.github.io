@@ -119,6 +119,22 @@ experience:
       - CI/CD
 
 projects:
+  - title: Pomodoro (Android Offline)
+    url: /apps/pomodoro
+    desc: "Aplikasi timer fokus Pomodoro minimalis 100% offline untuk Android: 3 mode (Pomodoro, Short/Long Break), auto-start sesi, alarm weker klasik & custom audio, volume alarm independen, serta auto-save lokal."
+    tags: [Android, Offline-First, Productivity, Focus Timer]
+    repo: /apps/pomodoro
+    sourceLabel: Panduan & Detail
+    demo: /downloads/Pomodoro-v1.0.0-arm64.apk
+    demoLabel: Unduh APK v1.0.0 (8,2 MB)
+  - title: Flip Time (Android Offline)
+    url: /apps/fliptime
+    desc: "Aplikasi jam meja split-flap 3D minimalis layar penuh untuk Android tanpa akun & tanpa server: format 24 jam/AM-PM, keep awake, suara flip mekanis, orientasi fleksibel, serta kustomisasi warna & gambar latar."
+    tags: [Android, Offline-First, Minimalist, 3D Flip]
+    repo: /apps/fliptime
+    sourceLabel: Panduan & Detail
+    demo: /downloads/FlipTime-v1.0.0-arm64.apk
+    demoLabel: Unduh APK v1.0.0 (8,3 MB)
   - title: Todo App (Android Offline)
     url: /apps/todo
     desc: "Aplikasi manajemen tugas Android 100% offline berbasis SQLite lokal: multi-akun, pagination & infinite scroll, kategori, filter cepat, notifikasi pengingat lokal, serta kunci aplikasi PIN, Pola, & Sidik Jari."

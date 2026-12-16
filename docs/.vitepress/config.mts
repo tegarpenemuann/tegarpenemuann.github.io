@@ -47,13 +47,19 @@ export default defineConfig({
         // https://vitepress.dev/reference/default-theme-config
         nav: [
           { text: 'Portofolio', link: '/' },
-          { text: 'Aplikasi', link: '/apps/todo' },
+          { text: 'Aplikasi', link: '/apps/' },
           { text: 'Blog', link: '/blog/' }
         ],
 
-        // Sidebar hanya muncul di halaman /blog/.
+        // Sidebar muncul di halaman /apps/ dan /blog/.
         // Menambah artikel baru = tambah file .md, lalu tambahkan barisnya di sini.
         sidebar: {
+          '/apps/': [
+            { text: 'Semua Aplikasi', link: '/apps/' },
+            { text: 'Pomodoro', link: '/apps/pomodoro' },
+            { text: 'Flip Time', link: '/apps/fliptime' },
+            { text: 'Todo App', link: '/apps/todo' }
+          ],
           '/blog/': [
             {
               text: 'Belajar Golang dari Dasar',
@@ -531,11 +537,17 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Portfolio', link: '/en/' },
-          { text: 'Apps', link: '/en/apps/todo' },
+          { text: 'Apps', link: '/en/apps/' },
           { text: 'Blog', link: '/en/blog/' }
         ],
 
         sidebar: {
+          '/en/apps/': [
+            { text: 'All Apps', link: '/en/apps/' },
+            { text: 'Pomodoro', link: '/en/apps/pomodoro' },
+            { text: 'Flip Time', link: '/en/apps/fliptime' },
+            { text: 'Todo App', link: '/en/apps/todo' }
+          ],
           '/en/blog/': [
             {
               text: 'Learning Go from Scratch',
