@@ -10,7 +10,7 @@ Aplikasi todo harian untuk Android. Semua data tersimpan lokal di SQLite, 100% o
 
 <p class="app-dl-row">
   <a class="app-dl-btn" href="/downloads/TodoApp-v1.1.0-arm64.apk" download="TodoApp-v1.1.0-arm64.apk">Unduh APK v1.1.0</a>
-  <span class="app-dl-meta">v1.1.0 (Terbaru) · 19,8 MB · Android 6.0+ (ARM64)</span>
+  <span class="app-dl-meta">v1.1.0 (Terbaru) · 19,9 MB · Android 6.0+ (ARM64)</span>
 </p>
 
 ## Fitur

@@ -10,7 +10,7 @@ A daily todo app for Android. All data stays locally in SQLite, 100% offline wit
 
 <p class="app-dl-row">
   <a class="app-dl-btn" href="/downloads/TodoApp-v1.1.0-arm64.apk" download="TodoApp-v1.1.0-arm64.apk">Download APK v1.1.0</a>
-  <span class="app-dl-meta">v1.1.0 (Latest) · 19.8 MB · Android 6.0+ (ARM64)</span>
+  <span class="app-dl-meta">v1.1.0 (Latest) · 19.9 MB · Android 6.0+ (ARM64)</span>
 </p>
 
 ## Features
