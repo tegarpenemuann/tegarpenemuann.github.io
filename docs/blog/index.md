@@ -428,6 +428,19 @@ Seri delapan bagian step-by-step untuk menguasai **Helm v3 (`helm.sh`)** di Kube
 - [07. Helm Hooks (Database Migration Otomatis), helm test, & Manajemen Secrets yang Aman di Produksi](/blog/helm-k8s-07-helm-hooks-tests-secrets-management)
 - [08. Helm di Produksi: OCI Registry (ghcr.io), values.schema.json, CI/CD GitHub Actions, Argo CD GitOps, & Checklist](/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist)
 
+## Seri: Belajar ELK Stack Zero to Hero (Elasticsearch, Logstash, Kibana, Filebeat, & Golang)
+
+Seri delapan bagian step-by-step untuk menguasai **ELK Stack 8.x** di Docker Compose dan Golang: arsitektur **Elasticsearch + Logstash + Kibana + Filebeat** vs Grafana Loki, setup lokal ringan, **Inverted Index & Query DSL** (`text` vs `keyword`), pipeline **Grok & PII Masking**, **Kibana KQL & Lens Dashboard**, 2 studi kasus nyata di Go (**Centralized Logging Gin + `slog`** dan **Search Engine E-Commerce `go-elasticsearch/v8`** Autocomplete + Fuzzy), hingga **ILM, Heap Tuning, Anti Mapping Explosion, & TLS/RBAC**!
+
+- [01. Pengenalan ELK Stack Zero to Hero: Elasticsearch, Logstash, Kibana, Filebeat, & Perbandingan ELK vs Grafana Loki](/blog/elk-dasar-01-pengenalan-elk-stack-arsitektur-vs-loki)
+- [02. Setup ELK Stack 8.x di Docker Compose: Elasticsearch, Logstash, Kibana, & Filebeat Siap Pakai](/blog/elk-dasar-02-setup-docker-compose-elasticsearch-logstash-kibana-filebeat)
+- [03. Fondasi Elasticsearch: Inverted Index, Shards, Explicit Mapping (text vs keyword), Analyzer, & Query DSL](/blog/elk-dasar-03-fondasi-elasticsearch-inverted-index-mapping-query-dsl)
+- [04. Logstash & Filebeat Pipeline: Grok Parsing, JSON Filter, Mutate, & Masking Data Sensitif (PII)](/blog/elk-dasar-04-logstash-filebeat-pipeline-grok-filter-pii-masking)
+- [05. Kibana Mastery: Data Views, KQL (Kibana Query Language), Lens Dashboard, & Saved Searches](/blog/elk-dasar-05-kibana-mastery-data-views-kql-lens-dashboard)
+- [06. Studi Kasus 1: Centralized Logging dari Go Clean Architecture (Gin + log/slog JSON + Request ID -> Filebeat -> Kibana)](/blog/elk-dasar-06-studi-kasus-centralized-logging-go-gin-slog-filebeat)
+- [07. Studi Kasus 2: Search Engine E-Commerce di Golang (go-elasticsearch/v8) dengan Autocomplete, Fuzzy Typo Tolerance, & Faceted Aggregations](/blog/elk-dasar-07-studi-kasus-search-engine-ecommerce-go-elasticsearch-v8)
+- [08. ELK Stack di Produksi: ILM (Hot/Warm/Delete), Anti Mapping Explosion, JVM Heap Tuning, & Security TLS/RBAC](/blog/elk-dasar-08-ilm-heap-tuning-mapping-explosion-security-produksi)
+
 <!--
   Menambah artikel baru:
   1. Buat file baru di docs/blog/, misalnya `rest-api-di-go.md`

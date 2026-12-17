@@ -428,6 +428,19 @@ An eight-part step-by-step guide to mastering **Helm v3 (`helm.sh`)** on Kuberne
 - [07. Helm Hooks (Automated DB Migrations), helm test, & Secure Secrets Management in Production](/en/blog/helm-k8s-07-helm-hooks-tests-secrets-management)
 - [08. Production Helm: OCI Registry (ghcr.io), values.schema.json, GitHub Actions CI/CD, Argo CD GitOps, & Checklist](/en/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist)
 
+## Series: Learning ELK Stack Zero to Hero (Elasticsearch, Logstash, Kibana, Filebeat, & Golang)
+
+An eight-part step-by-step guide to mastering **ELK Stack 8.x** with Docker Compose and Go: **Elasticsearch + Logstash + Kibana + Filebeat** architecture vs Grafana Loki, lightweight local setup, **Inverted Index & Query DSL** (`text` vs `keyword`), **Grok & PII Masking** pipelines, **Kibana KQL & Lens Dashboards**, 2 real Go case studies (**Gin + `slog` Centralized Logging** and **`go-elasticsearch/v8` E-Commerce Search Engine** with Autocomplete & Fuzzy), plus **ILM, Heap Tuning, Mapping Explosion defenses, & TLS/RBAC**!
+
+- [01. Introduction to ELK Stack Zero to Hero: Elasticsearch, Logstash, Kibana, Filebeat, & ELK vs Grafana Loki](/en/blog/elk-dasar-01-pengenalan-elk-stack-arsitektur-vs-loki)
+- [02. Setting Up ELK Stack 8.x in Docker Compose: Ready-to-Use Elasticsearch, Logstash, Kibana, & Filebeat](/en/blog/elk-dasar-02-setup-docker-compose-elasticsearch-logstash-kibana-filebeat)
+- [03. Elasticsearch Fundamentals: Inverted Index, Shards, Explicit Mapping (text vs keyword), Analyzers, & Query DSL](/en/blog/elk-dasar-03-fondasi-elasticsearch-inverted-index-mapping-query-dsl)
+- [04. Logstash & Filebeat Pipeline: Grok Parsing, JSON Filter, Mutate, & Sensitive Data (PII) Masking](/en/blog/elk-dasar-04-logstash-filebeat-pipeline-grok-filter-pii-masking)
+- [05. Kibana Mastery: Data Views, KQL (Kibana Query Language), Lens Dashboards, & Saved Searches](/en/blog/elk-dasar-05-kibana-mastery-data-views-kql-lens-dashboard)
+- [06. Case Study 1: Centralized Logging from Go Clean Architecture (Gin + log/slog JSON + Request ID -> Filebeat -> Kibana)](/en/blog/elk-dasar-06-studi-kasus-centralized-logging-go-gin-slog-filebeat)
+- [07. Case Study 2: E-Commerce Search Engine in Go (go-elasticsearch/v8) with Autocomplete, Fuzzy Typo Tolerance, & Faceted Aggregations](/en/blog/elk-dasar-07-studi-kasus-search-engine-ecommerce-go-elasticsearch-v8)
+- [08. Production ELK Stack: ILM (Hot/Warm/Delete), Anti Mapping Explosion, JVM Heap Tuning, & TLS/RBAC Security](/en/blog/elk-dasar-08-ilm-heap-tuning-mapping-explosion-security-produksi)
+
 <!--
   Adding a new article:
   1. Create a new file in docs/en/blog/, e.g. `rest-api-in-go.md`

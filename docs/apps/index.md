@@ -1,12 +1,21 @@
 ---
 title: "Aplikasi"
-description: "Daftar aplikasi Android offline buatan Tegar Penemuan (Rutinku, Pomodoro, Flip Time, & Todo App)."
+description: "Daftar aplikasi Android offline buatan Tegar Penemuan (Catatan Keuangan, Rutinku, Pomodoro, Flip Time, & Todo App)."
 aside: false
 ---
 
 # Aplikasi
 
 Kumpulan aplikasi Android ringan dan 100% offline. Pilih aplikasi di bawah untuk melihat detail fitur, cara install, atau langsung mengunduh file APK.
+
+## Catatan Keuangan
+
+Aplikasi pencatat pemasukan dan pengeluaran harian 100% offline berbasis SQLite untuk Android tanpa iklan: chart donat ringkasan, filter periode & tanggal, kalender bulanan interaktif, serta ekspor ke Excel (`.xls`) dan PDF (`.pdf`).
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/CatatanKeuangan-v1.0.0-arm64.apk" download="CatatanKeuangan-v1.0.0-arm64.apk">Unduh APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 16,5 MB · Android 6.0+ (ARM64) · <a href="/apps/catatan-keuangan">Detail &amp; Cara Install</a></span>
+</p>
 
 ## Rutinku
 

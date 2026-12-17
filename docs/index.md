@@ -119,6 +119,14 @@ experience:
       - CI/CD
 
 projects:
+  - title: Catatan Keuangan (Android Offline)
+    url: /apps/catatan-keuangan
+    desc: "Aplikasi pencatat pemasukan & pengeluaran harian 100% offline berbasis SQLite tanpa iklan untuk Android: input cepat berformat ribuan, chart donat & filter periode, kalender bulanan interaktif, serta ekspor Excel (.xls) & PDF."
+    tags: [Android, SQLite, Offline-First, Finance]
+    repo: /apps/catatan-keuangan
+    sourceLabel: Panduan & Detail
+    demo: /downloads/CatatanKeuangan-v1.0.0-arm64.apk
+    demoLabel: Unduh APK v1.0.0 (16,5 MB)
   - title: Rutinku (Android Offline)
     url: /apps/rutinku
     desc: "Aplikasi perencana rutinitas mingguan 24 jam (Senin-Minggu) 100% offline berbasis SQLite untuk Android: timeline interaktif, sisip jadwal otomatis, chart donat statistik kategori, kategori emoji/warna custom, & pengingat mingguan."
@@ -153,6 +161,10 @@ projects:
     demoLabel: Unduh APK v1.1.0 (20 MB)
 
 articles:
+  - meta: 8 Bagian · Search & Observability
+    title: "Belajar ELK Stack Zero to Hero (Elasticsearch, Logstash, Kibana, Filebeat, & Golang)"
+    link: /blog/elk-dasar-01-pengenalan-elk-stack-arsitektur-vs-loki
+    desc: "Panduan lengkap ELK Stack 8.x di Docker Compose & Go: Inverted Index & Query DSL, Logstash Grok + PII Masking, Kibana KQL & Lens, Centralized Logging Gin + slog, Search Engine E-Commerce (Autocomplete & Fuzzy), hingga ILM & Heap Tuning."
   - meta: 8 Bagian · Cloud & DevOps (Kubernetes)
     title: "Belajar Helm untuk Kubernetes dari Dasar hingga Produksi"
     link: /blog/helm-k8s-01-pengenalan-helm-arsitektur-install

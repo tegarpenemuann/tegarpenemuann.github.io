@@ -1059,3 +1059,28 @@ html:not(.dark) .vp-doc .app-dl-btn:hover {
   font-size: 0.8125rem;
   color: var(--vp-c-text-2);
 }
+
+/* --------------------------------------------------------------------------
+   Article Read-Aloud live highlight (block + CSS Custom Highlight word)
+   -------------------------------------------------------------------------- */
+
+.vp-doc .ar-reading-block {
+  border-radius: 6px;
+  background-color: var(--vp-c-brand-soft);
+  box-shadow: -4px 0 0 0 var(--vp-c-brand-1), 0 0 0 5px var(--vp-c-brand-soft);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vp-doc.ar-active-doc p,
+.vp-doc.ar-active-doc li,
+.vp-doc.ar-active-doc h1,
+.vp-doc.ar-active-doc h2,
+.vp-doc.ar-active-doc h3,
+.vp-doc.ar-active-doc h4 {
+  cursor: pointer;
+}
+
+::highlight(ar-word) {
+  background-color: var(--vp-c-brand-1);
+  color: #ffffff;
+}

@@ -56,6 +56,7 @@ export default defineConfig({
         sidebar: {
           '/apps/': [
             { text: 'Semua Aplikasi', link: '/apps/' },
+            { text: 'Catatan Keuangan', link: '/apps/catatan-keuangan' },
             { text: 'Rutinku', link: '/apps/rutinku' },
             { text: 'Pomodoro', link: '/apps/pomodoro' },
             { text: 'Flip Time', link: '/apps/fliptime' },
@@ -515,6 +516,20 @@ export default defineConfig({
                 { text: '08. OCI Registry, Schema, CI/CD, & Argo CD', link: '/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist' }
               ]
             },
+            {
+              text: 'Belajar ELK Stack (Elasticsearch, Logstash, Kibana)',
+              collapsed: true,
+              items: [
+                { text: '01. Pengenalan ELK Stack & ELK vs Loki', link: '/blog/elk-dasar-01-pengenalan-elk-stack-arsitektur-vs-loki' },
+                { text: '02. Setup ELK 8.x di Docker Compose', link: '/blog/elk-dasar-02-setup-docker-compose-elasticsearch-logstash-kibana-filebeat' },
+                { text: '03. Inverted Index, Mapping, & Query DSL', link: '/blog/elk-dasar-03-fondasi-elasticsearch-inverted-index-mapping-query-dsl' },
+                { text: '04. Logstash Grok, Filter, & PII Masking', link: '/blog/elk-dasar-04-logstash-filebeat-pipeline-grok-filter-pii-masking' },
+                { text: '05. Kibana: Data Views, KQL, & Lens', link: '/blog/elk-dasar-05-kibana-mastery-data-views-kql-lens-dashboard' },
+                { text: '06. Studi Kasus 1: Logging Go + Filebeat', link: '/blog/elk-dasar-06-studi-kasus-centralized-logging-go-gin-slog-filebeat' },
+                { text: '07. Studi Kasus 2: Search Engine E-Commerce Go', link: '/blog/elk-dasar-07-studi-kasus-search-engine-ecommerce-go-elasticsearch-v8' },
+                { text: '08. ILM, Heap Tuning, Mapping, & Security', link: '/blog/elk-dasar-08-ilm-heap-tuning-mapping-explosion-security-produksi' }
+              ]
+            },
             // Tambahkan grup artikel lain di sini bila diperlukan.
           ]
         },
@@ -545,6 +560,7 @@ export default defineConfig({
         sidebar: {
           '/en/apps/': [
             { text: 'All Apps', link: '/en/apps/' },
+            { text: 'Catatan Keuangan', link: '/en/apps/catatan-keuangan' },
             { text: 'Rutinku', link: '/en/apps/rutinku' },
             { text: 'Pomodoro', link: '/en/apps/pomodoro' },
             { text: 'Flip Time', link: '/en/apps/fliptime' },
@@ -1002,6 +1018,20 @@ export default defineConfig({
                 { text: '06. Subcharts, Chart.lock, Umbrella, & Library', link: '/en/blog/helm-k8s-06-subcharts-dependencies-library-charts-umbrella' },
                 { text: '07. Helm Hooks (DB Migrate), Tests, & Secrets', link: '/en/blog/helm-k8s-07-helm-hooks-tests-secrets-management' },
                 { text: '08. OCI Registry, Schema, CI/CD, & Argo CD', link: '/en/blog/helm-k8s-08-oci-registry-cicd-github-actions-argocd-checklist' }
+              ]
+            },
+            {
+              text: 'ELK Stack (Elasticsearch, Logstash, Kibana)',
+              collapsed: true,
+              items: [
+                { text: '01. ELK Stack Intro & ELK vs Loki', link: '/en/blog/elk-dasar-01-pengenalan-elk-stack-arsitektur-vs-loki' },
+                { text: '02. ELK 8.x Docker Compose Setup', link: '/en/blog/elk-dasar-02-setup-docker-compose-elasticsearch-logstash-kibana-filebeat' },
+                { text: '03. Inverted Index, Mapping, & Query DSL', link: '/en/blog/elk-dasar-03-fondasi-elasticsearch-inverted-index-mapping-query-dsl' },
+                { text: '04. Logstash Grok, Filters, & PII Masking', link: '/en/blog/elk-dasar-04-logstash-filebeat-pipeline-grok-filter-pii-masking' },
+                { text: '05. Kibana: Data Views, KQL, & Lens', link: '/en/blog/elk-dasar-05-kibana-mastery-data-views-kql-lens-dashboard' },
+                { text: '06. Case Study 1: Go Logging + Filebeat', link: '/en/blog/elk-dasar-06-studi-kasus-centralized-logging-go-gin-slog-filebeat' },
+                { text: '07. Case Study 2: Go E-Commerce Search', link: '/en/blog/elk-dasar-07-studi-kasus-search-engine-ecommerce-go-elasticsearch-v8' },
+                { text: '08. ILM, Heap Tuning, Mapping, & Security', link: '/en/blog/elk-dasar-08-ilm-heap-tuning-mapping-explosion-security-produksi' }
               ]
             },
             // Add other article groups here if needed.

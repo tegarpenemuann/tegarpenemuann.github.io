@@ -1,12 +1,21 @@
 ---
 title: "Apps"
-description: "Offline Android apps built by Tegar Penemuan (Rutinku, Pomodoro, Flip Time, & Todo App)."
+description: "Offline Android apps built by Tegar Penemuan (Catatan Keuangan, Rutinku, Pomodoro, Flip Time, & Todo App)."
 aside: false
 ---
 
 # Apps
 
 A collection of lightweight, 100% offline Android apps. Pick an app below to view features, installation steps, or download the APK directly.
+
+## Catatan Keuangan
+
+A 100% offline, ad-free daily income and expense tracker for Android backed by SQLite: summary donut charts, flexible period & date filters, interactive monthly calendar, and direct export to Excel (`.xls`) and PDF (`.pdf`).
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/CatatanKeuangan-v1.0.0-arm64.apk" download="CatatanKeuangan-v1.0.0-arm64.apk">Download APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 16.5 MB · Android 6.0+ (ARM64) · <a href="/en/apps/catatan-keuangan">Details &amp; Install Guide</a></span>
+</p>
 
 ## Rutinku
 
