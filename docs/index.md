@@ -121,6 +121,7 @@ experience:
 projects:
   - title: Tiup Lilin (Android Offline)
     url: /apps/tiup-lilin
+    image: /images/apps/tiup-lilin.jpg
     desc: "Aplikasi simulator tiup lilin ulang tahun interaktif 100% offline untuk Android: 2 lilin angka (0-9), korek interaktif, lagu Happy Birthday otomatis, deteksi tiupan mikrofon dual-mic, serta animasi balon, confetti, & kembang api."
     tags: [Android, Offline-First, Microphone, Interactive]
     repo: /apps/tiup-lilin
@@ -129,6 +130,7 @@ projects:
     demoLabel: Unduh APK v1.0.0 (17,1 MB)
   - title: Lumina (Android Offline)
     url: /apps/lumina
+    image: /images/apps/lumina.jpg
     desc: "Aplikasi running teks LED layar penuh 100% offline berbasis SQLite tanpa iklan untuk Android: pratinjau interaktif pan & pinch-zoom, teks berjalan mulus tanpa jeda kosong, kontrol warna & efek kedip, serta preset tersimpan."
     tags: [Android, SQLite, Offline-First, LED Banner]
     repo: /apps/lumina
@@ -137,6 +139,7 @@ projects:
     demoLabel: Unduh APK v1.0.0 (16,3 MB)
   - title: Catatan Keuangan (Android Offline)
     url: /apps/catatan-keuangan
+    image: /images/apps/catatan-keuangan.jpg
     desc: "Aplikasi pencatat pemasukan & pengeluaran harian 100% offline berbasis SQLite tanpa iklan untuk Android: input cepat berformat ribuan, chart donat & filter periode, kalender bulanan interaktif, serta ekspor Excel (.xls) & PDF."
     tags: [Android, SQLite, Offline-First, Finance]
     repo: /apps/catatan-keuangan
@@ -145,6 +148,7 @@ projects:
     demoLabel: Unduh APK v1.0.0 (16,5 MB)
   - title: Rutinku (Android Offline)
     url: /apps/rutinku
+    image: /images/apps/rutinku.jpg
     desc: "Aplikasi perencana rutinitas mingguan 24 jam (Senin-Minggu) 100% offline berbasis SQLite untuk Android: timeline interaktif, sisip jadwal otomatis, chart donat statistik kategori, kategori emoji/warna custom, & pengingat mingguan."
     tags: [Android, SQLite, Offline-First, Routine Planner]
     repo: /apps/rutinku
@@ -153,6 +157,7 @@ projects:
     demoLabel: Unduh APK v1.0.0 (9,2 MB)
   - title: Pomodoro (Android Offline)
     url: /apps/pomodoro
+    image: /images/apps/pomodoro.jpg
     desc: "Aplikasi timer fokus Pomodoro minimalis 100% offline untuk Android: 3 mode (Pomodoro, Short/Long Break), auto-start sesi, alarm weker klasik & custom audio, volume alarm independen, serta auto-save lokal."
     tags: [Android, Offline-First, Productivity, Focus Timer]
     repo: /apps/pomodoro
@@ -161,6 +166,7 @@ projects:
     demoLabel: Unduh APK v1.0.0 (8,2 MB)
   - title: Flip Time (Android Offline)
     url: /apps/fliptime
+    image: /images/apps/fliptime.jpg
     desc: "Aplikasi jam meja split-flap 3D minimalis layar penuh untuk Android tanpa akun & tanpa server: format 24 jam/AM-PM, keep awake, suara flip mekanis, orientasi fleksibel, serta kustomisasi warna & gambar latar."
     tags: [Android, Offline-First, Minimalist, 3D Flip]
     repo: /apps/fliptime
@@ -169,6 +175,7 @@ projects:
     demoLabel: Unduh APK v1.0.0 (8,3 MB)
   - title: Todo App (Android Offline)
     url: /apps/todo
+    image: /images/apps/todo.jpg
     desc: "Aplikasi manajemen tugas Android 100% offline berbasis SQLite lokal: multi-akun, pagination & infinite scroll, kategori, filter cepat, notifikasi pengingat lokal, serta kunci aplikasi PIN, Pola, & Sidik Jari."
     tags: [Android, SQLite, Offline-First, Biometric]
     repo: /apps/todo

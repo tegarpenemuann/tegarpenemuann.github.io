@@ -13,6 +13,12 @@ Aplikasi todo harian untuk Android. Semua data tersimpan lokal di SQLite, 100% o
   <span class="app-dl-meta">v1.1.0 (Terbaru) · 19,9 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/todo.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/todo.jpg" alt="Poster aplikasi Todo App" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - Akun lokal, foto profil, dan multi-akun di perangkat.

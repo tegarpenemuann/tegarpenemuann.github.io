@@ -13,6 +13,12 @@ Aplikasi pencatat pemasukan dan pengeluaran harian untuk Android. Desain bersih 
   <span class="app-dl-meta">v1.0.0 (Terbaru) · 16,5 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/catatan-keuangan.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/catatan-keuangan.jpg" alt="Poster aplikasi Catatan Keuangan" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - **Pencatatan cepat pemasukan & pengeluaran** lewat tombol **+ Catat** dengan format ribuan otomatis (`45.000`, `4.200.000`), pintasan tanggal **Hari Ini** / **Kemarin**, serta edit dan hapus transaksi kapan saja.

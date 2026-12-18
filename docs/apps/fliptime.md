@@ -13,6 +13,12 @@ Aplikasi jam meja flip time minimalis untuk Android. Tampilan layar penuh bebas 
   <span class="app-dl-meta">v1.0.0 (Terbaru) · 8,3 MB · Android 5.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/fliptime.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/fliptime.jpg" alt="Poster aplikasi Flip Time" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - Tampilan split-flap 3D layar penuh (default lanskap) dengan kontrol ketuk layar untuk membuka pengaturan.

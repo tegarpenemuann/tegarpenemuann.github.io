@@ -13,6 +13,12 @@ Aplikasi running teks LED layar penuh untuk Android. Desain bersih dengan tampil
   <span class="app-dl-meta">v1.0.0 (Terbaru) · 16,3 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/lumina.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/lumina.jpg" alt="Poster aplikasi Lumina" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - **Editor teks cepat dengan pratinjau interaktif**: ketik pesan hingga 120 karakter, geser (*pan*), cubit (*pinch-zoom*), atau tarik tinggi papan pratinjau langsung dari layar utama.

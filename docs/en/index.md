@@ -121,6 +121,7 @@ experience:
 projects:
   - title: Tiup Lilin (Offline Android)
     url: /en/apps/tiup-lilin
+    image: /images/apps/tiup-lilin.jpg
     desc: "An interactive 100% offline birthday candle blowing simulator for Android: 2 number candles (0-9), interactive matchstick, automatic Happy Birthday song, dual-mic blow detection, plus balloons, confetti, & fireworks."
     tags: [Android, Offline-First, Microphone, Interactive]
     repo: /en/apps/tiup-lilin
@@ -129,6 +130,7 @@ projects:
     demoLabel: Download APK v1.0.0 (17.1 MB)
   - title: Lumina (Offline Android)
     url: /en/apps/lumina
+    image: /images/apps/lumina.jpg
     desc: "A 100% offline, ad-free fullscreen LED running text banner app backed by SQLite for Android: interactive pan & pinch-zoom preview, seamless zero-gap scrolling, custom colors & blink effects, plus categorized offline presets."
     tags: [Android, SQLite, Offline-First, LED Banner]
     repo: /en/apps/lumina
@@ -137,6 +139,7 @@ projects:
     demoLabel: Download APK v1.0.0 (16.3 MB)
   - title: Catatan Keuangan (Offline Android)
     url: /en/apps/catatan-keuangan
+    image: /images/apps/catatan-keuangan.jpg
     desc: "A 100% offline, ad-free daily income & expense tracker backed by SQLite for Android: quick formatted entry, summary donut charts & period filters, interactive monthly calendar, and direct Excel (.xls) & PDF export."
     tags: [Android, SQLite, Offline-First, Finance]
     repo: /en/apps/catatan-keuangan
@@ -145,6 +148,7 @@ projects:
     demoLabel: Download APK v1.0.0 (16.5 MB)
   - title: Rutinku (Offline Android)
     url: /en/apps/rutinku
+    image: /images/apps/rutinku.jpg
     desc: "A 100% offline 24-hour weekly routine planner (Mon-Sun) backed by SQLite for Android: interactive timeline, automatic conflict splitting, category donut charts, custom emoji/color categories, & weekly reminders."
     tags: [Android, SQLite, Offline-First, Routine Planner]
     repo: /en/apps/rutinku
@@ -153,6 +157,7 @@ projects:
     demoLabel: Download APK v1.0.0 (9.2 MB)
   - title: Pomodoro (Offline Android)
     url: /en/apps/pomodoro
+    image: /images/apps/pomodoro.jpg
     desc: "A 100% offline minimalist Pomodoro focus timer for Android: 3 modes (Pomodoro, Short/Long Break), auto-start flow, classic & custom audio alarms, independent alarm volume, and local auto-save."
     tags: [Android, Offline-First, Productivity, Focus Timer]
     repo: /en/apps/pomodoro
@@ -161,6 +166,7 @@ projects:
     demoLabel: Download APK v1.0.0 (8.2 MB)
   - title: Flip Time (Offline Android)
     url: /en/apps/fliptime
+    image: /images/apps/fliptime.jpg
     desc: "A distraction-free fullscreen 3D split-flap desk clock for Android with zero accounts or servers: 24h/AM-PM formats, keep awake, mechanical flip sound, orientation lock, and custom color or photo backgrounds."
     tags: [Android, Offline-First, Minimalist, 3D Flip]
     repo: /en/apps/fliptime
@@ -169,6 +175,7 @@ projects:
     demoLabel: Download APK v1.0.0 (8.3 MB)
   - title: Todo App (Offline Android)
     url: /en/apps/todo
+    image: /images/apps/todo.jpg
     desc: "A 100% offline Android task manager powered by local SQLite: multi-account support, pagination & infinite scroll, custom categories, fast filters, local due-time reminders, and PIN, Pattern, & Fingerprint app lock."
     tags: [Android, SQLite, Offline-First, Biometric]
     repo: /en/apps/todo

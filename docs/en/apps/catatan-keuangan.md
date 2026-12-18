@@ -13,6 +13,12 @@ A daily income and expense tracker for Android. Clean slate-blue design where ev
   <span class="app-dl-meta">v1.0.0 (Latest) · 16.5 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/catatan-keuangan.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/catatan-keuangan.jpg" alt="Catatan Keuangan app poster" loading="lazy" />
+  </a>
+</figure>
+
 ## Features
 
 - **Fast income & expense entry** via the **+ Catat** button with automatic thousand separators (`45.000`, `4.200.000`), **Today** / **Yesterday** date shortcuts, plus anytime edit and delete.

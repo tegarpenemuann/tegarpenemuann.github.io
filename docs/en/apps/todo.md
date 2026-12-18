@@ -13,6 +13,12 @@ A daily todo app for Android. All data stays locally in SQLite, 100% offline wit
   <span class="app-dl-meta">v1.1.0 (Latest) · 19.9 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/todo.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/todo.jpg" alt="Todo App poster" loading="lazy" />
+  </a>
+</figure>
+
 ## Features
 
 - Local accounts, profile photo, and multi-account support on-device.

@@ -13,6 +13,12 @@ Aplikasi perencana rutinitas mingguan 24 jam untuk Android. Desain flat ungu sol
   <span class="app-dl-meta">v1.0.0 (Terbaru) · 9,2 MB · Android 5.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/rutinku.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/rutinku.jpg" alt="Poster aplikasi Rutinku" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - Perencanaan rutinitas **24 jam penuh (Senin-Minggu)** dengan timeline interaktif: ketuk langsung slot waktu kosong sesuai sisa kapasitas jam, serta tombol **Sisipkan** untuk otomatis memecah rutinitas yang bentrok (misalnya menyisipkan istirahat di tengah jam kerja).

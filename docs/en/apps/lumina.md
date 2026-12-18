@@ -13,6 +13,12 @@ A fullscreen LED running text banner app for Android. Clean dark LED board desig
   <span class="app-dl-meta">v1.0.0 (Latest) · 16.3 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/lumina.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/lumina.jpg" alt="Lumina app poster" loading="lazy" />
+  </a>
+</figure>
+
 ## Features
 
 - **Fast text editor with interactive preview**: type messages up to 120 characters, pan, pinch-zoom, or drag the preview board height directly from the home screen.

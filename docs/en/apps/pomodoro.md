@@ -13,6 +13,12 @@ A minimalist Pomodoro focus timer for Android. Clean, distraction-free display w
   <span class="app-dl-meta">v1.0.0 (Latest) · 8.2 MB · Android 5.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/pomodoro.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/pomodoro.jpg" alt="Pomodoro app poster" loading="lazy" />
+  </a>
+</figure>
+
 ## Features
 
 - Three timer modes (**Pomodoro**, **Short Break**, and **Long Break**) with automatic theme color transitions, tactile 3D button, quick reset, and session counter.

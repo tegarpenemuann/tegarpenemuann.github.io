@@ -10,6 +10,7 @@ const props = defineProps({
   tags: { type: Array, default: () => [] },
   repo: { type: String, default: '' },
   demo: { type: String, default: '' },
+  image: { type: String, default: '' },
   // Tulisan tautan datang dari frontmatter `labels` halaman (lihat
   // PortfolioHome.vue), supaya bisa beda per bahasa.
   sourceLabel: { type: String, default: '' },
@@ -49,11 +50,23 @@ function isDownloadFile(link) {
     <div class="pf-row pf-row--project">
       <div class="pf-hover" aria-hidden="true" />
 
-      <div class="pf-thumb">
-        <div class="pf-thumb-inner">
-          <span class="pf-thumb-mono">{{ mono || index }}</span>
-        </div>
-        <span v-if="mono" class="pf-thumb-num" aria-hidden="true">{{ index }}</span>
+      <div class="pf-thumb" :class="{ 'pf-thumb--poster': Boolean(image) }">
+        <a
+          v-if="image"
+          class="pf-thumb-link"
+          :href="url"
+          :target="isExternal(url) ? '_blank' : undefined"
+          :rel="isExternal(url) ? 'noopener noreferrer' : undefined"
+          :aria-label="title"
+        >
+          <img class="pf-thumb-img" :src="image" :alt="title" loading="lazy" />
+        </a>
+        <template v-else>
+          <div class="pf-thumb-inner">
+            <span class="pf-thumb-mono">{{ mono || index }}</span>
+          </div>
+          <span v-if="mono" class="pf-thumb-num" aria-hidden="true">{{ index }}</span>
+        </template>
       </div>
 
       <div class="pf-project-body">

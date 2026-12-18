@@ -13,6 +13,12 @@ Aplikasi timer fokus Pomodoro minimalis untuk Android. Tampilan bersih bebas gan
   <span class="app-dl-meta">v1.0.0 (Terbaru) · 8,2 MB · Android 5.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/pomodoro.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/pomodoro.jpg" alt="Poster aplikasi Pomodoro" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - Tiga mode timer (**Pomodoro**, **Short Break**, dan **Long Break**) dengan transisi warna tema otomatis, tombol 3D taktil, tombol reset cepat, serta penghitung sesi.

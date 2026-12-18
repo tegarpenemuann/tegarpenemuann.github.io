@@ -13,6 +13,12 @@ Aplikasi simulator tiup lilin ulang tahun interaktif untuk Android. Atur angka l
   <span class="app-dl-meta">v1.0.0 (Terbaru) · 17,1 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/tiup-lilin.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/tiup-lilin.jpg" alt="Poster aplikasi Tiup Lilin" loading="lazy" />
+  </a>
+</figure>
+
 ## Fitur
 
 - Pengaturan **2 lilin angka (`0-9`)** langsung lewat tombol `-`/`+` di samping kue ulang tahun 2 tingkat.

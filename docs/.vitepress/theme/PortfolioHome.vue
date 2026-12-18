@@ -232,6 +232,7 @@ function isExternal(url) {
               :tags="project.tags || []"
               :repo="project.repo"
               :demo="project.demo"
+              :image="project.image"
               :source-label="project.sourceLabel || labels.source"
               :demo-label="project.demoLabel || labels.demo"
             />

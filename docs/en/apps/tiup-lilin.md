@@ -13,6 +13,12 @@ An interactive birthday candle blowing simulator for Android. Set the candle num
   <span class="app-dl-meta">v1.0.0 (Latest) · 17.1 MB · Android 6.0+ (ARM64)</span>
 </p>
 
+<figure class="app-poster">
+  <a href="/images/apps/tiup-lilin.jpg" target="_blank" rel="noopener">
+    <img src="/images/apps/tiup-lilin.jpg" alt="Tiup Lilin app poster" loading="lazy" />
+  </a>
+</figure>
+
 ## Features
 
 - Customizable **2 number candles (`0-9`)** adjusted directly with `-`/`+` controls beside a two-tier birthday cake.
