@@ -119,6 +119,22 @@ experience:
       - CI/CD
 
 projects:
+  - title: Tiup Lilin (Offline Android)
+    url: /en/apps/tiup-lilin
+    desc: "An interactive 100% offline birthday candle blowing simulator for Android: 2 number candles (0-9), interactive matchstick, automatic Happy Birthday song, dual-mic blow detection, plus balloons, confetti, & fireworks."
+    tags: [Android, Offline-First, Microphone, Interactive]
+    repo: /en/apps/tiup-lilin
+    sourceLabel: Guide & Details
+    demo: /downloads/TiupLilin-v1.0.0-arm64.apk
+    demoLabel: Download APK v1.0.0 (17.1 MB)
+  - title: Lumina (Offline Android)
+    url: /en/apps/lumina
+    desc: "A 100% offline, ad-free fullscreen LED running text banner app backed by SQLite for Android: interactive pan & pinch-zoom preview, seamless zero-gap scrolling, custom colors & blink effects, plus categorized offline presets."
+    tags: [Android, SQLite, Offline-First, LED Banner]
+    repo: /en/apps/lumina
+    sourceLabel: Guide & Details
+    demo: /downloads/Lumina-v1.0.0-arm64.apk
+    demoLabel: Download APK v1.0.0 (16.3 MB)
   - title: Catatan Keuangan (Offline Android)
     url: /en/apps/catatan-keuangan
     desc: "A 100% offline, ad-free daily income & expense tracker backed by SQLite for Android: quick formatted entry, summary donut charts & period filters, interactive monthly calendar, and direct Excel (.xls) & PDF export."

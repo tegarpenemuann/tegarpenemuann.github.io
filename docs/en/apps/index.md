@@ -1,12 +1,30 @@
 ---
 title: "Apps"
-description: "Offline Android apps built by Tegar Penemuan (Catatan Keuangan, Rutinku, Pomodoro, Flip Time, & Todo App)."
+description: "Offline Android apps built by Tegar Penemuan (Tiup Lilin, Lumina, Catatan Keuangan, Rutinku, Pomodoro, Flip Time, & Todo App)."
 aside: false
 ---
 
 # Apps
 
 A collection of lightweight, 100% offline Android apps. Pick an app below to view features, installation steps, or download the APK directly.
+
+## Tiup Lilin
+
+An interactive 100% offline birthday candle blowing simulator for Android: 2 number candles (`0-9`), interactive matchstick, automatic Happy Birthday song, dual-mic blow detection, plus balloons, confetti, and fireworks.
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/TiupLilin-v1.0.0-arm64.apk" download="TiupLilin-v1.0.0-arm64.apk">Download APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 17.1 MB · Android 6.0+ (ARM64) · <a href="/en/apps/tiup-lilin">Details &amp; Install Guide</a></span>
+</p>
+
+## Lumina
+
+A 100% offline, ad-free fullscreen LED running text app for Android backed by SQLite: interactive pan & pinch-zoom preview, seamless zero-gap scrolling, custom color/speed/blink controls, and categorized offline presets.
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/Lumina-v1.0.0-arm64.apk" download="Lumina-v1.0.0-arm64.apk">Download APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 16.3 MB · Android 6.0+ (ARM64) · <a href="/en/apps/lumina">Details &amp; Install Guide</a></span>
+</p>
 
 ## Catatan Keuangan
 

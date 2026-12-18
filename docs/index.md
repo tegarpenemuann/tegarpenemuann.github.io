@@ -119,6 +119,22 @@ experience:
       - CI/CD
 
 projects:
+  - title: Tiup Lilin (Android Offline)
+    url: /apps/tiup-lilin
+    desc: "Aplikasi simulator tiup lilin ulang tahun interaktif 100% offline untuk Android: 2 lilin angka (0-9), korek interaktif, lagu Happy Birthday otomatis, deteksi tiupan mikrofon dual-mic, serta animasi balon, confetti, & kembang api."
+    tags: [Android, Offline-First, Microphone, Interactive]
+    repo: /apps/tiup-lilin
+    sourceLabel: Panduan & Detail
+    demo: /downloads/TiupLilin-v1.0.0-arm64.apk
+    demoLabel: Unduh APK v1.0.0 (17,1 MB)
+  - title: Lumina (Android Offline)
+    url: /apps/lumina
+    desc: "Aplikasi running teks LED layar penuh 100% offline berbasis SQLite tanpa iklan untuk Android: pratinjau interaktif pan & pinch-zoom, teks berjalan mulus tanpa jeda kosong, kontrol warna & efek kedip, serta preset tersimpan."
+    tags: [Android, SQLite, Offline-First, LED Banner]
+    repo: /apps/lumina
+    sourceLabel: Panduan & Detail
+    demo: /downloads/Lumina-v1.0.0-arm64.apk
+    demoLabel: Unduh APK v1.0.0 (16,3 MB)
   - title: Catatan Keuangan (Android Offline)
     url: /apps/catatan-keuangan
     desc: "Aplikasi pencatat pemasukan & pengeluaran harian 100% offline berbasis SQLite tanpa iklan untuk Android: input cepat berformat ribuan, chart donat & filter periode, kalender bulanan interaktif, serta ekspor Excel (.xls) & PDF."

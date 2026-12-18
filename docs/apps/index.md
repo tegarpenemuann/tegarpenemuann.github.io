@@ -1,12 +1,30 @@
 ---
 title: "Aplikasi"
-description: "Daftar aplikasi Android offline buatan Tegar Penemuan (Catatan Keuangan, Rutinku, Pomodoro, Flip Time, & Todo App)."
+description: "Daftar aplikasi Android offline buatan Tegar Penemuan (Tiup Lilin, Lumina, Catatan Keuangan, Rutinku, Pomodoro, Flip Time, & Todo App)."
 aside: false
 ---
 
 # Aplikasi
 
 Kumpulan aplikasi Android ringan dan 100% offline. Pilih aplikasi di bawah untuk melihat detail fitur, cara install, atau langsung mengunduh file APK.
+
+## Tiup Lilin
+
+Aplikasi simulator tiup lilin ulang tahun interaktif 100% offline untuk Android: 2 lilin angka (`0-9`), korek interaktif, lagu Happy Birthday otomatis, deteksi tiupan mikrofon dual-mic, serta animasi balon, confetti, dan kembang api.
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/TiupLilin-v1.0.0-arm64.apk" download="TiupLilin-v1.0.0-arm64.apk">Unduh APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 17,1 MB · Android 6.0+ (ARM64) · <a href="/apps/tiup-lilin">Detail &amp; Cara Install</a></span>
+</p>
+
+## Lumina
+
+Aplikasi running teks LED layar penuh 100% offline berbasis SQLite untuk Android tanpa iklan: pratinjau interaktif (*pan* & *pinch-zoom*), wraparound mulus tanpa jeda kosong, kontrol warna/kecepatan/kedip, serta pustaka preset per kategori.
+
+<p class="app-dl-row">
+  <a class="app-dl-btn" href="/downloads/Lumina-v1.0.0-arm64.apk" download="Lumina-v1.0.0-arm64.apk">Unduh APK v1.0.0</a>
+  <span class="app-dl-meta">v1.0.0 · 16,3 MB · Android 6.0+ (ARM64) · <a href="/apps/lumina">Detail &amp; Cara Install</a></span>
+</p>
 
 ## Catatan Keuangan
 

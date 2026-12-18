@@ -56,6 +56,8 @@ export default defineConfig({
         sidebar: {
           '/apps/': [
             { text: 'Semua Aplikasi', link: '/apps/' },
+            { text: 'Tiup Lilin', link: '/apps/tiup-lilin' },
+            { text: 'Lumina', link: '/apps/lumina' },
             { text: 'Catatan Keuangan', link: '/apps/catatan-keuangan' },
             { text: 'Rutinku', link: '/apps/rutinku' },
             { text: 'Pomodoro', link: '/apps/pomodoro' },
@@ -560,6 +562,8 @@ export default defineConfig({
         sidebar: {
           '/en/apps/': [
             { text: 'All Apps', link: '/en/apps/' },
+            { text: 'Tiup Lilin', link: '/en/apps/tiup-lilin' },
+            { text: 'Lumina', link: '/en/apps/lumina' },
             { text: 'Catatan Keuangan', link: '/en/apps/catatan-keuangan' },
             { text: 'Rutinku', link: '/en/apps/rutinku' },
             { text: 'Pomodoro', link: '/en/apps/pomodoro' },
