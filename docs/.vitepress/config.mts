@@ -465,6 +465,7 @@ export default defineConfig({
               text: 'Belajar Google Apps Script dari Dasar',
               collapsed: true,
               items: [
+                { text: 'Cheat Sheet 10 Service + Simulasi UI', link: '/blog/appscript-cheat-sheet-referensi-lengkap' },
                 { text: '01. Pengenalan V8, Quota, & Peta Fungsi', link: '/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar' },
                 { text: '02. Google Sheets CRUD Cepat & LockService', link: '/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice' },
                 { text: '03. Web App HtmlService & google.script.run', link: '/blog/appscript-dasar-03-web-app-htmlservice-google-script-run' },
@@ -971,6 +972,7 @@ export default defineConfig({
               text: 'Learning Google Apps Script from Scratch',
               collapsed: true,
               items: [
+                { text: 'Cheat Sheet: 10 Services + Visual UI', link: '/en/blog/appscript-cheat-sheet-referensi-lengkap' },
                 { text: '01. V8 Runtime, Quotas, & Core Services', link: '/en/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar' },
                 { text: '02. Google Sheets Batch CRUD & LockService', link: '/en/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice' },
                 { text: '03. HtmlService Web App & google.script.run', link: '/en/blog/appscript-dasar-03-web-app-htmlservice-google-script-run' },

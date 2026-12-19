@@ -17,7 +17,7 @@ A collection of lightweight, 100% offline Android apps. Pick an app below to vie
     <p>An interactive 100% offline birthday candle blowing simulator for Android: 2 number candles (<code>0-9</code>), interactive matchstick, automatic Happy Birthday song, dual-mic blow detection, plus balloons, confetti, and fireworks.</p>
     <p class="app-dl-row">
       <a class="app-dl-btn" href="/downloads/TiupLilin-v1.0.0-arm64.apk" download="TiupLilin-v1.0.0-arm64.apk">Download APK v1.0.0</a>
-      <span class="app-dl-meta">v1.0.0 · 17.1 MB · Android 6.0+ (ARM64) · <a href="/en/apps/tiup-lilin">Details &amp; Install Guide</a></span>
+      <span class="app-dl-meta">v1.0.0 · 17.2 MB · Android 6.0+ (ARM64) · <a href="/en/apps/tiup-lilin">Details &amp; Install Guide</a></span>
     </p>
   </div>
 </div>

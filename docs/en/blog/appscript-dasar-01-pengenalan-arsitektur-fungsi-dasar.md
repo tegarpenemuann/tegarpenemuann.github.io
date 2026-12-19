@@ -27,6 +27,8 @@ There are **2 project types**:
 
 ## 2. Complete Map of Built-In Google Apps Script Services (Beginner Cheat Sheet!)
 
+> **Want the full interactive reference with official Google docs links, code snippets, & visual UI simulations?** Open the dedicated page: **[Complete Google Apps Script Cheat Sheet (10 Services + Visual UI)](/en/blog/appscript-cheat-sheet-referensi-lengkap)**.
+
 Here are the **9 core services** professional Apps Script developers rely on daily:
 
 | Global Service | Main Responsibility | Key Functions to Master |

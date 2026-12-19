@@ -2,6 +2,7 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import PortfolioHome from './PortfolioHome.vue'
 import TwPreview from './components/TwPreview.vue'
+import GasPreview from './components/GasPreview.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 import ArticleReader from './components/ArticleReader.vue'
 import './pf.css'
@@ -23,6 +24,7 @@ export default {
     // dan footer tetap ada.
     app.component('portfolio', PortfolioHome)
     app.component('TwPreview', TwPreview)
+    app.component('GasPreview', GasPreview)
     app.component('MermaidDiagram', MermaidDiagram)
   }
 }

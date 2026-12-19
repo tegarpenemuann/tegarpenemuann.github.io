@@ -166,7 +166,7 @@ function collectArticleSegments(): ReadSegment[] {
   const blocks: HTMLElement[] = []
 
   for (const el of candidates) {
-    if (el.closest('.ar-bar, .ar-float, .mmd-wrap, .tw-preview, pre, .vp-code-group, .custom-block-title')) {
+    if (el.closest('.ar-bar, .ar-float, .mmd-wrap, .tw-preview, .gas-preview, pre, .vp-code-group, .custom-block-title')) {
       continue
     }
     // Skip collapsed <details> body (challenge solutions) unless user opened it

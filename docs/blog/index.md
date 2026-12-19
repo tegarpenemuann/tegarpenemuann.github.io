@@ -379,6 +379,7 @@ Seri delapan bagian yang disusun berdasarkan peta kualifikasi nyata lowongan ker
 
 Seri sembilan bagian ramah pemula dan **100% gratis tanpa layanan berbayar** (cukup akun `@gmail.com` biasa, tanpa kartu kredit) untuk membangun aplikasi web serverless di ekosistem Google: peta lengkap 9 service bawaan & batasan quota, CRUD cepat **Google Sheets (`SpreadsheetApp`)** + `LockService`, Web App modular (`HtmlService` & `google.script.run`), **Login Aman** (`SHA-256 + Salt` & `CacheService` Session + `PropertiesService`), upload file ke **Google Drive (`DriveApp`)**, generate PDF otomatis dari template **Google Docs (`DocumentApp`)** + kirim email (`MailApp`), workflow modern (`clasp`, Triggers, & deploy), **baca PDF otomatis (OCR Drive API v3 -> Form & Sheets)**, hingga **QR Code & Google Maps bawaan Apps Script**!
 
+- [Cheat Sheet Lengkap Google Apps Script: 10 Service Utama, Referensi Resmi, Contoh Kode, & Simulasi UI](/blog/appscript-cheat-sheet-referensi-lengkap)
 - [01. Pengenalan Google Apps Script dari Nol: Cara Kerja V8, Quota, & Peta Lengkap Fungsi-Fungsi Utama](/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar)
 - [02. Menguasai Google Sheets (SpreadsheetApp) Step-by-Step: CRUD Cepat (Batch), Validasi, & LockService](/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice)
 - [03. Membangun Web App Interaktif dengan HtmlService, doGet(), & Komunikasi google.script.run](/blog/appscript-dasar-03-web-app-htmlservice-google-script-run)

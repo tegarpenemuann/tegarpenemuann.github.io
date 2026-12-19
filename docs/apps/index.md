@@ -17,7 +17,7 @@ Kumpulan aplikasi Android ringan dan 100% offline. Pilih aplikasi di bawah untuk
     <p>Aplikasi simulator tiup lilin ulang tahun interaktif 100% offline untuk Android: 2 lilin angka (<code>0-9</code>), korek interaktif, lagu Happy Birthday otomatis, deteksi tiupan mikrofon dual-mic, serta animasi balon, confetti, dan kembang api.</p>
     <p class="app-dl-row">
       <a class="app-dl-btn" href="/downloads/TiupLilin-v1.0.0-arm64.apk" download="TiupLilin-v1.0.0-arm64.apk">Unduh APK v1.0.0</a>
-      <span class="app-dl-meta">v1.0.0 · 17,1 MB · Android 6.0+ (ARM64) · <a href="/apps/tiup-lilin">Detail &amp; Cara Install</a></span>
+      <span class="app-dl-meta">v1.0.0 · 17,2 MB · Android 6.0+ (ARM64) · <a href="/apps/tiup-lilin">Detail &amp; Cara Install</a></span>
     </p>
   </div>
 </div>

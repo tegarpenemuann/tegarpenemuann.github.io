@@ -379,6 +379,7 @@ An eight-part study guide mapped directly to real-world **Java Spring Boot Backe
 
 A beginner-friendly nine-part guide that is **100% free with zero paid services** (works with a standard `@gmail.com` account, no credit card required) for building serverless web apps on Google's cloud: complete map of all 9 core services & quotas, fast batch **Google Sheets (`SpreadsheetApp`)** CRUD + `LockService`, modular `HtmlService` Web Apps & `google.script.run`, **Secure Login** (`SHA-256 + Salt` & `CacheService` Sessions + `PropertiesService`), **Google Drive (`DriveApp`)** file uploads, automated **Google Docs (`DocumentApp`) -> PDF** generation + Gmail (`MailApp`), modern `clasp` & Triggers workflow, **automated PDF OCR -> Auto-Fill Form & Sheets**, plus **QR Codes & built-in Google Maps**!
 
+- [Complete Google Apps Script Cheat Sheet: 10 Core Services, Official Docs, Code Examples, & Interactive UI Simulations](/en/blog/appscript-cheat-sheet-referensi-lengkap)
 - [01. Introduction to Google Apps Script from Scratch: V8 Runtime, Quotas, & Complete Map of Core Built-In Services](/en/blog/appscript-dasar-01-pengenalan-arsitektur-fungsi-dasar)
 - [02. Mastering Google Sheets (SpreadsheetApp) Step-by-Step: Fast Batch CRUD, Validation, & LockService](/en/blog/appscript-dasar-02-google-sheets-crud-batch-lockservice)
 - [03. Building Interactive Web Apps with HtmlService, doGet(), & google.script.run](/en/blog/appscript-dasar-03-web-app-htmlservice-google-script-run)

@@ -27,6 +27,8 @@ Ada **2 jenis proyek** Apps Script:
 
 ## 2. Peta Lengkap Fungsi & Service Bawaan Google Apps Script (Cheat Sheet Pemula!)
 
+> **Mau versi lengkap dengan contoh kode, link dokumentasi resmi Google, & simulasi visual UI interaktif?** Buka halaman khusus: **[Cheat Sheet Lengkap Google Apps Script (10 Service + Simulasi UI)](/blog/appscript-cheat-sheet-referensi-lengkap)**.
+
 Inilah daftar **9 Service Utama** yang paling sering dipakai developer Apps Script profesional beserta fungsi-fungsi kuncinya:
 
 | Service Global | Peran Utama | Fungsi Kunci yang Wajib Hafal |

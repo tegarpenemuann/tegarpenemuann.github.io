@@ -10,7 +10,7 @@ Aplikasi simulator tiup lilin ulang tahun interaktif untuk Android. Atur angka l
 
 <p class="app-dl-row">
   <a class="app-dl-btn" href="/downloads/TiupLilin-v1.0.0-arm64.apk" download="TiupLilin-v1.0.0-arm64.apk">Unduh APK v1.0.0</a>
-  <span class="app-dl-meta">v1.0.0 (Terbaru) · 17,1 MB · Android 6.0+ (ARM64)</span>
+  <span class="app-dl-meta">v1.0.0 (Terbaru) · 17,2 MB · Android 6.0+ (ARM64)</span>
 </p>
 
 <figure class="app-poster">

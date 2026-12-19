@@ -127,7 +127,7 @@ projects:
     repo: /en/apps/tiup-lilin
     sourceLabel: Guide & Details
     demo: /downloads/TiupLilin-v1.0.0-arm64.apk
-    demoLabel: Download APK v1.0.0 (17.1 MB)
+    demoLabel: Download APK v1.0.0 (17.2 MB)
   - title: Lumina (Offline Android)
     url: /en/apps/lumina
     image: /images/apps/lumina.jpg
